@@ -1,0 +1,10 @@
+{
+  "original_sha256": "1c5eac9a18791e9b71514ed22baa56378ea6152bdd4135748d6be5b9dca40e73",
+  "staged_sha256": "fbf581f02becaac2493af89a6e869837bddc6796d625dc610b20b7f874964986",
+  "changes": [
+    "CMPLX -> DCMPLX in su3_hmc",
+    "gprojct determinant declared REAL*8",
+    "gprojct pi constant in REAL*8"
+  ],
+  "complex_conversions": 41
+}

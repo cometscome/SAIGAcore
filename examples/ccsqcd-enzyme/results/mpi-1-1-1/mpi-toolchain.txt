@@ -1,0 +1,1 @@
+gfortran -I/home/nagai/local/openmpi/include -I/home/nagai/local/openmpi/lib -L/home/nagai/local/openmpi/lib -Wl,-rpath -Wl,/home/nagai/local/openmpi/lib -Wl,--enable-new-dtags -lmpi_usempif08 -lmpi_usempi_ignore_tkr -lmpi_mpifh -lmpi

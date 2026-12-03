@@ -1,0 +1,59 @@
+{
+  "allocator_environment": {
+    "MALLOC_TRIM_THRESHOLD_": "-1",
+    "MALLOC_MMAP_THRESHOLD_": "16777216"
+  },
+  "trials": 7,
+  "trajectories_per_process": 4,
+  "includes": "startup, setup, refresh, MD, energy, Metropolis, output",
+  "clock": "perf_counter wall seconds; alternating order; one warmup per mode",
+  "times_seconds": {
+    "original": [
+      0.23275207728147507,
+      0.23246866185218096,
+      0.2319867592304945,
+      0.232787205837667,
+      0.23226308496668935,
+      0.23091093683615327,
+      0.23180059203878045
+    ],
+    "ad": [
+      0.24382046004757285,
+      0.2422071360051632,
+      0.24209868675097823,
+      0.24373023072257638,
+      0.24227219494059682,
+      0.24326737830415368,
+      0.24264332884922624
+    ]
+  },
+  "median_seconds": {
+    "original": 0.23226308496668935,
+    "ad": 0.24264332884922624
+  },
+  "range_seconds": {
+    "original": [
+      0.23091093683615327,
+      0.232787205837667
+    ],
+    "ad": [
+      0.24209868675097823,
+      0.24382046004757285
+    ]
+  },
+  "max_abs_paired_difference": {
+    "H0": 1.1368683772161603e-13,
+    "H1": 2.2737367544323206e-13,
+    "delta_H": 1.1368683772161603e-13,
+    "accept_probability": 0.0,
+    "random": 0.0,
+    "plaquette": 1.3322676295501878e-15
+  },
+  "accepted": [
+    "T",
+    "T",
+    "T",
+    "T"
+  ],
+  "AD_over_original": 1.044691750667247
+}

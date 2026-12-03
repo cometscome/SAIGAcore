@@ -1,0 +1,5 @@
+results/*
+!results/test.txt
+!results/raw-failure.txt
+!results/compiler-limitations.txt
+!results/summary.json

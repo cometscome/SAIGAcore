@@ -1,0 +1,32 @@
+{
+  "raw-wilson": {
+    "returncode": 1,
+    "diagnostic": [
+      "error: <unknown>:0:0: in function preprocess__QMccs_operator_adPpack_u void (ptr, ptr, ptr): Enzyme: Cannot deduce type of memset   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(110592) %2, i8 0, i64 110592, i1 false) #10, !tbaa !9"
+    ],
+    "status": "compiler failure reproduced"
+  },
+  "raw-clover": {
+    "returncode": 1,
+    "diagnostic": [
+      "error: <unknown>:0:0: in function preprocess__QMccs_operator_adPpack_u void (ptr, ptr, ptr): Enzyme: Cannot deduce type of memset   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(110592) %2, i8 0, i64 110592, i1 false) #14, !tbaa !9"
+    ],
+    "status": "compiler failure reproduced"
+  },
+  "constant-index-table": {
+    "returncode": -6,
+    "diagnostic": [
+      "PHI nodes not grouped at top of basic block!",
+      "LLVM ERROR: function failed verification (2)"
+    ],
+    "status": "compiler failure reproduced"
+  },
+  "mpi-without-registration-pass": {
+    "returncode": 1,
+    "diagnostic": [
+      "error: <unknown>:0:0: in function preprocess_ccs_apply_d void (ptr, ptr, ptr, ptr): Enzyme: No augmented forward pass found for ccs_halo_s"
+    ],
+    "status": "compiler failure reproduced"
+  },
+  "operator_wrapper_sha256": "1ca48f8a943ea14e8f8279dcbd82622128844ab2dd81f5f69dd84ebf30fcd77a"
+}

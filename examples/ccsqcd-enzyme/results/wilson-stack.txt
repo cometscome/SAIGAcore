@@ -1,0 +1,116 @@
+
+File: wilson-stack.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+StackSizes [
+  Entry {
+    Functions: [ccs_variant]
+    Size: 0x0
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPrefresh_gauge]
+    Size: 0x38
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPxclock]
+    Size: 0x0
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPidentity_clover]
+    Size: 0x8
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPpack_u]
+    Size: 0x58
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPpack_s]
+    Size: 0x38
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPunpack_s]
+    Size: 0x30
+  }
+  Entry {
+    Functions: [ccs_apply_d]
+    Size: 0x5DF68
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPbilinear]
+    Size: 0x1818
+  }
+  Entry {
+    Functions: [ccs_reverse_both]
+    Size: 0x61178
+  }
+  Entry {
+    Functions: [ccs_reverse_u]
+    Size: 0x61088
+  }
+  Entry {
+    Functions: [ccs_reverse_k]
+    Size: 0x61158
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPcopy_u]
+    Size: 0x30
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPcopy_y]
+    Size: 0x28
+  }
+  Entry {
+    Functions: [_QMccs_operator_adPmult_eo_tzyx]
+    Size: 0xCB8
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPpack_u]
+    Size: 0x68
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPcopy_u]
+    Size: 0x18
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPunpack_s]
+    Size: 0x30
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPmult_eo_tzyx]
+    Size: 0xB58
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPidentity_clover]
+    Size: 0x8
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPcopy_y]
+    Size: 0x0
+  }
+  Entry {
+    Functions: [augmented__QMccs_operator_adPpack_s]
+    Size: 0x48
+  }
+  Entry {
+    Functions: [diffe_QMccs_operator_adPpack_u]
+    Size: 0x78
+  }
+  Entry {
+    Functions: [diffe_QMccs_operator_adPcopy_u]
+    Size: 0x28
+  }
+  Entry {
+    Functions: [diffe_QMccs_operator_adPunpack_s]
+    Size: 0x30
+  }
+  Entry {
+    Functions: [diffe_QMccs_operator_adPmult_eo_tzyx]
+    Size: 0x3ED8
+  }
+  Entry {
+    Functions: [diffe_QMccs_operator_adPcopy_y]
+    Size: 0x28
+  }
+]

@@ -20,6 +20,11 @@ identity checks are implementation regression tests; routing/adjoint checks
 are public semantic conformance tests. A future backend need not expose the
 same internal fields to satisfy the same semantic contract.
 
+The optional [CCS QCD binding](profiles/ccsqcd-fermion-mpi-v0.md) separately
+exercises duplicated communicators, reused block buffers and reverse plan
+leases in C/Fortran. Its close rejects a live reverse lease before freeing
+resources. This is distinct from the Julia APIs and tests listed above.
+
 ## Current Julia/MPI binding: runtime ownership
 
 The following method names, tag counts and diagnostics settings describe the

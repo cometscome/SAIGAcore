@@ -1,0 +1,56 @@
+{
+  "ltk_commit": "d1cb032f7851f73f0e9a750ed5c6d258f5d621f0",
+  "shape": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "upstream_sha256": {
+    "MODULE/g_module0.f": "64e932b588f615d8744ed87f5fe9dd31c388a4d06b8ea02d012c5779cb8fc67e",
+    "MODULE/f_module.f": "7e9e41a3d12860c5f1941192996b3b0d939ad635ac5a820087fecf6da3cdcc2c",
+    "MODULE/fpara_module.f": "7bb78270517f8712c79f1953adcb28217304f53491a705a94f6f8a0fc30fc22c",
+    "LIBRARY/boundary_gauge.f": "8ecb2f6052e69d12a8e1fbcd97c929a7568240e75cedd25c20dc6a9611014eea",
+    "LIBRARY/boundary_fermi.f": "7caf9eda488bbb68d774a8732fd652794ae2d051684fb31e03d1766aac433a1f",
+    "LIBRARY/su3.f": "c2f0aeaa2e16b7e78b15b656dedb33499cf1544ec9c85f71a5931d37450a8312",
+    "LIBRARY/rand.f": "231a1a145fdfc55d62780e872462ecde027f6dcf12d6b31fcb20da72d941929f",
+    "FERMIONwithClover/CGwithClover.f": "1462aa490687f78dcde4dadb77421a222cffd4c2dd06165d8a3cdbf172e70400",
+    "FERMIONwithClover/clover.f": "158bbd49dcf009e6619a7f8b8b927a2679a49a6652529761a581096146e697d1",
+    "INCLUDE/para_geometry": "ced192fdd8afced12b061d5495cd5f6c69be0f6b0fc095c68a3caa3581e9669c",
+    "INCLUDE/para.h": "460ef1ab9ae4d991c3bac1824c8b2cdaac8d6b945c8b4f0fcf294e56e6ec4ab5",
+    "GAUGE/meas1.f": "60ea6e414dd9064e60cda01378c072c37696ff3fa4debb9e58220d6e82aa1de1",
+    "MODULE/hmc_module.f": "6677a06827c24915ccfa34e0c5bb64d563e3f00e4ffc624040a5b51e1413ddfd",
+    "MODULE/debug1.f": "fda882b6a939c05d1a1370b8e254bbfd5ff61056e73f06e4c31d313b3df19229",
+    "MODULE/aniso_module.f": "937ff2e64a855c8522a40ab8d0edff05dc2df155ac44f21cb1b60d4dfdb9f5cf",
+    "LIBRARY/su3_hmc.f": "1c5eac9a18791e9b71514ed22baa56378ea6152bdd4135748d6be5b9dca40e73",
+    "HMCwithClover/hmc.f": "2193a852423d4594d919c35b41d33f11bf0287a511384fe28a8539c042d8358e",
+    "HMCwithClover/hmc_clover.f": "387a5d5ec5b4b272c531997ab844733c08786410cb6276b45f0bc3fbd668aef0",
+    "HMCwithClover/staple.f": "e0bd79a88653931dae4e2dfafebb825b26b00ebeb4b13e8371d455b40d3aa389"
+  },
+  "staged_changes": [
+    "geometry extents",
+    "split CGwithClover.f before wxvect; remove clover magnitude cutoffs in operator and force"
+  ],
+  "compiler": "flang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /tmp/saiga-fortran-tools/llvm/bin\nConfiguration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-flang.cfg\n",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "enzyme_plugin_sha256": "739d9e7ac6360fa7d2397febc4ebf8dbc5b1311dfadd2e5647cd8af99991cecc",
+  "binding_changes": [
+    "extracted original Wilson part of iflag=2; clover added by explicit binding",
+    "COMMON gauge argument lifted in fshift",
+    "module scratch localized in wilson_bound",
+    "allocatable results replaced by fixed-size results for six field operators",
+    "original arithmetic bodies extracted; no derivatives supplied",
+    "ivec2 constructor lowered to explicit integer fields; unreachable munu>6 diagnostic removed (six plane pairs)",
+    "cimaglink aliased input/output represented by one in-place argument",
+    "explicit clover matrix and gauge/spinor workspaces; original MKFmunu/vclover arithmetic extracted",
+    "smooth clover family: operator and analytic force magnitude cutoffs removed (including Csw=0)"
+  ],
+  "binding_sha256": {
+    "MODULE/f_bound.f": "7b53eb7f641a6b1f123966e069f6def4e70ebc10ba27a353399dbbba1f9f116b",
+    "FERMIONwithClover/wilson_bound.f": "a81f35f937059c5496099562247ffe2b8ba696f0fd9a73af43d873aa8fa763a9",
+    "FERMIONwithClover/clover_bound.f": "fde9527f9e6db200bc268404bb9ff2bd64f2968fefaf047d8a28fd2663d97e57",
+    "FERMIONwithClover/solver.f": "b5b32b16f810fab6ef1789727c20d20ae947773438a01bb46cc6f29dcf7b3adf",
+    "FERMIONwithClover/operator.f": "cd9f7bbbcbbb255cccef83384e25bdefb42318562baced724c00741a688d292b",
+    "HMCwithClover/hmc.f": "7d14017fa29dc7bd9c5a70a9a557e5633350398d1061c44d330b8993e580a004"
+  }
+}

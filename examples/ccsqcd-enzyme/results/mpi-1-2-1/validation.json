@@ -1,0 +1,58 @@
+{
+  "grid": [
+    1,
+    2,
+    1
+  ],
+  "global_shape": [
+    4,
+    4,
+    2,
+    4
+  ],
+  "csw": 1.0,
+  "routes": {
+    "0": {
+      "map_error": 0.0,
+      "adjoint_error": 1.1439979232758165e-15
+    },
+    "1": {
+      "map_error": 0.0,
+      "adjoint_error": 7.072474714037612e-16
+    }
+  },
+  "stencil_error": 1.3506446028928517e-15,
+  "action": 3681.0285074730145,
+  "dS_dkappa": 20857.351511289922,
+  "dS_dam0": -266.974099344511,
+  "residuals": [
+    1.4946623299271188e-14,
+    6.591169391848402e-14,
+    7.906474228169217e-14
+  ],
+  "iterations": [
+    20,
+    20
+  ],
+  "dense_action_error": 2.346586847251927e-15,
+  "baseline_error": 4.687316528383522e-15,
+  "replicated_baseline_error": 1.8189894035458565e-12,
+  "finite_differences": [
+    {
+      "h": 0.0001,
+      "gauge_error": 1.7555189544743718e-09,
+      "kappa_error": 3.181760951237712e-06
+    },
+    {
+      "h": 1e-05,
+      "gauge_error": 2.7932406434442495e-09,
+      "kappa_error": 3.18163155165147e-08
+    }
+  ],
+  "tangent_error": 7.114240241889644e-09,
+  "prepared_communication_bytes_per_rank": [
+    622624,
+    76832
+  ],
+  "status": "PASS"
+}

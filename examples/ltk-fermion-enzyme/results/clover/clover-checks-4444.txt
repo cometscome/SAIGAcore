@@ -1,0 +1,105 @@
+ Now we are in mkgamma
+ myrank :  0 rnorm :  272.33142963940554
+ myrank :  0 rnorm :  49.667244727104375
+ myrank :  0 rnorm :  12.137654077824956
+ myrank :  0 rnorm :  3.2186884010797993
+ myrank :  0 rnorm :  .8984198455505076
+ myrank :  0 rnorm :  .25929501795444515
+ myrank :  0 rnorm :  3.749755617521285E-02
+ myrank :  0 rnorm :  1.7359121112563255E-02
+ myrank :  0 rnorm :  7.813402574542502E-03
+ myrank :  0 rnorm :  2.749763406550327E-03
+ myrank :  0 rnorm :  6.877246595649833E-04
+ myrank :  0 rnorm :  1.529740005745891E-04
+ myrank :  0 rnorm :  4.086792674993986E-05
+ myrank :  0 rnorm :  9.001950704089606E-06
+ myrank :  0 rnorm :  1.9962094463665804E-06
+ myrank :  0 rnorm :  4.4297784742328395E-07
+ myrank :  0 rnorm :  1.7131859610370088E-07
+ myrank :  0 rnorm :  7.710373363427034E-08
+ myrank :  0 rnorm :  3.025936839375241E-08
+ myrank :  0 rnorm :  1.1891356234692403E-08
+ myrank :  0 rnorm :  3.278443103935001E-09
+ myrank :  0 rnorm :  8.023521591527151E-10
+ myrank :  0 rnorm :  1.9085927300536317E-10
+ myrank :  0 rnorm :  4.223390610415589E-11
+ myrank :  0 rnorm :  7.387826920704284E-12
+ myrank :  0 rnorm :  1.6065970107275792E-12
+ myrank :  0 rnorm :  4.600738145973082E-13
+ myrank :  0 rnorm :  1.4317979465857064E-13
+ myrank :  0 rnorm :  4.5999986494051293E-14
+ myrank :  0 rnorm :  1.9518372390289294E-14
+ myrank :  0 rnorm :  7.672613643224032E-15
+ myrank :  0 rnorm :  2.4454415781249283E-15
+ myrank :  0 rnorm :  7.363544797172471E-16
+ myrank :  0 rnorm :  1.3571184463542014E-16
+ myrank :  0 rnorm :  2.1836520165314658E-17
+ myrank :  0 rnorm :  3.948098979245833E-18
+ myrank :  0 rnorm :  9.922619458006114E-19
+ myrank :  0 rnorm :  2.305090903182569E-19
+ myrank :  0 rnorm :  4.533697549632351E-20
+ myrank :  0 rnorm :  1.0685186401660302E-20
+ myrank :  0 rnorm :  4.4072323206043696E-21
+ myrank :  0 rnorm :  2.269320539948386E-21
+ myrank :  0 rnorm :  9.005178627731728E-22
+ myrank :  0 rnorm :  2.7590233782974314E-22
+ myrank :  0 rnorm :  5.756042417814771E-23
+ myrank :  0 rnorm :  1.2424383277215055E-23
+ myrank :  0 rnorm :  2.670477526900194E-24
+ myrank :  0 rnorm :  5.554675503219346E-25
+ myrank :  0 rnorm :  1.2775455040376404E-25
+ myrank :  0 rnorm :  3.0103093931283524E-26
+ myrank :  0 rnorm :  7.598111367714704E-27
+ CLOVER coefficient/action/residual/dSdc: 0. 3266.3197402796672
+ 2.03811378104755E-15 3.9195891685703827
+ CSW_FD coefficient/step/scaled error: 0. 1.E-03 2.6710318689139282E-09
+ CLOVER_U_FD coefficient/step/scaled error: 0. 1.E-03 2.4009192416854032E-08
+ CSW_FD coefficient/step/scaled error: 0. 1.E-04 1.0204939034056536E-10
+ CLOVER_U_FD coefficient/step/scaled error: 0. 1.E-04 2.14061801810107E-08
+ CSW_FD coefficient/step/scaled error: 0. 1.E-05 3.384120462100066E-08
+ CLOVER_U_FD coefficient/step/scaled error: 0. 1.E-05 4.560374805038227E-07
+ CLOVER coefficient/action/residual/dSdc: 1.E-06 3266.3197441992665
+ 2.0419750111563342E-15 3.9196027977692766
+ CSW_FD coefficient/step/scaled error: 1.E-06 1.E-03 1.8784173939801234E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1.E-06 1.E-03
+ 2.1683285196236343E-08
+ CSW_FD coefficient/step/scaled error: 1.E-06 1.E-04 4.143094148325055E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1.E-06 1.E-04
+ 1.3251621573382163E-08
+ CSW_FD coefficient/step/scaled error: 1.E-06 1.E-05 3.190686225914127E-08
+ CLOVER_U_FD coefficient/step/scaled error: 1.E-06 1.E-05
+ 3.1946177627312277E-07
+ CLOVER coefficient/action/residual/dSdc: -.5 3266.0663613491933
+ 1.4653868897687437E-15 -2.9142912863006915
+ CSW_FD coefficient/step/scaled error: -.5 1.E-03 1.3647472906035774E-08
+ CLOVER_U_FD coefficient/step/scaled error: -.5 1.E-03 9.279775389448038E-08
+ CSW_FD coefficient/step/scaled error: -.5 1.E-04 8.477633557270168E-09
+ CLOVER_U_FD coefficient/step/scaled error: -.5 1.E-04 7.794360890398512E-08
+ CSW_FD coefficient/step/scaled error: -.5 1.E-05 2.7646700692048903E-08
+ CLOVER_U_FD coefficient/step/scaled error: -.5 1.E-05 2.2648505877035794E-07
+ CLOVER coefficient/action/residual/dSdc: .5 3269.9830879718906
+ 2.3464528730204935E-15 10.736267987610798
+ CSW_FD coefficient/step/scaled error: .5 1.E-03 2.282417785212025E-09
+ CLOVER_U_FD coefficient/step/scaled error: .5 1.E-03 1.522983405081327E-07
+ CSW_FD coefficient/step/scaled error: .5 1.E-04 5.137668206918252E-09
+ CLOVER_U_FD coefficient/step/scaled error: .5 1.E-04 3.971240066142607E-08
+ CSW_FD coefficient/step/scaled error: .5 1.E-05 2.9734798596827176E-08
+ CLOVER_U_FD coefficient/step/scaled error: .5 1.E-05 2.5130133722989963E-07
+ CLOVER coefficient/action/residual/dSdc: 1. 3277.0638003421377
+ 2.1191203101371592E-15 17.59972120584452
+ CSW_FD coefficient/step/scaled error: 1. 1.E-03 3.914705062080545E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1. 1.E-03 3.2301346194832674E-07
+ CSW_FD coefficient/step/scaled error: 1. 1.E-04 1.5374551141599582E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1. 1.E-04 1.3606022382087362E-08
+ CSW_FD coefficient/step/scaled error: 1. 1.E-05 1.6554914977400457E-08
+ CLOVER_U_FD coefficient/step/scaled error: 1. 1.E-05 1.6283813867401656E-07
+ CLOVER coefficient/action/residual/dSdc: 1.7 3292.79937117355
+ 1.9133406075092524E-15 27.410576941054017
+ CSW_FD coefficient/step/scaled error: 1.7 1.E-03 4.946334427988837E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1.7 1.E-03 4.475896651685695E-07
+ CSW_FD coefficient/step/scaled error: 1.7 1.E-04 5.6419098776915865E-11
+ CLOVER_U_FD coefficient/step/scaled error: 1.7 1.E-04 2.2039517212288687E-08
+ CSW_FD coefficient/step/scaled error: 1.7 1.E-05 1.7370772701837513E-09
+ CLOVER_U_FD coefficient/step/scaled error: 1.7 1.E-05 4.924980693683651E-07
+ PASS clover independent primal, U/Csw/joint AD, fresh solves, seeds and state;
+  shape: 4 4 4 4

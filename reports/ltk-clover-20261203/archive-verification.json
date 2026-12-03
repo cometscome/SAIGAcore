@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "archive_sha256": "1fd3ec2fca5534ca75b37356e1182965acf36b49db540360c70ee10f614c8206",
+  "all_archive_file_hashes_verified": true,
+  "build_source": "freshly extracted final ZIP; no source checkout dependency",
+  "build_exit_code": 0,
+  "default_shape": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "default_HMC_Csw": 1,
+  "compiler": "flang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /tmp/saiga-fortran-tools/llvm/bin\nConfiguration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-flang.cfg\n",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "toolchain": "existing pinned /tmp/saiga-fortran-tools; fresh dependency installation not rerun",
+  "allocator_environment": {
+    "MALLOC_TRIM_THRESHOLD_": "-1",
+    "MALLOC_MMAP_THRESHOLD_": "16777216"
+  },
+  "clover_coefficients_checked": [
+    0.0,
+    1e-06,
+    -0.5,
+    0.5,
+    1.0,
+    1.7
+  ],
+  "max_csw_fd_scaled_error": 3.384120462100066e-08,
+  "max_gauge_fd_scaled_error": 4.924980693683651e-07,
+  "max_force_difference": 1.5543122344752192e-15,
+  "max_trajectory_state_difference": 2.0750294523517536e-13,
+  "max_reverse_error": 4.4290895673398566e-13,
+  "energy_error_ratios": [
+    4.008142614889881,
+    4.002026089083167
+  ],
+  "paired_chain_max_abs_difference": {
+    "H0": 0.0,
+    "H1": 1.8189894035458565e-12,
+    "delta_H": 1.8189894035458565e-12,
+    "accept_probability": 0.0,
+    "random": 0.0,
+    "plaquette": 4.440892098500626e-16
+  },
+  "accepted": [
+    "T",
+    "T",
+    "T",
+    "T"
+  ],
+  "log_sha256": "9ccc0a71b182907cfcfdaf189c416832d0b365c27b8594709b4fbc71e39647ed"
+}

@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-03",
+  "shape_xyzt": [
+    8,
+    8,
+    4,
+    8
+  ],
+  "grid": [
+    1,
+    2,
+    1
+  ],
+  "ranks": 2,
+  "cpus_by_rank": [
+    0,
+    1
+  ],
+  "hostname": "rx1000",
+  "platform": "Linux-5.14.0-611.54.1.el9_7.x86_64-x86_64-with-glibc2.34",
+  "python": "3.9.21",
+  "numpy": "1.20.1",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MALLOC_ARENA_MAX": null,
+    "MALLOC_MMAP_THRESHOLD_": null,
+    "GLIBC_TUNABLES": null
+  },
+  "load_average_start": [
+    10.0,
+    9.81,
+    12.96
+  ],
+  "load_average_end": [
+    10.0,
+    9.81,
+    12.95
+  ],
+  "library_sha256": "a1a3b5fd043dc0333ce9fa43889b8fa5f7411e1e484d13a2dc1f9ab7bb1002ce",
+  "input_sha256": {
+    "gauge": "e0e5fc3686b0050c4cea5dc3f90ae1e39b2e7e87945a979dae3a3b011b8dae0f",
+    "phi": "17e1536569ab668f84019db3667fc9c7dff9c601deb5d57ce43b876d51fe6c60"
+  },
+  "kappa": 0.08,
+  "csw": 1.0,
+  "solve_tolerance": 1e-13,
+  "action": 55758.102786888994,
+  "kappa_gradient": 189556.2564729564,
+  "iterations": [
+    23,
+    22
+  ],
+  "residuals": [
+    1.919654218740288e-14,
+    5.934917350503064e-14,
+    7.026405184331277e-14
+  ],
+  "native_D_iterations": 23,
+  "native_D_true_residual": 1.8842966586326056e-14,
+  "stencil_error": 1.831026719408895e-15,
+  "gauge_fd_error": 9.60666449106438e-07,
+  "kappa_fd_error": 1.1257509532604945e-08,
+  "rounds": 9,
+  "warm_calls_per_case": 3,
+  "requested_batch_seconds": 0.05,
+  "sample_definition": "max_rank(batch MPI_Wtime elapsed)/repeats; pre-batch barrier; max reduction excluded",
+  "scope": "warm single-host strong scaling; same fixed global inputs; compile, prepare plans, validation, gather and startup excluded; Python driver and operational MPI included",
+  "solver_logging": "12 diagnostic WRITE statements omitted equally in timing builds; arithmetic/stopping unchanged",
+  "usage_delta_by_rank": [
+    [
+      3.465819,
+      0.19047399999999998,
+      46834.0,
+      0.0,
+      0.0,
+      54.0
+    ],
+    [
+      3.460248,
+      0.19647399999999998,
+      47389.0,
+      0.0,
+      0.0,
+      5.0
+    ]
+  ],
+  "usage_columns": [
+    "user_seconds",
+    "system_seconds",
+    "minor_faults",
+    "major_faults",
+    "voluntary_context_switches",
+    "involuntary_context_switches"
+  ],
+  "cases": {
+    "apply_D": {
+      "batch_repeats": 23,
+      "seconds_per_call": [
+        0.0021251403478260854,
+        0.0021297485217391314,
+        0.00213641234782609,
+        0.002126279000000006,
+        0.002131793695652176,
+        0.002131721086956521,
+        0.002118322173913032,
+        0.0021392201304347856,
+        0.0021283211739130344
+      ],
+      "median_seconds": 0.0021297485217391314,
+      "min_seconds": 0.002118322173913032,
+      "max_seconds": 0.0021392201304347856,
+      "p25_seconds": 0.002126279000000006,
+      "p75_seconds": 0.002131793695652176
+    },
+    "native_D_solve": {
+      "batch_repeats": 5,
+      "seconds_per_call": [
+        0.012421931200000014,
+        0.012535333400000015,
+        0.012462516400000023,
+        0.012482922199999979,
+        0.012558782999999973,
+        0.012552218999999986,
+        0.012503873799999976,
+        0.012519867600000012,
+        0.012522401600000066
+      ],
+      "median_seconds": 0.012519867600000012,
+      "min_seconds": 0.012421931200000014,
+      "max_seconds": 0.012558782999999973,
+      "p25_seconds": 0.012482922199999979,
+      "p75_seconds": 0.012535333400000015
+    },
+    "prepare_action": {
+      "batch_repeats": 2,
+      "seconds_per_call": [
+        0.035699813500000066,
+        0.035786922,
+        0.03579149700000017,
+        0.03583193650000016,
+        0.035850575999999856,
+        0.03578656749999998,
+        0.03570917349999991,
+        0.0359814140000001,
+        0.035773152500000016
+      ],
+      "median_seconds": 0.035786922,
+      "min_seconds": 0.035699813500000066,
+      "max_seconds": 0.0359814140000001,
+      "p25_seconds": 0.035773152500000016,
+      "p75_seconds": 0.03583193650000016
+    },
+    "reverse_saved": {
+      "batch_repeats": 3,
+      "seconds_per_call": [
+        0.02119397733333332,
+        0.020964511,
+        0.020482592333333383,
+        0.02045356266666672,
+        0.020816916666666668,
+        0.020412413,
+        0.02057580400000007,
+        0.020565501000000097,
+        0.020835213333333158
+      ],
+      "median_seconds": 0.02057580400000007,
+      "min_seconds": 0.020412413,
+      "max_seconds": 0.02119397733333332,
+      "p25_seconds": 0.020482592333333383,
+      "p75_seconds": 0.020835213333333158
+    },
+    "value_and_grad": {
+      "batch_repeats": 2,
+      "seconds_per_call": [
+        0.05631873349999994,
+        0.06932066049999996,
+        0.05699983300000011,
+        0.056415091999999945,
+        0.056333908000000044,
+        0.05636714750000005,
+        0.06743184550000003,
+        0.056734962000000166,
+        0.05633629849999977
+      ],
+      "median_seconds": 0.056415091999999945,
+      "min_seconds": 0.05631873349999994,
+      "max_seconds": 0.06932066049999996,
+      "p25_seconds": 0.05633629849999977,
+      "p75_seconds": 0.05699983300000011
+    },
+    "gauge_halo": {
+      "batch_repeats": 177,
+      "seconds_per_call": [
+        0.0001797597231638411,
+        0.00018001141807909616,
+        0.00018572894350282347,
+        0.0001798130564971752,
+        0.0001796353728813545,
+        0.0001799687005649713,
+        0.00018556335593220024,
+        0.00017913051977401262,
+        0.00017981339548022652
+      ],
+      "median_seconds": 0.00017981339548022652,
+      "min_seconds": 0.00017913051977401262,
+      "max_seconds": 0.00018572894350282347,
+      "p25_seconds": 0.0001797597231638411,
+      "p75_seconds": 0.00018001141807909616
+    },
+    "spinor_halo": {
+      "batch_repeats": 256,
+      "seconds_per_call": [
+        4.697885937500045e-05,
+        4.5461851562500315e-05,
+        4.6464374999999336e-05,
+        4.601832812500123e-05,
+        4.5944070312499766e-05,
+        4.550806249999963e-05,
+        4.658737890624737e-05,
+        4.5648175781249495e-05,
+        4.571328906250241e-05
+      ],
+      "median_seconds": 4.5944070312499766e-05,
+      "min_seconds": 4.5461851562500315e-05,
+      "max_seconds": 4.697885937500045e-05,
+      "p25_seconds": 4.5648175781249495e-05,
+      "p75_seconds": 4.6464374999999336e-05
+    }
+  },
+  "status": "PASS"
+}

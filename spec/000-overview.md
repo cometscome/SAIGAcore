@@ -91,3 +91,7 @@ implementation.
 
 This initial logical-rank profile remains an oracle, not the complete public
 MPI/Enzyme acceptance suite. See `050` for the newer executable cases.
+
+The separate [CCS QCD profile](profiles/ccsqcd-fermion-mpi-v0.md) describes
+a bounded complex Fortran/C MPI binding. Its gauge/kappa and distributed
+validation evidence is separate from the generic operation and language contracts.

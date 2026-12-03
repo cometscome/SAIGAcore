@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-03",
+  "shapes": [
+    [
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      4,
+      4,
+      4,
+      4
+    ]
+  ],
+  "coefficients": [
+    0,
+    1e-06,
+    -0.5,
+    0.5,
+    1,
+    1.7
+  ],
+  "HMC_shape": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "HMC_coefficients": [
+    1,
+    1.7
+  ],
+  "paired_chain_coefficient": 1,
+  "fixed_phi": true,
+  "derivative_order": 1,
+  "allocator_environment": {
+    "MALLOC_TRIM_THRESHOLD_": "-1",
+    "MALLOC_MMAP_THRESHOLD_": "16777216"
+  },
+  "stack_bytes": 67108864,
+  "upstream_revision": "d1cb032f7851f73f0e9a750ed5c6d258f5d621f0",
+  "compiler": "Flang/LLVM 21.1.8",
+  "enzyme_revision": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "precision": "shared FP64",
+  "CG_eps_squared_absolute": 1e-26,
+  "true_relative_residual_limit": 1e-12,
+  "binding_sources_sha256": {
+    "annotate_types.py": "03245bde55cbf9d605f93205a1c69261fabc5e7f710a0bd5b952e9bf72e5b32f",
+    "bridge.f90": "5295beac997c9751ec10bc4982a2aa5eeabfb4e9e19d8bfc5885374242b261ce",
+    "build.sh": "12872aff3db6ce36dc30033a2b22a02aa55de6a4c7852f09b58a73fb062e7dfc",
+    "build_hmc.sh": "627882c1a9b40370e5b26df668e7395aadbdc3777f3a89f94fdfb790287f5474",
+    "check_hmc.py": "e59874b311effe614e44604ddb96a9312b365d501964b48ef628aae2e2a7cc3a",
+    "check_metadata.py": "e595f3b3e6226c642b0ee81ecb6e5993cbff23be02f5ebfd502cf842b5ea91de",
+    "compare_chains.py": "a2e6cfe758a12356df2323edf6d958de73d45cf29cd9dda58cec97f434c701ec",
+    "hmc_ad.f90": "32ec69685364b5ce43048f20f5a2dbd37cca8867ef47e5d904b29d7389311227",
+    "hmc_benchmark.f90": "818f85ba62f712424d56272dd73105bd2273a8fae709fe8f1d0aa80e41241603",
+    "hmc_original.f90": "3506a414fa8892159a2b62d69ecf9df8e3871873ce427bbf1351e84b8e133a7f",
+    "hmc_runtime.f90": "293f5658ce70cc57f78bc4c179bac4daac884eb22f9cd13831e9e4bd368339cc",
+    "make_clover_report.py": "1963fb34940be472e051de5ac36c67522ce15f7ad3467efb19458292d560d88e",
+    "make_report.py": "54c4261bb939b5ba3ba74c886ec9610f5e10d8b7a9fad4852d7cd810851dd1d7",
+    "package.sh": "2360ff3d9ad1b3cc1a512d723d3156920a6776bb8d481b38877e4671d5345653",
+    "precision.py": "d16a9fcab395e0e857c12365e19657726e620f3e8d2c6477088030ef953654c8",
+    "prepare.py": "b4fa1edbf48b65f87074af82ba903d96a4590c7f224917e1e9b7065e85756a42",
+    "probe.f90": "310b28c3223e9cc5f6c11c0e66be9364b5da544569e50ffcadac6b2296cf044d",
+    "raw_bridge.f90": "27424a70167113097cd6791bff81395ee4749ce7eee86bd9a7d168e95bf6fc80",
+    "reference.f90": "9e4929a095a058d2b416bac9d85cb1f5b9aad6c328bc165f85164d497ee88cad",
+    "render_report.py": "7829141631f38a19211b6ea4e40fb665ab5b8f28dd95f2d93b21ff10fa1e5743",
+    "setup_toolchain.sh": "3cd46d810c6d58aff600bbcad3f88b7e69114d68822f5a1481977ce3cb0a748e",
+    "test_clover.f90": "eee8c9fb7c9d9f7460d71d60230cdd7922cd86e080bd15bf5de69570dfab9fd8",
+    "test_fermion.f90": "14d1ab54ef1613db56c808f39938e46f666f2cf731fb93006fbd816d30aa7f9b",
+    "test_hmc.f90": "76c5f4f80c519ba329ac66da5a9a5beb81619ac00a9176b478cb63e90a614bcc",
+    "test_operator.f90": "59d4ccda21953226b64d98a1d92edc1374824072a7913afa447266abaa4fd3a1",
+    "toolchain-linux-64.lock": "5150ce82b90e74ef11384ab2deb151a226531eb317a1a27157ef47a64d01248f",
+    "upstream-sha256.json": "17451dfb08a4f8905b8fcd532f789160dc2c1e93af7e26d10e6ccde3f2dc64fd"
+  },
+  "evidence_sha256": {
+    "chain-timing-4444.json": "ae03db85358c91fb9e4e2f71207b18ffd5769bb01ee71c79b5ddc440685434b3",
+    "clover-checks-2222.txt": "0a15d22ae5e6303c5d4c08386b63ffcecb2ad49f3f0cb7d8abe76ac4adbaa591",
+    "clover-checks-4444.txt": "43bc367ba56d9fea64e3cf9dfdc674195b061af0dce9fa2219c6bbdd5a29c7c4",
+    "clover-summary.json": "4cefc30c3dda3ac5786ddd05774241f67e59692d82e25e5f8713598a27f1c42e",
+    "fermion-checks-2222.txt": "d8ed00e03aec8b850245925811d5045572d57207952281c6fdd20af811fa540c",
+    "hardware.txt": "e1bd8063dcf6bc71168fb0c0d9d0f440d7d23f9b2d39922c11f258d17b4b205f",
+    "hmc-ad-4444.txt": "1db6b79514016ae6e5161178bba6090008f5b5ad201c15066afdb580a8021bf5",
+    "hmc-checks-4444.txt": "2e6ff2c5d8f200fc2c688b9cf84ea19ab5de6ae50747e6361a9be9957419b3d5",
+    "hmc-checks-csw1.7-4444.txt": "a877bb15892e408a615c7ad0d4f7b6c390e32bc3f0d6fa1d44b9f562233bc7de",
+    "hmc-original-4444.txt": "d64a9877666d995d41f3485a1040e63d72caa552291ab7080e3883e2d2055f27",
+    "hmc-summary-4444.json": "9bfd45351e2bdd04a05718def10d740f76459f5f8ea284f426a92f8305a03a11",
+    "hmc-summary-csw1.7-4444.json": "73805b6c0d0c204e5471c97a97a7dee5bae2752a339d12ac20e0a01a9d126a4d",
+    "operator-checks-4444.txt": "a313c5eec8eb7f8384d6b8eee108c76d4be93fa7d98a8c3869571167e35c6d65",
+    "precision-4444.json": "57d0ee66e7463ffded711b7532d695925f7a825b0b9a50b38f13cb43739b61ce",
+    "provenance-2222.json": "a718fbd6eb07c990e7e5c5a51ade43f2c6a5a49223afac37efb01419cd747945",
+    "provenance-4444.json": "8725b55a84479b039dafccd85ea2e245e1ec151fe78c167f1d37c65ac7fea3ff",
+    "type-annotations-2222.json": "c438a274011ff11b9da3ac51b96129d639c62216fbdbba76efe905075a934a84",
+    "type-annotations-4444.json": "c438a274011ff11b9da3ac51b96129d639c62216fbdbba76efe905075a934a84"
+  },
+  "note": "Final prepare.py adds replacement-count assertions and corrects provenance wording; generated binding hashes compared equal to measured builds. Clover tests rebuild native caches. Earlier results outside clover/ are historical Csw=0."
+}

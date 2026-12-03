@@ -1,0 +1,94 @@
+ Now we are in mkgamma
+ HMC_PARAMETERS shape/Csw: 4 4 4 4 1.7
+ FORCE kind (1 gauge/2 fermion/3 both), max abs difference: 1
+ 6.591949208711867E-16
+ myrank :  0 rnorm :  381.9322740618793
+ myrank :  0 rnorm :  74.17198664414255
+ myrank :  0 rnorm :  19.18124934394098
+ myrank :  0 rnorm :  5.824422795459635
+ myrank :  0 rnorm :  1.8654006563375855
+ myrank :  0 rnorm :  .639018060586085
+ myrank :  0 rnorm :  .25548274499127077
+ myrank :  0 rnorm :  .11394159397908453
+ myrank :  0 rnorm :  4.967822429705569E-02
+ myrank :  0 rnorm :  1.5252176620318552E-02
+ myrank :  0 rnorm :  3.4309746949214934E-03
+ myrank :  0 rnorm :  7.544305572268705E-04
+ myrank :  0 rnorm :  1.8188516033118858E-04
+ myrank :  0 rnorm :  5.056010802119009E-05
+ myrank :  0 rnorm :  1.590112175663271E-05
+ myrank :  0 rnorm :  5.06942352756692E-06
+ myrank :  0 rnorm :  1.7049992362259752E-06
+ myrank :  0 rnorm :  6.645891113560717E-07
+ myrank :  0 rnorm :  2.903464667871425E-07
+ myrank :  0 rnorm :  1.1132325373881182E-07
+ myrank :  0 rnorm :  4.19962214021102E-08
+ myrank :  0 rnorm :  1.3177466686735423E-08
+ myrank :  0 rnorm :  3.497717315189011E-09
+ myrank :  0 rnorm :  8.114820652553905E-10
+ myrank :  0 rnorm :  1.6466030524061127E-10
+ myrank :  0 rnorm :  3.6006278284479636E-11
+ myrank :  0 rnorm :  9.185731367584043E-12
+ myrank :  0 rnorm :  3.2108444511797677E-12
+ myrank :  0 rnorm :  1.2676646138148701E-12
+ myrank :  0 rnorm :  4.675207765523147E-13
+ myrank :  0 rnorm :  1.7211006636897896E-13
+ myrank :  0 rnorm :  7.499850318690203E-14
+ myrank :  0 rnorm :  2.896935461923045E-14
+ myrank :  0 rnorm :  9.145574163270225E-15
+ myrank :  0 rnorm :  2.2724836154661914E-15
+ myrank :  0 rnorm :  4.863285817400185E-16
+ myrank :  0 rnorm :  9.852032623486014E-17
+ myrank :  0 rnorm :  2.4425401666567627E-17
+ myrank :  0 rnorm :  7.728298498424342E-18
+ myrank :  0 rnorm :  2.0976960675194585E-18
+ myrank :  0 rnorm :  6.706743524191051E-19
+ myrank :  0 rnorm :  2.5527845633191347E-19
+ myrank :  0 rnorm :  1.140928316056262E-19
+ myrank :  0 rnorm :  4.6098835853356943E-20
+ myrank :  0 rnorm :  1.595956159189158E-20
+ myrank :  0 rnorm :  5.1653451510801716E-21
+ myrank :  0 rnorm :  1.7321435117802157E-21
+ myrank :  0 rnorm :  4.78210778414551E-22
+ myrank :  0 rnorm :  1.0491233722129741E-22
+ myrank :  0 rnorm :  1.9415338151786512E-23
+ myrank :  0 rnorm :  3.876211006809345E-24
+ myrank :  0 rnorm :  9.36363504339352E-25
+ myrank :  0 rnorm :  2.4167971881382583E-25
+ myrank :  0 rnorm :  7.592045587735218E-26
+ myrank :  0 rnorm :  2.1103417576027416E-26
+ myrank :  0 rnorm :  5.775323438445284E-27
+ FORCE kind (1 gauge/2 fermion/3 both), max abs difference: 2
+ 2.4424906541753443E-15
+ FORCE kind (1 gauge/2 fermion/3 both), max abs difference: 3
+ 2.4424906541753443E-15
+ ORIGINAL REVERSE dt/state error: 5.E-02 1.3104312300419064E-13
+ TRAJECTORY dt/steps/dH original/dH AD/state difference: 5.E-02 4
+ -.9190305986185194 -.919030598615791 5.989388665172982E-14
+ REVERSE dt/state error: 5.E-02 8.200085558726377E-14
+ ORIGINAL REVERSE dt/state error: 2.5E-02 3.1210493001839993E-13
+ TRAJECTORY dt/steps/dH original/dH AD/state difference: 2.5E-02 8
+ -.22931720244559983 -.22931720244469034 1.1909120088986588E-13
+ REVERSE dt/state error: 2.5E-02 2.975970267883674E-13
+ ORIGINAL REVERSE dt/state error: 1.25E-02 3.9182974559397977E-13
+ TRAJECTORY dt/steps/dH original/dH AD/state difference: 1.25E-02 16
+ -5.7301911887407186E-02 -5.7301911887407186E-02 1.2957458682179027E-13
+ REVERSE dt/state error: 1.25E-02 4.2195178554480383E-13
+ ENERGY error ratios h/h2: 4.007682759157393 4.0019118890007865
+ TIMING kind (gauge/fermion/both/MD), original median, AD median, ratio: 1
+ 6.024574000000001E-04 1.1684993E-03 1.939555062316439
+ TIMING ranges original/AD: 6.007074E-04 6.032794E-04 1.1659064000000001E-03
+ 1.1725553E-03
+ TIMING kind (gauge/fermion/both/MD), original median, AD median, ratio: 2
+ 9.102195360000001E-02 7.77494948E-02 .8541839822695257
+ TIMING ranges original/AD: 9.09296781E-02 9.10755147E-02 7.77403489E-02
+ 7.786184E-02
+ TIMING kind (gauge/fermion/both/MD), original median, AD median, ratio: 3
+ 9.16238369E-02 7.890987029999999E-02 .8612373479417121
+ TIMING ranges original/AD: 9.16145491E-02 9.16392927E-02 7.886003E-02
+ 7.91440975E-02
+ TIMING kind (gauge/fermion/both/MD), original median, AD median, ratio: 4
+ .757728574 .656267167 .8660979531702336
+ TIMING ranges original/AD: .757617345 .757790053 .655903312 .661479693
+ PASS HMC force, paired trajectories, reversibility, energy scaling; timings re
+ corded

@@ -1,0 +1,56 @@
+ Now we are in mkgamma
+ PASS bilinear coordinates, max scaled error: 1152 1.0049027692934812E-08
+ myrank :  0 rnorm :  46.16038506696067
+ myrank :  0 rnorm :  15.457696149912639
+ myrank :  0 rnorm :  5.292611569327614
+ myrank :  0 rnorm :  .2212883551944262
+ myrank :  0 rnorm :  4.099754041084962E-02
+ myrank :  0 rnorm :  9.167507312131926E-03
+ myrank :  0 rnorm :  2.175730328494322E-03
+ myrank :  0 rnorm :  4.609531618906426E-04
+ myrank :  0 rnorm :  3.0830503658391605E-05
+ myrank :  0 rnorm :  3.3855998325280374E-06
+ myrank :  0 rnorm :  3.900391811874686E-07
+ myrank :  0 rnorm :  2.0097946156340433E-07
+ myrank :  0 rnorm :  9.309926949566646E-09
+ myrank :  0 rnorm :  6.386638610496807E-10
+ myrank :  0 rnorm :  1.4402691789914873E-10
+ myrank :  0 rnorm :  1.0926657885693414E-11
+ myrank :  0 rnorm :  3.735765557090951E-12
+ myrank :  0 rnorm :  2.6151631412676303E-13
+ myrank :  0 rnorm :  6.944286371218456E-14
+ myrank :  0 rnorm :  4.019610586003525E-15
+ myrank :  0 rnorm :  1.5880561062311558E-15
+ myrank :  0 rnorm :  2.4465206914852914E-16
+ myrank :  0 rnorm :  1.707309969948359E-17
+ myrank :  0 rnorm :  7.377330635458238E-19
+ myrank :  0 rnorm :  6.214827583747022E-20
+ myrank :  0 rnorm :  2.3392244581157534E-20
+ myrank :  0 rnorm :  5.119215017083429E-21
+ myrank :  0 rnorm :  8.3881308194162445E-22
+ myrank :  0 rnorm :  1.7648645338967635E-23
+ myrank :  0 rnorm :  5.6711334396414075E-24
+ myrank :  0 rnorm :  1.3307104455570467E-24
+ myrank :  0 rnorm :  3.165497289762818E-25
+ myrank :  0 rnorm :  3.9604429810615083E-26
+ myrank :  0 rnorm :  5.848042058145698E-28
+ PASS factor solves, combined relative residual: 3.5524745407899577E-15
+ Action original, independent dense: 351.4358522793919 351.4358522793917
+ Action coordinates completed for direction 1
+ Action coordinates completed for direction 2
+ Action coordinates completed for direction 3
+ Action coordinates completed for direction 4
+ PASS inverse action coordinates, max scaled error: 1152 2.4017782587184507E-09
+ Dense direction step, scaled error: 1.E-03 1.009405773565427E-08
+ Dense direction step, scaled error: 1.E-04 2.3652649802388644E-11
+ Dense direction step, scaled error: 1.E-05 1.2930717626724498E-09
+ SU3 tangent generator, step, scaled error: 1 1.E-03 2.2301037958404862E-09
+ SU3 tangent generator, step, scaled error: 1 1.E-04 6.616223308761409E-10
+ SU3 tangent generator, step, scaled error: 1 1.E-05 1.6348531355692255E-08
+ SU3 tangent generator, step, scaled error: 2 1.E-03 2.455792252393022E-08
+ SU3 tangent generator, step, scaled error: 2 1.E-04 7.124293776494356E-10
+ SU3 tangent generator, step, scaled error: 2 1.E-05 3.415425412651154E-09
+ CG does not converge !!!
+ CG does not converge !!!
+ PASS LTK fermion AD, inverse action, seed, accumulation, state, residual rejec
+ tion

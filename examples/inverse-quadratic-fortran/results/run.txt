@@ -1,0 +1,16 @@
+ CG relative true residual, iterations: 1.9293004402818255E-16 6
+ True action and derivative-only scalar: 1.7210733246056846 -3.4421466492113692
+ FD step, max scaled error (four real coordinates): 1.E-03
+ 4.721092101802452E-10
+ FD step, max scaled error (four real coordinates): 1.E-04
+ 4.911903908436333E-12
+ FD step, max scaled error (four real coordinates): 1.E-05
+ 2.190723442859584E-11
+ PASS failed solve rejects before gradient writes; seed and accumulation
+ Tolerance, true residual, iterations, gradient difference: 1.E-02
+ 6.234948144733092E-03 5 5.818966350166507E-04
+ Tolerance, true residual, iterations, gradient difference: 1.E-06
+ 1.9293004402818255E-16 6 0.
+ Tolerance, true residual, iterations, gradient difference: 1.E-12
+ 1.9293004402818255E-16 6 0.
+ PASS inverse quadratic: native CG outside AD, complex operator AD inside

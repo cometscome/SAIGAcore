@@ -1,0 +1,1 @@
+PASS metadata-only IR recovery; reinterpretation and opaque call rejected

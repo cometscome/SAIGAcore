@@ -41,6 +41,9 @@ be located, ask for its location rather than inventing an API.
 - Inverse quadratic actions, including common fermion actions:
   `spec/profiles/inverse-quadratic-action-v0.md`. Establish the intended map
   before excluding a solver from AD; no package-specific API is assumed.
+- For the separate CCS Clover/MPI integration work, consult
+  `spec/profiles/ccsqcd-fermion-mpi-v0.md`; do not infer its support from the
+  generic Fortran contract.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -187,6 +190,10 @@ For a no-copy or in-place claim, separate warmed primal allocations from
 cotangent storage, AD tape, communication buffers and replicated-gradient
 snapshots. Measure relevant sizes before making memory claims; no primal
 allocation does not establish allocation-free reverse or faster execution.
+Distinguish peak live memory, cumulative bytes and allocation counts; state
+whether stack and external runtimes are measured. For transport metadata,
+consider one route per contiguous component block instead of duplicating indices
+per scalar, while preserving the independently tested wire and owner map.
 Keep language-neutral contracts, binding-specific remedies, and dated evidence
 in their respective spec/binding/experiment documents. Local contraction plus
 scalar reduction is not evidence for tensor redistribution, SVD or GPU support.

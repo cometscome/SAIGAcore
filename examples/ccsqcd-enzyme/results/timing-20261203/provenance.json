@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-03",
+  "command": "CCS_TIMING_SKIP_BUILD=1 bash examples/ccsqcd-enzyme/benchmark_mpi.sh",
+  "builds": "CCS_QUIET_SOLVER=1; CCS_SHAPE=4,4,2,4 and 8,8,4,8; CCS_GRID=1,1,1;2,1,1;1,2,1;2,2,1; separate CCS_MPI_BUILD per shape/grid",
+  "source_sha256": {
+    "fields.h": "d1a643126a50b5b02f5c15b0c2617557e8940a03c56dcf258aea86406ed99689",
+    "operator_ad.F90": "1ca48f8a943ea14e8f8279dcbd82622128844ab2dd81f5f69dd84ebf30fcd77a",
+    "solver_bridge.F90": "688b3c64e0799fbbdc40a2613570243c737d60fc9e33c23c50bce5dda74fb52f",
+    "validate.py": "58425f7bd78ac95faab609347348dedb1829f56abe5df4662711866c67023107",
+    "annotate_types.py": "f0d109caad002c88fafc5b88bf094592f62b3e79e23da3d258e25190817063d4",
+    "prepare_source.py": "7ae8d8a70f74cf54429d9e2ca5ebc86bbf3a64c32f1342a24c4d332140e8c6a0",
+    "build.sh": "f8b0f117da5d4ac1c41724d9ad9feec5af6f532346cf2d87baf04f7f95b0d983",
+    "test_type_bridge.py": "b4ca0256ae02c9a3fe282e6f8f26b10fbc5b16c42b6a3cc66ce6c647e4f3829e",
+    "memory_counter.c": "2923d861cbda512b13a8dfd94349d4adb096c687eb34dd0184702034151e0168",
+    "profile_memory.py": "2f74ba00fdddcd2839e059fdbbb18459f3f8819f8877cf2b4ed836e07928f1fd",
+    "profile_memory.sh": "fd1bf53a908d79caa57319976ebe9291b7ad50069c58faa337cfb0709fb1caaf",
+    "mpi_rules.c": "96d841863d82381a346c4ceb893b4fec4f3167816f4c28a406fa1a1e9c832a4f",
+    "mpi_runtime.c": "27a534512b44589aca72a437d2a93ef5ec5ad6634fc38420f32a426fad1490e4",
+    "build_mpi.sh": "1abab77568af43476bc9fed02f66de374894e4fd96ba36990a7d56f115ec9347",
+    "validate_mpi.py": "ec226be94d89b67453b8e3c7a1167b3d41271f705e5f0bcd15e6c0279fb09fa6",
+    "compare_decompositions.py": "2cb6b5e2a7046df12b7854b243e811a6a3e1f2dc55c68e0f352560a214e0964c",
+    "test_mpi.sh": "80add91255ac9ae3e8590784bdda59565c5c79a4746e088a6e219769bc79926c",
+    "diagnose_backend.py": "61bfdc400677c2591e0202edd0904ded0f9451bc3c6c0eaa3d487ea2d4769ff1",
+    "probe_stack.sh": "b07efd8bd5beae5878f79971fdbd5f9c417c7f6c1b3d52832964b27cb645bdf7",
+    "timing_support.c": "8cac5c4f8aed88aa8505ad8a82aee4587ce32d6636efa93615d7c5d80c395396",
+    "benchmark_mpi.py": "82a1adfb06ae079007a9f994c20da9d1ecaf53761491f1794d88c5ce35da695c",
+    "summarize_timings.py": "94626834dd3d916e70df585b66d4888d134bf65b8e879c08610a1e6d79254454",
+    "benchmark_mpi.sh": "16c102e26bfb601ae75e94a7e67afbd5061b8005d42736583ff25ed43b8d2bd7"
+  },
+  "quiet_vs_original_small_lattice_errors": {
+    "1-1-1": {
+      "action": 0.0,
+      "kappa": 0.0,
+      "gradient": 0.0
+    },
+    "2-1-1": {
+      "action": 0.0,
+      "kappa": 0.0,
+      "gradient": 0.0
+    },
+    "1-2-1": {
+      "action": 0.0,
+      "kappa": 0.0,
+      "gradient": 0.0
+    },
+    "2-2-1": {
+      "action": 0.0,
+      "kappa": 0.0,
+      "gradient": 0.0
+    }
+  },
+  "compiler": "Flang/LLVM 21.1.8; original source O2; Enzyme input O1; differentiated code O2 plus LTO",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "validation": "All 8 solver variants differ only by the same 12 one-line WRITE removals; original remaining solver text identical",
+  "timing_support_sha256": "f2fa471cfbf32340677417f279b653d84dca36caf90533184142c2597a5b85e1",
+  "host_exclusivity": "shared host; our compile jobs completed before timing; benchmark launches sequential; other host jobs not stopped",
+  "notes": "Two launches x 9 batched samples per case. JSON sample times and per-library hashes retained. Large gradient npz and binding logs stay in ignored build/timings/."
+}

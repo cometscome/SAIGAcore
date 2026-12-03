@@ -1,0 +1,58 @@
+ Now we are in mkgamma
+ myrank :  0 rnorm :  272.33142963940554
+ myrank :  0 rnorm :  49.667244727104375
+ myrank :  0 rnorm :  12.137654077824956
+ myrank :  0 rnorm :  3.2186884010797993
+ myrank :  0 rnorm :  .8984198455505076
+ myrank :  0 rnorm :  .25929501795444515
+ myrank :  0 rnorm :  3.749755617521285E-02
+ myrank :  0 rnorm :  1.7359121112563255E-02
+ myrank :  0 rnorm :  7.813402574542502E-03
+ myrank :  0 rnorm :  2.749763406550327E-03
+ myrank :  0 rnorm :  6.877246595649833E-04
+ myrank :  0 rnorm :  1.529740005745891E-04
+ myrank :  0 rnorm :  4.086792674993986E-05
+ myrank :  0 rnorm :  9.001950704089606E-06
+ myrank :  0 rnorm :  1.9962094463665804E-06
+ myrank :  0 rnorm :  4.4297784742328395E-07
+ myrank :  0 rnorm :  1.7131859610370088E-07
+ myrank :  0 rnorm :  7.710373363427034E-08
+ myrank :  0 rnorm :  3.025936839375241E-08
+ myrank :  0 rnorm :  1.1891356234692403E-08
+ myrank :  0 rnorm :  3.278443103935001E-09
+ myrank :  0 rnorm :  8.023521591527151E-10
+ myrank :  0 rnorm :  1.9085927300536317E-10
+ myrank :  0 rnorm :  4.223390610415589E-11
+ myrank :  0 rnorm :  7.387826920704284E-12
+ myrank :  0 rnorm :  1.6065970107275792E-12
+ myrank :  0 rnorm :  4.600738145973082E-13
+ myrank :  0 rnorm :  1.4317979465857064E-13
+ myrank :  0 rnorm :  4.5999986494051293E-14
+ myrank :  0 rnorm :  1.9518372390289294E-14
+ myrank :  0 rnorm :  7.672613643224032E-15
+ myrank :  0 rnorm :  2.4454415781249283E-15
+ myrank :  0 rnorm :  7.363544797172471E-16
+ myrank :  0 rnorm :  1.3571184463542014E-16
+ myrank :  0 rnorm :  2.1836520165314658E-17
+ myrank :  0 rnorm :  3.948098979245833E-18
+ myrank :  0 rnorm :  9.922619458006114E-19
+ myrank :  0 rnorm :  2.305090903182569E-19
+ myrank :  0 rnorm :  4.533697549632351E-20
+ myrank :  0 rnorm :  1.0685186401660302E-20
+ myrank :  0 rnorm :  4.4072323206043696E-21
+ myrank :  0 rnorm :  2.269320539948386E-21
+ myrank :  0 rnorm :  9.005178627731728E-22
+ myrank :  0 rnorm :  2.7590233782974314E-22
+ myrank :  0 rnorm :  5.756042417814771E-23
+ myrank :  0 rnorm :  1.2424383277215055E-23
+ myrank :  0 rnorm :  2.670477526900194E-24
+ myrank :  0 rnorm :  5.554675503219346E-25
+ myrank :  0 rnorm :  1.2775455040376404E-25
+ myrank :  0 rnorm :  3.0103093931283524E-26
+ myrank :  0 rnorm :  7.598111367714704E-27
+ OPERATOR fresh-solve direction step/scaled error: 1.E-03
+ 2.4009192416854032E-08
+ OPERATOR fresh-solve direction step/scaled error: 1.E-04 2.14061801810107E-08
+ OPERATOR fresh-solve direction step/scaled error: 1.E-05 4.560374805038227E-07
+ PASS independent W, Wdag, adjoint and inverse-action direction on shape: 4 4 4
+ 4

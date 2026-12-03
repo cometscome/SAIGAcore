@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "platform": "Linux-5.14.0-611.54.1.el9_7.x86_64-x86_64-with-glibc2.34",
+  "python": "3.9.21",
+  "fixture_sha256": {
+    ".gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+    "README.md": "b4f198a528593b3093003b536dbb719078231402930fcd741bea77529fa92cf9",
+    "annotate_types.py": "f0d109caad002c88fafc5b88bf094592f62b3e79e23da3d258e25190817063d4",
+    "build-mpi-progress.log": "151c4ee3cdacf3252cb88b147442ebbcdcef9c3316ea5ad667f5941793da0cdb",
+    "build-progress.log": "b17bef865530a3750d0b540539ff0ba284ecaa84e99a1d521892e9255ea3f73f",
+    "build.sh": "f8b0f117da5d4ac1c41724d9ad9feec5af6f532346cf2d87baf04f7f95b0d983",
+    "build_mpi.sh": "c9506af2738e8900b4ccf1b82c01b3974ef0243134ac72f57d3114bca96c6a7c",
+    "compare_decompositions.py": "2cb6b5e2a7046df12b7854b243e811a6a3e1f2dc55c68e0f352560a214e0964c",
+    "diagnose_backend.py": "61bfdc400677c2591e0202edd0904ded0f9451bc3c6c0eaa3d487ea2d4769ff1",
+    "fields.h": "d1a643126a50b5b02f5c15b0c2617557e8940a03c56dcf258aea86406ed99689",
+    "memory_counter.c": "2923d861cbda512b13a8dfd94349d4adb096c687eb34dd0184702034151e0168",
+    "mpi_rules.c": "96d841863d82381a346c4ceb893b4fec4f3167816f4c28a406fa1a1e9c832a4f",
+    "mpi_runtime.c": "27a534512b44589aca72a437d2a93ef5ec5ad6634fc38420f32a426fad1490e4",
+    "operator_ad.F90": "1ca48f8a943ea14e8f8279dcbd82622128844ab2dd81f5f69dd84ebf30fcd77a",
+    "prepare_source.py": "8f2294456d595bb1605005f243409a8ecdd2f4fd0f6fb43eb1a145174190d92c",
+    "probe_stack.sh": "b07efd8bd5beae5878f79971fdbd5f9c417c7f6c1b3d52832964b27cb645bdf7",
+    "profile_memory.py": "2f74ba00fdddcd2839e059fdbbb18459f3f8819f8877cf2b4ed836e07928f1fd",
+    "profile_memory.sh": "fd1bf53a908d79caa57319976ebe9291b7ad50069c58faa337cfb0709fb1caaf",
+    "solver_bridge.F90": "688b3c64e0799fbbdc40a2613570243c737d60fc9e33c23c50bce5dda74fb52f",
+    "test_mpi.sh": "80add91255ac9ae3e8590784bdda59565c5c79a4746e088a6e219769bc79926c",
+    "test_type_bridge.py": "b4ca0256ae02c9a3fe282e6f8f26b10fbc5b16c42b6a3cc66ce6c647e4f3829e",
+    "validate.py": "58425f7bd78ac95faab609347348dedb1829f56abe5df4662711866c67023107",
+    "validate_mpi.py": "ec226be94d89b67453b8e3c7a1167b3d41271f705e5f0bcd15e6c0279fb09fa6"
+  },
+  "commands": [
+    "bash examples/ccsqcd-enzyme/build.sh",
+    "bash examples/ccsqcd-enzyme/profile_memory.sh",
+    "bash examples/ccsqcd-enzyme/probe_stack.sh",
+    "python3 examples/ccsqcd-enzyme/diagnose_backend.py"
+  ],
+  "mpi_commands": "build_mpi.sh with CCS_GRID=1,1,1;2,1,1;1,2,1;2,2,1 followed by mpiexec --oversubscribe -n 1/2/2/4 validate_mpi.py and compare_decompositions.py",
+  "scope": "single host; independent NumPy global arrays used only for validation; no Julia runtime code changed",
+  "enzyme_plugin_sha256": "739d9e7ac6360fa7d2397febc4ebf8dbc5b1311dfadd2e5647cd8af99991cecc",
+  "enzyme_worktree_status": "",
+  "additional_checks": [
+    "serial and all four MPI LLVM metadata equivalence plus unsafe-lowering rejection",
+    "repository and installed SAIGA skill validation",
+    "Python compilation, shell syntax, git diff whitespace check"
+  ]
+}

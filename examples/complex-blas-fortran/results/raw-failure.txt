@@ -1,0 +1,4 @@
+error: <unknown>:0:0: in function preprocess__QMcomplex_blas_applicationPloss double (ptr, ptr, ptr, ptr, ptr, ptr, ptr, i64, i64): Enzyme: gemm
+Complex inputs not yet supported in reverse mode for BLAS calls
+
+

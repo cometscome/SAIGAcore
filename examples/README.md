@@ -14,6 +14,9 @@ exercise reusable integration contracts without an external application package.
 | [Halo walkthrough](halo-stencil-walkthrough.jl) | Inspect the mathematical halo adjoint |
 | [Plan walkthrough](saiga-plan-walkthrough.jl) | Compare synthetic storage layouts through the original plan API |
 | [LTK Fortran / Enzyme](ltk-fortran-enzyme/README.md) | Optional external-application local-AD experiment: unchanged gauge code, type-metadata bridge and independent finite differences; no MPI |
+| [Inverse quadratic / Fortran](inverse-quadratic-fortran/README.md) | Synthetic first-order inverse-action boundary: native CG outside AD, Enzyme on an operator bilinear; proposed contract, no MPI support |
+| [LTK fermion and HMC](ltk-fermion-enzyme/README.md) | Wilson–clover inverse-action AD with primal-only CG, active U/Csw, 2^4 and 4^4 finite differences, paired HMC and timing |
+| [CCS QCD Clover / Enzyme / MPI](ccsqcd-enzyme/README.md) | Original BiCGStab outside AD; gauge/kappa/mass inverse-action derivatives, complex corner halos, 1/2/4-rank composition and scoped memory measurements |
 
 Prefer the distributed-primitives example for ordinary application integration.
 Use the explicit Region Program when scheduling, saved versions or a genuinely
@@ -25,5 +28,7 @@ The repository-level [validation launcher](../validation/runtests.jl) uses one
 pinned environment for these examples. Individual example READMEs also describe
 their local environment commands. Historical dated results in those READMEs are
 separate from the [current publication checks](../validation/README.md).
-The optional LTK example has its own pinned Fortran toolchain and test commands;
-it is not run by the Julia validation launcher and does not vendor LTK sources.
+The optional Fortran examples have separate build/test commands and share the
+LTK example's pinned toolchain setup. They are not run by the Julia validation
+launcher and do not vendor LTK sources. The CCS fixture separately vendors its
+small BSD-licensed benchmark archive with a checked hash and retained license.

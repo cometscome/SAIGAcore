@@ -1,0 +1,4 @@
+ PASS primal / accumulation / partial activity / saved inputs: cases= 27
+ PASS real/imag finite differences: coordinates= 756
+ MAX_PRIMAL_ERROR= 6.661338147750939E-16
+ MAX_FD_ERROR= 5.152360760263264E-10

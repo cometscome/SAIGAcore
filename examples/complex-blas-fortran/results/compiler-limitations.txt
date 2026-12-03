@@ -1,0 +1,2 @@
+optimized_build_exit=254
+zero_overwrite_ad_exit=1

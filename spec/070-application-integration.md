@@ -218,6 +218,28 @@ tolerances. Report unsupported cases and missing rejection tests separately.
 AI-skill validation checks instructions; numerical conformance checks code.
 Neither proves independent-agent reproducibility or formal correctness.
 
+When claiming memory efficiency, distinguish persistent fields and saved
+solutions, numerical cotangents, native solver scratch, AD tape, communication
+routes/buffers and temporary copies. Report warmed allocation counts, peak live
+bytes and cumulative allocation separately, and state whether stack, runtime
+libraries, allocator overhead and whole-process RSS are included. Zero retained
+heap growth is not zero scratch use or a proof of no leaks. Prepared transport
+buffers may be reusable while route metadata or backend tape still dominates.
+Measure the actual local shape and decomposition; tiny halo/owned ratios need
+not extrapolate to larger local domains. The CCS example records this split.
+
+For a distributed speedup claim, compare identical global inputs, parameters,
+accuracy requirements and output semantics (strong scaling), or explicitly name
+a different workload model. Check iterations and numerical results across
+decompositions before comparing elapsed times. Use coordinated timing boundaries
+and report the slowest participating rank, not rank 0 alone or a sum of CPU
+times. Separate warm execution from compilation, startup, plan preparation and
+validation; disclose any diagnostic-I/O changes. Record process/thread counts,
+CPU binding, allocator policy and background-load limits. Repeat measurements
+and report dispersion, speedup and efficiency; a correct MPI implementation
+or one favorable sample does not establish acceleration. Distinguish an isolated
+reverse kernel from the actual action-plus-gradient path including solves.
+
 ## 8. Generic evidence and enforcement gaps
 
 | Obligation | Executable reference | Remaining gap |

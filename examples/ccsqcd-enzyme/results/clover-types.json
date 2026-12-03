@@ -1,0 +1,22 @@
+{
+  "reachable": [
+    "_QMccs_operator_adPbilinear",
+    "_QMccs_operator_adPclover",
+    "_QMccs_operator_adPclover_f1f2",
+    "_QMccs_operator_adPcopy_u",
+    "_QMccs_operator_adPcopy_y",
+    "_QMccs_operator_adPfull2linear_clv",
+    "_QMccs_operator_adPidentity_clover",
+    "_QMccs_operator_adPmult_eo_tzyx",
+    "_QMccs_operator_adPmult_fclinv",
+    "_QMccs_operator_adPpack_s",
+    "_QMccs_operator_adPpack_u",
+    "_QMccs_operator_adPunpack_s",
+    "ccs_apply_d"
+  ],
+  "annotations": {
+    "complex_allocas": 18,
+    "double_accesses": 1102,
+    "integer_accesses": 30
+  }
+}

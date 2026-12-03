@@ -1,0 +1,270 @@
+{
+  "csw": 1.0,
+  "scope": "heap calls from application/AD objects only; excludes stack, Python and external runtimes",
+  "owned_input_gauge_bytes": 18432,
+  "one_owned_spinor_bytes": 6144,
+  "saved_left_right_bytes": 12288,
+  "gauge_gradient_bytes": 18432,
+  "cases": {
+    "apply_D": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 221200,
+        "total_requested_bytes": 221184,
+        "total_usable_bytes": 221200,
+        "allocation_calls": 2,
+        "free_calls": 2,
+        "realloc_calls": 0,
+        "seconds": 8.89892689883709e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 221200,
+        "total_requested_bytes": 221184,
+        "total_usable_bytes": 221200,
+        "allocation_calls": 2,
+        "free_calls": 2,
+        "realloc_calls": 0,
+        "seconds": 9.094784036278725e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 221200,
+        "total_requested_bytes": 221184,
+        "total_usable_bytes": 221200,
+        "allocation_calls": 2,
+        "free_calls": 2,
+        "realloc_calls": 0,
+        "seconds": 9.217904880642891e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 221200,
+        "total_requested_bytes": 221184,
+        "total_usable_bytes": 221200,
+        "allocation_calls": 2,
+        "free_calls": 2,
+        "realloc_calls": 0,
+        "seconds": 8.635781705379486e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 221200,
+        "total_requested_bytes": 221184,
+        "total_usable_bytes": 221200,
+        "allocation_calls": 2,
+        "free_calls": 2,
+        "realloc_calls": 0,
+        "seconds": 8.788891136646271e-05
+      }
+    ],
+    "two_factor_solves_and_residuals": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 1991680,
+        "total_usable_bytes": 1992080,
+        "allocation_calls": 50,
+        "free_calls": 50,
+        "realloc_calls": 0,
+        "seconds": 0.001345199067145586
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 1991680,
+        "total_usable_bytes": 1992080,
+        "allocation_calls": 50,
+        "free_calls": 50,
+        "realloc_calls": 0,
+        "seconds": 0.0013349177315831184
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 1991680,
+        "total_usable_bytes": 1992080,
+        "allocation_calls": 50,
+        "free_calls": 50,
+        "realloc_calls": 0,
+        "seconds": 0.0013282392174005508
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 1991680,
+        "total_usable_bytes": 1992080,
+        "allocation_calls": 50,
+        "free_calls": 50,
+        "realloc_calls": 0,
+        "seconds": 0.0013273893855512142
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 1991680,
+        "total_usable_bytes": 1992080,
+        "allocation_calls": 50,
+        "free_calls": 50,
+        "realloc_calls": 0,
+        "seconds": 0.0014726771041750908
+      }
+    ],
+    "reverse_gauge_and_kappa": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297896,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005841199308633804
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297880,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.000566490925848484
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297880,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005708909593522549
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297896,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.000574211124330759
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297896,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005683409981429577
+      }
+    ],
+    "reverse_gauge_only": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1291704,
+        "total_requested_bytes": 1477312,
+        "total_usable_bytes": 1535096,
+        "allocation_calls": 7303,
+        "free_calls": 7303,
+        "realloc_calls": 0,
+        "seconds": 0.0005602408200502396
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1291736,
+        "total_requested_bytes": 1477312,
+        "total_usable_bytes": 1535112,
+        "allocation_calls": 7303,
+        "free_calls": 7303,
+        "realloc_calls": 0,
+        "seconds": 0.0005619609728455544
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1291720,
+        "total_requested_bytes": 1477312,
+        "total_usable_bytes": 1535096,
+        "allocation_calls": 7303,
+        "free_calls": 7303,
+        "realloc_calls": 0,
+        "seconds": 0.0005572508089244366
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1291752,
+        "total_requested_bytes": 1477312,
+        "total_usable_bytes": 1535128,
+        "allocation_calls": 7303,
+        "free_calls": 7303,
+        "realloc_calls": 0,
+        "seconds": 0.0005626613274216652
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1291752,
+        "total_requested_bytes": 1477312,
+        "total_usable_bytes": 1535160,
+        "allocation_calls": 7303,
+        "free_calls": 7303,
+        "realloc_calls": 0,
+        "seconds": 0.0005600908771157265
+      }
+    ],
+    "reverse_kappa_only": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297896,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005674608983099461
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297896,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541272,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005602412857115269
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297912,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541304,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.0005673710256814957
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297944,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541320,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.000560590997338295
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 1297928,
+        "total_requested_bytes": 1483456,
+        "total_usable_bytes": 1541304,
+        "allocation_calls": 7305,
+        "free_calls": 7305,
+        "realloc_calls": 0,
+        "seconds": 0.000562021043151617
+      }
+    ]
+  }
+}

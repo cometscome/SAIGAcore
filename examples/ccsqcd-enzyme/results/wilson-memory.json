@@ -1,0 +1,270 @@
+{
+  "csw": 0.0,
+  "scope": "heap calls from application/AD objects only; excludes stack, Python and external runtimes",
+  "owned_input_gauge_bytes": 18432,
+  "one_owned_spinor_bytes": 6144,
+  "saved_left_right_bytes": 12288,
+  "gauge_gradient_bytes": 18432,
+  "cases": {
+    "apply_D": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 0,
+        "total_requested_bytes": 0,
+        "total_usable_bytes": 0,
+        "allocation_calls": 0,
+        "free_calls": 0,
+        "realloc_calls": 0,
+        "seconds": 3.5579316318035126e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 0,
+        "total_requested_bytes": 0,
+        "total_usable_bytes": 0,
+        "allocation_calls": 0,
+        "free_calls": 0,
+        "realloc_calls": 0,
+        "seconds": 3.384985029697418e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 0,
+        "total_requested_bytes": 0,
+        "total_usable_bytes": 0,
+        "allocation_calls": 0,
+        "free_calls": 0,
+        "realloc_calls": 0,
+        "seconds": 3.0220020562410355e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 0,
+        "total_requested_bytes": 0,
+        "total_usable_bytes": 0,
+        "allocation_calls": 0,
+        "free_calls": 0,
+        "realloc_calls": 0,
+        "seconds": 3.0409079045057297e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 0,
+        "total_requested_bytes": 0,
+        "total_usable_bytes": 0,
+        "allocation_calls": 0,
+        "free_calls": 0,
+        "realloc_calls": 0,
+        "seconds": 2.9509887099266052e-05
+      }
+    ],
+    "two_factor_solves_and_residuals": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 516096,
+        "total_usable_bytes": 516208,
+        "allocation_calls": 14,
+        "free_calls": 14,
+        "realloc_calls": 0,
+        "seconds": 0.0009650248102843761
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 516096,
+        "total_usable_bytes": 516208,
+        "allocation_calls": 14,
+        "free_calls": 14,
+        "realloc_calls": 0,
+        "seconds": 0.0009629740379750729
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 516096,
+        "total_usable_bytes": 516208,
+        "allocation_calls": 14,
+        "free_calls": 14,
+        "realloc_calls": 0,
+        "seconds": 0.0009560552425682545
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 516096,
+        "total_usable_bytes": 516208,
+        "allocation_calls": 14,
+        "free_calls": 14,
+        "realloc_calls": 0,
+        "seconds": 0.0009569250978529453
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 258104,
+        "total_requested_bytes": 516096,
+        "total_usable_bytes": 516208,
+        "allocation_calls": 14,
+        "free_calls": 14,
+        "realloc_calls": 0,
+        "seconds": 0.0011421311646699905
+      }
+    ],
+    "reverse_gauge_and_kappa": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 0.00010322825983166695
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.605893865227699e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.57883894443512e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.508896619081497e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.579816833138466e-05
+      }
+    ],
+    "reverse_gauge_only": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 385000,
+        "total_requested_bytes": 384928,
+        "total_usable_bytes": 385000,
+        "allocation_calls": 9,
+        "free_calls": 9,
+        "realloc_calls": 0,
+        "seconds": 9.59387980401516e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 385000,
+        "total_requested_bytes": 384928,
+        "total_usable_bytes": 385000,
+        "allocation_calls": 9,
+        "free_calls": 9,
+        "realloc_calls": 0,
+        "seconds": 9.468803182244301e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 385000,
+        "total_requested_bytes": 384928,
+        "total_usable_bytes": 385000,
+        "allocation_calls": 9,
+        "free_calls": 9,
+        "realloc_calls": 0,
+        "seconds": 9.46992076933384e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 385000,
+        "total_requested_bytes": 384928,
+        "total_usable_bytes": 385000,
+        "allocation_calls": 9,
+        "free_calls": 9,
+        "realloc_calls": 0,
+        "seconds": 9.499769657850266e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 385000,
+        "total_requested_bytes": 384928,
+        "total_usable_bytes": 385000,
+        "allocation_calls": 9,
+        "free_calls": 9,
+        "realloc_calls": 0,
+        "seconds": 0.00010213768109679222
+      }
+    ],
+    "reverse_kappa_only": [
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.126821532845497e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.021908044815063e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.001791477203369e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.055901318788528e-05
+      },
+      {
+        "live_delta_bytes": 0,
+        "peak_live_delta_bytes": 391160,
+        "total_requested_bytes": 391072,
+        "total_usable_bytes": 391160,
+        "allocation_calls": 11,
+        "free_calls": 11,
+        "realloc_calls": 0,
+        "seconds": 9.025819599628448e-05
+      }
+    ]
+  }
+}

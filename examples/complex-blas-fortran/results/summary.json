@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_with_documented_compiler_limits",
+  "compiler": "Flang/LLVM 21.1.8",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "blas": "OpenBLAS 0.3.21 DYNAMIC_ARCH NO_AFFINITY Cooperlake SINGLE_THREADED",
+  "derivative_codegen": "Clang -O2 -mllvm -enable-gvn-memdep=false; native rules -O2",
+  "composition_cases": 27,
+  "finite_difference_coordinates": 756,
+  "max_primal_error": 6.661338147750939e-16,
+  "max_finite_difference_error": 5.152360760263264e-10,
+  "step": 1e-06,
+  "tolerance": 2e-08,
+  "raw_blas_reverse": "unsupported",
+  "optimized_codegen_exit": 254,
+  "zero_overwrite_ad_exit": 1,
+  "source_sha256": {
+    "application.f90": "51d544321af601b8051f7e5d08d8d2ef62712e140a7fc496e59f2fbbc3dae2c2",
+    "build.sh": "eddbe6e3edb9c1365f1178ef28c3c4c74ee103c692fa93c22fdbfe53f52d26ff",
+    "probe.f90": "9697f74073c1bcf776e2b4a6801de965e1d9950a46c8244bb0939b8aa9f307f6",
+    "rules.c": "537fa1c50d2f9e2bbcca93dd6ccca659eda464367a54feaa30812eee15a8c20b",
+    "runtime.c": "aa0a841377907904f96d65c659dc459225b67e8bb7d6cf5a02c244f2e17d27a3",
+    "saiga_complex_blas.f90": "1aaa18db4beb1ee00809b6f88698e37cf6f0da6d040194ecc4aa7377349ceab1",
+    "test.f90": "338992d39ac8a5eafde0f7369aa91458d834d911c739b301ec4b12451616a300"
+  },
+  "optimizer_root_cause": "LLVM MemoryDependenceAnalysis constant-expression cross-function traversal; upstream fix 11f533111575e9ccefea35a7090592375e24543b"
+}

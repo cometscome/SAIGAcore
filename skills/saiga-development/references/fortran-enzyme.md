@@ -71,3 +71,48 @@ When the operator uses MPI or another transport, additionally follow
 actual maps, seed semantics and resource lifetime. Serial success and compatible
 linking are not distributed conformance. Distinguish backend capability, a
 binding remedy, contract coverage and implemented runtime support in the result.
+
+## Additional CCS binding work
+
+For the bounded CCS Clover implementation, read
+`spec/profiles/ccsqcd-fermion-mpi-v0.md` and `examples/ccsqcd-enzyme/README.md`.
+Its direct-owner corner routes differ from a staged wing exchange; do not impose
+its transport algorithm or rank convention on other applications. Preserve the
+same map, overwrite/add semantics and immutable plan lifetime through reverse.
+Use component blocks to avoid redundant scalar route metadata where storage is
+contiguous. Reused buffers do not remove AD tape or native solver workspaces.
+
+Check compiler interoperability separately from mathematical communication:
+Fortran `.mod` files are compiler-specific, and a successful C/Fortran link is
+not enough to establish MPI ABI compatibility. Record any module/header import
+adaptation, retain the original numerical calls, and validate actual distributed
+solves and halos against an independent primal. When custom LLVM rules are
+linked separately, verify the compiler pass that consumes registration globals
+actually runs. Keep its exact name/order and failing reproducer in the binding;
+never mark active communication inactive to bypass missing registration.
+
+With a replicated active scalar and a sum of local losses, distinguish the
+logical output seed, local new gradient contribution and completed caller
+baseline. Reduce only new contributions, then add the baseline once. Exercise
+nonzero baselines and nonunit seeds across several decompositions; a matching
+zero-baseline result alone misses process-count multiplication. Static activity
+must yield compatible communication schedules on all ranks. Retain plan leases
+through reverse and reject closure while leases exist.
+
+## MPI timing and scaling claims
+
+For strong scaling, keep global inputs, parameters, accuracy requirements and
+output semantics identical across decompositions. Verify numerical results and
+solver iterations before comparing timings. Use coordinated timing boundaries
+and the maximum participating-rank wall time. Separate warmed execution from
+compilation, process startup, plan construction and validation; disclose any
+diagnostic-output suppression and verify the remaining numerical source.
+
+Record rank/thread counts, actual CPU binding, allocator policy and shared-host
+limitations. Repeat measurements across fresh launches and report dispersion,
+speedup and parallel efficiency. Distinguish reverse on saved solutions from
+the complete action-plus-gradient path including solves and residual acceptance.
+Measure communication separately when useful, but do not infer total solver
+communication from a different operator's halo path. Keep measured lattice sizes
+and single-host versus multi-node scope explicit; correct MPI execution alone
+does not establish acceleration.

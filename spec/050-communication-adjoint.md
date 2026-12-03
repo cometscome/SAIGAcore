@@ -10,7 +10,10 @@ it is not a machine-checked proof. Current execution is blocking real-valued
 CPU MPI, width-one periodic faces, reverse width 1. The complex copy/add law
 below is an adapter contract; this generic distribution does not include a
 complex MPI field adapter. Complex phase transforms, corner halos, tensor
-redistribution and arbitrary aliasing remain unvalidated.
+redistribution and arbitrary aliasing remain unvalidated by that generic runtime.
+The separate [CCS QCD binding profile](profiles/ccsqcd-fermion-mpi-v0.md)
+validates complex direct-owner gauge corner halos and spinor faces for its
+specific Fortran storage and rank map; it does not broaden the Julia API.
 
 All participating ranks call compatible operations in the same order. Plans
 remain open through reverse and metadata stays fixed. Primal and shadow
