@@ -77,6 +77,16 @@ Internal mixed-field support does not establish top-level `MixedDuplicated`,
 batched reverse, active metadata, or replicated arbitrary-structure assembly.
 Unsupported combinations must not be made to pass by discarding activity.
 
+A language binding must also preserve the distinction between numerical data
+and structural metadata through compiler lowering and ABI boundaries. Truthful
+type information may be supplied by the frontend or a validated backend bridge;
+this does not change which numerical inputs are differentiated. Raw integer
+storage can encode floating-point values, so its machine type alone is not
+permission to make it inactive. Record any representation restrictions and
+reject unsupported lowering. The experimental [Fortran binding](bindings/fortran-enzyme.md)
+demonstrates a pinned, checked type-metadata bridge for serial LTK; it does not
+extend this document's Julia MPI implementation claims.
+
 ## 4. Topology identity and plan validity (I-TOPOLOGY)
 
 The binding must relate each logical owned component to a rank in the actual

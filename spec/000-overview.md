@@ -18,8 +18,11 @@ separate local backend package, not a general complex MPI or GPU implementation.
 Language-neutral requirements live in the numbered contracts. Concrete Julia
 annotations and optional compiler settings are documented separately in
 [the Julia / Enzyme binding](bindings/julia-enzyme.md). Runtime activity is an
-optional backend setting, not a SAIGA requirement. No second-language
-implementation is claimed.
+optional backend setting, not a SAIGA requirement. The experimental
+[Fortran / Enzyme binding](bindings/fortran-enzyme.md) validates local AD through
+unchanged LTK numerical code under the [serial Wilson profile](profiles/wilson-gauge-serial-v0.md).
+It includes a version-specific LLVM type-metadata bridge, not a Fortran MPI
+runtime or a general second-language implementation of SAIGA.
 
 The bounded [dense tensor contraction profile](profiles/tensor-contraction-v0.md)
 separates local network contraction plus scalar reduction from future tensor

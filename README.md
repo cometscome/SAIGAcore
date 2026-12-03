@@ -20,6 +20,8 @@ adapters and external application source are not required.
 - [Example map](examples/README.md): ordinary functions, custom fields, and the
   optional explicit Region Program.
 - [Julia / Enzyme binding](spec/bindings/julia-enzyme.md): concrete backend settings.
+- [Fortran / Enzyme binding](spec/bindings/fortran-enzyme.md): experimental serial
+  LTK gauge-action AD, including a checked LLVM type-metadata bridge.
 - [Complex BLAS companion](implementations/julia-complex-blas/README.md): optional
   generic complex GEMM and dotc reverse rules.
 
@@ -29,8 +31,10 @@ Clone this repository into the workspace where SAIGA work will be performed.
 Copy `skills/saiga-development` into your Codex skills directory, for example
 `~/.codex/skills/saiga-development`, preserving any local modifications first.
 Then invoke `$saiga-development` and identify this checkout as the SAIGA project.
-The skill locates specifications and tests in that checkout; installing only
-`SKILL.md` does not install the Julia implementation or its dependencies.
+Copy the complete skill folder, including `references/` for conditional
+Fortran / Enzyme guidance. The skill locates specifications and tests in that
+checkout; installing the skill does not install implementations or their
+dependencies.
 
 The skill is maintained in English and instructs the assistant to answer in
 the user's language. It does not grant permission to publish, communicate, or
@@ -75,7 +79,7 @@ for results and limits.
 | `adapters/reference-layouts` | Synthetic storage adapters for conformance |
 | `kernel-kit/halo-stencil` | Independent mathematical oracle |
 | `conformance` | Single-process reference tests |
-| `examples` | Generic executable integration examples |
+| `examples` | Generic examples and an optional pinned LTK/Fortran integration |
 | `validation` | Pinned combined environment and test launcher |
 
 ## Scope
@@ -90,3 +94,8 @@ need an application-wide handwritten pullback or new IR. Tensor redistribution,
 GPU backends, arbitrary aliases, higher derivatives, general cache validity
 and asynchronous failure recovery are not established by the current tests.
 Numerical conformance is evidence for tested conditions, not a formal proof.
+
+The optional [LTK Fortran experiment](examples/ltk-fortran-enzyme/README.md)
+validates a serial Wilson gauge action and local periodic halo adjoints. It
+does not implement a Fortran MPI runtime and is separate from the generic Julia
+validation environment.

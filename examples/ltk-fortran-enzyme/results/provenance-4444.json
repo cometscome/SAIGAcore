@@ -1,0 +1,24 @@
+{
+  "ltk_commit": "d1cb032f7851f73f0e9a750ed5c6d258f5d621f0",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "compiler": "flang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /tmp/saiga-fortran-tools/llvm/bin\nConfiguration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-flang.cfg\n",
+  "shape": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "upstream_sha256": {
+    "MODULE/g_module0.f": "64e932b588f615d8744ed87f5fe9dd31c388a4d06b8ea02d012c5779cb8fc67e",
+    "LIBRARY/su3.f": "c2f0aeaa2e16b7e78b15b656dedb33499cf1544ec9c85f71a5931d37450a8312",
+    "LIBRARY/rand.f": "231a1a145fdfc55d62780e872462ecde027f6dcf12d6b31fcb20da72d941929f",
+    "LIBRARY/boundary_gauge.f": "8ecb2f6052e69d12a8e1fbcd97c929a7568240e75cedd25c20dc6a9611014eea",
+    "GAUGE/meas1.f": "60ea6e414dd9064e60cda01378c072c37696ff3fa4debb9e58220d6e82aa1de1",
+    "INCLUDE/para_geometry": "ced192fdd8afced12b061d5495cd5f6c69be0f6b0fc095c68a3caa3581e9669c",
+    "INCLUDE/para.h": "460ef1ab9ae4d991c3bac1824c8b2cdaac8d6b945c8b4f0fcf294e56e6ec4ab5"
+  },
+  "upstream_numerical_source_modified": false,
+  "staged_changes": [],
+  "staged_geometry_sha256": "ced192fdd8afced12b061d5495cd5f6c69be0f6b0fc095c68a3caa3581e9669c",
+  "enzyme_plugin_sha256": "739d9e7ac6360fa7d2397febc4ebf8dbc5b1311dfadd2e5647cd8af99991cecc"
+}

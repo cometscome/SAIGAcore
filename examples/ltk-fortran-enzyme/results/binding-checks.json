@@ -1,0 +1,11 @@
+{
+  "numerical_IR_unchanged": true,
+  "integer_float_reinterpretation": {
+    "rejected": true,
+    "diagnostic": "Unsupported reinterpretation/atomic in _QMltk_gauge_bridgePgauge_action:   %unsafe = bitcast i32 1065353216 to float"
+  },
+  "opaque_runtime_call": {
+    "rejected": true,
+    "diagnostic": "Unsupported opaque call in AD path: _QMltk_gauge_bridgePgauge_action -> unvalidated_runtime"
+  }
+}

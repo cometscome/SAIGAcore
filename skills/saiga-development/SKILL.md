@@ -33,6 +33,11 @@ be located, ask for its location rather than inventing an API.
   section below and `implementations/julia-complex-blas/README.md`.
   Resolve repository paths from the
   located SAIGA project, not the installed skill directory.
+- Fortran / Enzyme or LTK integration: read
+  [the Fortran integration guidance](references/fortran-enzyme.md), then
+  `spec/bindings/fortran-enzyme.md` and the requested operation profile.
+  The recorded LTK result is serial local AD with a bounded compiler bridge;
+  it does not establish a Fortran MPI runtime.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -232,6 +237,12 @@ results, and untested cases. Separate source changes, adapter code, new backend
 rules and unchanged local formulas. Report barriers honestly, including any
 primal rewrite or resource cost. In-place primal execution does not establish
 low-memory reverse execution. Numerical tests are not formal proofs.
+
+Distinguish AD-backend capability, binding workarounds, SAIGA contract/test
+coverage, and implemented SAIGA runtime behavior. A serial calculation can
+exercise SAIGA's ownership and mutation contracts while Enzyme generates all
+derivatives and no SAIGA runtime is linked. Say so; do not attribute ordinary
+backend differentiation or a compiler workaround to a new SAIGA algorithm.
 
 Using this skill in one session demonstrates a guided implementation attempt,
 not reproducibility by an independent agent. Keep the task brief and acceptance

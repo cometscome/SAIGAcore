@@ -1,6 +1,7 @@
 # Differentiable computation boundary
 
-Status: language-independent contracts, with a tested Julia binding.
+Status: language-independent contracts, with a tested Julia binding and an
+experimental serial Fortran local-AD binding.
 
 ## Five separate decisions
 
@@ -85,8 +86,9 @@ does not imply allocation-free or low-memory reverse. See
 [060](060-resource-lifecycle.md).
 
 The [Julia / Enzyme binding](bindings/julia-enzyme.md) documents annotations,
-adapter method names and optional backend settings. Its successful examples
-are evidence for named profiles, not evidence that C++ or Fortran bindings
-already exist. Cross-language fixtures should share explicit input values or
+adapter method names and optional backend settings. The experimental
+[Fortran / Enzyme binding](bindings/fortran-enzyme.md) has separate local-AD
+evidence and does not implement the MPI driver. Neither binding establishes
+support for other languages or untested profiles. Cross-language fixtures should share explicit input values or
 generation formulas, logical index/ownership maps, expected values/gradients,
 tolerances and rejection conditions—not compiler-specific shadow object types.

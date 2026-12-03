@@ -13,6 +13,7 @@ exercise reusable integration contracts without an external application package.
 | [Derived field MPI](derived-field-enzyme-mpi/README.md) | Optional Region Program for a producer followed by a stencil |
 | [Halo walkthrough](halo-stencil-walkthrough.jl) | Inspect the mathematical halo adjoint |
 | [Plan walkthrough](saiga-plan-walkthrough.jl) | Compare synthetic storage layouts through the original plan API |
+| [LTK Fortran / Enzyme](ltk-fortran-enzyme/README.md) | Optional external-application local-AD experiment: unchanged gauge code, type-metadata bridge and independent finite differences; no MPI |
 
 Prefer the distributed-primitives example for ordinary application integration.
 Use the explicit Region Program when scheduling, saved versions or a genuinely
@@ -24,3 +25,5 @@ The repository-level [validation launcher](../validation/runtests.jl) uses one
 pinned environment for these examples. Individual example READMEs also describe
 their local environment commands. Historical dated results in those READMEs are
 separate from the [current publication checks](../validation/README.md).
+The optional LTK example has its own pinned Fortran toolchain and test commands;
+it is not run by the Julia validation launcher and does not vendor LTK sources.

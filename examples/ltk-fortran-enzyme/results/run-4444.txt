@@ -1,0 +1,38 @@
+ LTK lattice =  4 4 4 4
+ PASS labelled 4D wings, transpose, ghost clearing, inner product; max adjoint
+ error= 1.4043333874306804E-15
+ PASS primal/metadata/ghost checks; field mode, S, reference = 1
+ -58.875414703391165 -58.87541470339172
+ PASS full coordinate FD: mode, count, max abs, max scaled = 1 18432
+ 1.3793578446108512E-08 1.1126815557814154E-08
+ PASS repeated accumulation and ghost clearing: mode= 1
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 1 1.E-03
+ -8336.37116116949 -8336.375245991454 4.89941239786161E-07
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 1 1.E-04
+ -8336.37116116949 -8336.371202017751 4.899417365661162E-09
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 1 1.E-05
+ -8336.37116116949 -8336.371161587052 5.008314280819476E-11
+ PASS primal/metadata/ghost checks; field mode, S, reference = 2
+ 551.7306449314257 551.7306449314246
+ PASS full coordinate FD: mode, count, max abs, max scaled = 2 18432
+ 7.89882684260057E-09 7.404641465831298E-09
+ PASS repeated accumulation and ghost clearing: mode= 2
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 2 1.E-03
+ -7232.869795073821 -7232.8739396472765 5.729400132115461E-07
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 2 1.E-04
+ -7232.869795073821 -7232.869836523719 5.729975702757183E-09
+ PASS independent directional FD: mode, h, AD, FD, scaled error= 2 1.E-05
+ -7232.869795073821 -7232.869795552687 6.619779653884324E-11
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 1 1.E-03
+ -.8521920636529504 -.8521919216946117 7.664342242713892E-08
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 1 1.E-04
+ -.8521920636529504 -.8521920614157352 1.2078742992067753E-09
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 1 1.E-05
+ -.8521920636529504 -.8521920562998274 3.969957081488691E-09
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 2 1.E-03
+ -4.8023947549910184E-02 -4.802393948466488E-02 7.695668905085278E-09
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 2 1.E-04
+ -4.8023947549910184E-02 -4.802394755643036E-02 6.221397235638396E-12
+ PASS SU3 tangent FD: generator, h, AD, FD, scaled error= 2 1.E-05
+ -4.8023947549910184E-02 -4.802395210390386E-02 4.34531451868283E-09
+ PASS all LTK Fortran/Enzyme checks

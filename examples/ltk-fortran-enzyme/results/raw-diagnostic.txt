@@ -1,0 +1,11 @@
+Recorded 2026-12-03; Flang/LLVM 21.1.8; Enzyme 6d31bfedec0202322bb29e7f3130817680bac66c
+LTK d1cb032f7851f73f0e9a750ed5c6d258f5d621f0, unchanged source; 4x4x4x4
+Command: LTK_TEST_DRIVER=probe LTK_TYPE_HINTS=0 LTK_BUILD="$PWD/build-unannotated" bash build.sh
+Exit code: 1. Excerpt from the Enzyme diagnostic (full IR dump omitted):
+
+error: <unknown>:0:0: in function preprocess__QMfield_gPgshift1 void (ptr, ptr, ptr): Enzyme: ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
+define void @preprocess__QMfield_gPgshift1(ptr writeonly captures(none) %0, ptr readonly captures(none) %1, ptr readonly captures(none) %2) local_unnamed_addr #17 {
+  %4 = tail call noalias nonnull dereferenceable(16) dereferenceable_or_null(16) ptr @malloc(i64 16), !enzyme_fromstack !492
+  %5 = tail call noalias nonnull dereferenceable(186632) dereferenceable_or_null(186632) ptr @malloc(i64 186632), !enzyme_fromstack !485
+...
+cannot handle unknown binary operator:   %96 = sub i32 1, %34
