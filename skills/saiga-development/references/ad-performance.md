@@ -88,6 +88,19 @@ as well as its differentiated tape, while bypassing a view may also remove
 lookup and iteration. Do not assign all saved time to one component without
 isolating it.
 
+For factorization-heavy comparisons, measure the factorization alone and the
+complete objective, then vary the factorization algorithm within one numerical
+backend when supported. A serial driver using the same algorithm family and
+library as a distributed driver helps distinguish algorithm cost from the
+distributed execution path. A one-rank distributed run still includes that
+path; its time is not a measurement of network communication. Match requested
+factors and truncation semantics, check reconstruction and derivative agreement,
+and distinguish a full factorization followed by truncation from a partial
+solver. Similar algorithm names do not guarantee identical implementations.
+Do not infer a communication-time percentage from differences of separately
+timed medians, or promote a diagnostic serial replacement into a distributed
+implementation without preserving ownership, memory scaling and AD rules.
+
 Treat fewer allocations as evidence about memory, not automatically about
 speed. If removing copies barely changes time, investigate the remaining hot
 path. Keep application-storage shortcuts in the integration experiment; they
