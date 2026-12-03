@@ -162,6 +162,57 @@ constructor reverse scatter would double count. Test nonidentity maps,
 partial activity, preexisting gradients and repeated calls. Copied views and
 active view parameters need their own semantics.
 
+## Performance diagnostics
+
+Use the [performance decision procedure](../../skills/saiga-development/references/ad-performance.md)
+for a measured slowdown. These are Julia/Enzyme investigation techniques, not
+additional SAIGA runtime requirements or guarantees of a faster implementation.
+
+Record the Julia environment/manifest, Enzyme and Enzyme_jll versions, loaded
+extensions and custom rules, runtime-activity mode, Julia/BLAS thread counts,
+and effective native-BLAS versus bitcode-replacement settings. Use separate
+processes/environments for conflicting registrations or extension-isolation
+comparisons. Check the companion's current configuration procedure rather than
+changing global preferences to improve a benchmark.
+
+Warm the exact activity/signature being measured. `@allocated` and
+`Profile.Allocs` can locate Julia allocations; their accounting and sampling
+coverage need not match, and they do not cover every native `malloc`/`realloc`.
+Use CPU sampling with native frames or suitable native instrumentation when
+allocator/GC work or external kernels matter. Record profiler settings and
+keep instrumented diagnostics separate from uninstrumented timing.
+
+`code_warntype` on a wrapper can rule out some inference problems but does not
+explain all tape costs. Likewise, `code_llvm` on an AD caller may show only an
+indirect call. Inspect the actual augmented-forward/reverse LLVM modules when
+needed; Enzyme versions exposing `Enzyme.Compiler.enzyme_code_llvm` can help,
+but this is an internal, version-dependent API whose signature must be checked
+against the installed source. Look for cache growth, allocations and frees
+along wrapper branches/loops; static callsite counts are not execution counts.
+
+If a constant operand's view/reshape triggers `Enzyme.make_zero`, inspect the
+selected rule's shadow requirements and the parent-storage graph it traverses.
+The caller's `Const` annotation alone does not explain the internal return
+annotation or rule behavior. Compare a supported equivalent operation or
+representation without changing requested activity or borrowing writable
+shadow storage from primal data.
+
+A possible boundary experiment is a narrowly supported five-argument
+`LinearAlgebra.mul!` rule delegating to an existing compatible GEMM rule. It can
+avoid differentiating wrapper dispatch and small-matrix branches, but may also
+change the primal path; measure both effects and verify primal equivalence.
+This example does not register a rule or claim current companion support.
+Inspect current implementation/tests, coefficient activities, transpose modes,
+strides, aliases and registration conflicts before considering adoption.
+
+In custom-rule experiments, `EnzymeRules.overwritten(config)` can inform saved
+operand decisions under the installed backend's contract. Do not drop copies
+from that flag alone without establishing validity through reverse, including
+mutation through aliases. Direct reverse GEMM accumulation likewise needs
+correct complex adjoints, nonzero baselines and disjoint supported storage.
+Keep these changes independently measurable and run relevant rule and
+composition regressions before promoting a diagnostic variant.
+
 ## Optional complex BLAS backend support
 
 [`SAIGAComplexBLAS`](../../implementations/julia-complex-blas/README.md) is an

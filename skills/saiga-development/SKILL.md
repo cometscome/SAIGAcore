@@ -1,6 +1,6 @@
 ---
 name: saiga-development
-description: Develop or review SAIGA specifications, field adapters, distributed automatic differentiation primitives, and application integrations using contracts and conformance tests. Use for SAIGA development work, not generic Julia or physics questions.
+description: Develop or review SAIGA specifications, field adapters, distributed automatic differentiation, self-consistent and spectral response, and application integrations using contracts and conformance tests. Use for SAIGA development work, not generic Julia or physics questions.
 ---
 
 # SAIGA development
@@ -45,6 +45,14 @@ be located, ask for its location rather than inventing an API.
 - Inverse quadratic actions, including common fermion actions:
   `spec/profiles/inverse-quadratic-action-v0.md`. Establish the intended map
   before excluding a solver from AD; no package-specific API is assumed.
+- Self-consistent solutions or temperature response through converged solves:
+  read [the response guidance](references/self-consistent-response.md) and
+  `spec/profiles/self-consistent-response-v0.md`. Distinguish a finite iteration
+  program from a converged solution map.
+- SVD, truncation or forward thermodynamic response: read
+  [the spectral guidance](references/spectral-response.md) and
+  `spec/profiles/spectral-factor-response-v0.md`. Establish the spectral domain;
+  first-order AD plus differences is not second-order AD.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -198,6 +206,18 @@ per scalar, while preserving the independently tested wire and owner map.
 Keep language-neutral contracts, binding-specific remedies, and dated evidence
 in their respective spec/binding/experiment documents. Local contraction plus
 scalar reduction is not evidence for tensor redistribution, SVD or GPU support.
+
+## Diagnose AD performance
+
+For a measured slowdown, memory regression or requested speed comparison, read
+[the AD performance guidance](references/ad-performance.md) and the relevant
+language binding. Separate compilation from warmed execution and same-code
+comparisons from each path's best supported equivalent expression. Profile the
+actual derivative, then test suspected causes with controlled variants. If
+wrapper differentiation dominates, consider a small reusable operation boundary
+while preserving activity, mutation, aliases and saved-state lifetimes. A lower
+rule boundary or fewer copies does not by itself imply faster execution.
+Keep diagnostic prototypes distinct from validated companion implementations.
 
 ## Optional complex BLAS support in Julia/Enzyme
 

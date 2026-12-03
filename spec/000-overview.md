@@ -30,6 +30,14 @@ application-independent example. It includes active operator coefficients,
 cache and cutoff semantics, solve accuracy, accumulation and validation.
 The mathematical contract does not certify arbitrary solve VJPs or higher derivatives.
 
+The proposed [self-consistent response profile](profiles/self-consistent-response-v0.md)
+defines the derivative of a converged constrained solution, including response
+residuals and distributed ownership. The
+[spectral factor response profile](profiles/spectral-factor-response-v0.md)
+defines a bounded real first-order SVD split JVP, spectral-domain checks and
+forward parameter-direction semantics. Neither adds a generic runtime or
+certifies higher derivatives.
+
 The bounded [dense tensor contraction profile](profiles/tensor-contraction-v0.md)
 separates local network contraction plus scalar reduction from future tensor
 redistribution. It has no Cartesian halo requirement.

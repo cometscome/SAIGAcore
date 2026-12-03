@@ -13,10 +13,13 @@ Instructions are not evidence that every described capability is implemented.
 | Plans, saved numerical operands, buffer leases and communicator lifetime | [Resource lifecycle](../spec/060-resource-lifecycle.md) |
 | Fortran kinds, hidden state, descriptors, ABI and lowering | [Language contract](../spec/bindings/fortran.md), [Enzyme guidance](../spec/bindings/fortran-enzyme.md) |
 | Inverse quadratic actions, fixed sources, active caches and true residuals | [Operation contract](../spec/profiles/inverse-quadratic-action-v0.md) |
+| Converged self-consistent solutions versus finite iterations | [Response contract](../spec/profiles/self-consistent-response-v0.md), [skill guidance](../skills/saiga-development/references/self-consistent-response.md) |
+| SVD null spaces, spectral gaps, forward MPI directions and thermal validation | [Spectral response contract](../spec/profiles/spectral-factor-response-v0.md), [skill guidance](../skills/saiga-development/references/spectral-response.md) |
 | Native C++ rule ABI and prepared distributed composition | [Binding guidance](../spec/bindings/cpp-enzyme.md) |
 | Logical/physical tensor maps and distributed contraction acceptance | [Proposed profile](../spec/profiles/distributed-tensor-contraction-v0.md) |
 | View/activity failures and local backend diagnostics | [Skill procedure](../skills/saiga-development/SKILL.md), [Julia binding](../spec/bindings/julia-enzyme.md) |
 | Opaque complex BLAS primitives and saved operands | [Optional generic companion](../implementations/julia-complex-blas/README.md) |
+| Matched AD benchmarks, wrapper/tape costs and operation-level rule boundaries | [Performance guidance](../skills/saiga-development/references/ad-performance.md), [Julia diagnostics](../spec/bindings/julia-enzyme.md#performance-diagnostics) |
 | Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |
 
 ## What belongs in the shared skill

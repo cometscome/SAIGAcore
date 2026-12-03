@@ -1,0 +1,126 @@
+# Diagnose AD performance and choose rule boundaries
+
+Use this guidance when investigating a measured AD slowdown or memory cost.
+It is not a mandatory profiling pass for every integration. Resolve `spec/`
+and implementation paths from the SAIGA checkout located by SKILL.md. Read the
+relevant language binding for backend-specific tools; for Julia use the
+performance section of `spec/bindings/julia-enzyme.md`.
+
+## Establish comparable work
+
+Keep the intended numerical map, requested input activities, output seed,
+mutation and accumulation semantics fixed. Record the actual numerical source,
+loaded derivative rules, compiler/backend versions, optimization settings,
+external-library backend, hardware, threads and process layout. A backend
+warning or a library method name does not establish which implementation ran.
+
+Separate two questions:
+
+- **Same-code comparison:** measure a common supported primal expression to
+  isolate differences between AD paths. Disclose any expression introduced as
+  a workaround for one path.
+- **Best-supported-expression comparison:** measure each path using an
+  appropriate ordinary expression of the same mathematical map. Check primal
+  and derivative equivalence, including mutation and numerical tolerances.
+  A workaround should not silently handicap the reference implementation.
+
+If an experiment excludes existing application AD, keep that isolation intact.
+An allowed reference implementation belongs in a separate comparison environment,
+not in the supposedly independent path.
+
+Report first-call compilation separately from warmed execution. State whether
+the timed region includes forward plus reverse, reverse only with prepared
+state, gradient allocation/reset, workspace setup or communication. Report an
+end-to-end fresh-gradient measurement when that is the intended use; a reused
+buffer or reverse-only timing answers a different question. Keep valid primal
+state and correct gradient baselines across repeated samples.
+
+Use the same measurement protocol and comparable accuracy across alternatives.
+Record warmup, sample/batch counts, GC/allocator policy and timing dispersion.
+Run competing benchmarks sequentially; repeat or alternate matched runs when
+drift matters. Identify shared-machine noise. Before generalizing a speedup,
+measure relevant sizes and layouts: small-call overhead and large numerical
+kernels can have different bottlenecks.
+
+## Locate the cost before choosing an optimization
+
+Trace the executed path from the application through generic wrappers to
+numerical kernels and their selected derivative rules. Profile CPU time and
+allocation stacks. Inspect the actual generated derivative or augmented-forward
+IR when the wrapper obscures saved state or native allocation calls.
+
+Distinguish primal storage, cotangents, saved numerical operands, generated
+control-flow tape, reverse temporaries, communication buffers and allocator/GC
+work. A large tape may represent wrapper branches or iteration state rather
+than a copy of the numerical input. An inactive input can still lead a selected
+rule to construct an expensive shadow representation; inspect the rule and
+call-site annotations before attributing that cost to numerical differentiation.
+
+Keep managed-runtime bytes, native allocations, cumulative allocated bytes,
+allocation counts and peak live memory separate. State the profiler's coverage
+and sampling limits. Inclusive samples overlap with callees; do not add them as
+independent costs. Static IR callsite counts are not dynamic call counts or time
+fractions. Neither type-stable wrappers nor an allocation-free primal establish
+an efficient reverse pass.
+
+## Test a causal explanation
+
+Use controlled variants to separate plausible causes, such as saved-input
+copies, reverse temporaries, shadow/view construction, wrapper differentiation
+and external-library substitution. Change one factor at a time where practical,
+retain an adjacent baseline, and validate gradients before timing. Report
+coupled changes explicitly: moving a rule boundary may bypass primal dispatch
+as well as its differentiated tape, while bypassing a view may also remove
+lookup and iteration. Do not assign all saved time to one component without
+isolating it.
+
+Treat fewer allocations as evidence about memory, not automatically about
+speed. If removing copies barely changes time, investigate the remaining hot
+path. Keep application-storage shortcuts in the integration experiment; they
+require a proven logical-to-physical map and are not generic SAIGA APIs.
+
+## Choose a small reusable boundary when measurements justify it
+
+Ordinary backend differentiation remains the default. First consider an
+equivalent supported primal expression or a small representation/call-boundary
+change. If wrapper differentiation dominates, consider a rule at the smallest
+reusable operation that captures the relevant semantics, such as a matrix
+product. A rule only at an external ABI call can leave expensive wrappers above
+it; moving it higher is an option to measure, not a universal optimization.
+
+Reuse an existing generic primitive's forward/reverse implementation when
+compatible. Keep operation-level rules in the backend companion or binding,
+and document input types, layout, activity, coefficients, aliases, mutation,
+saved-state lifetime and derivative order. Do not replace an entire application
+with a handwritten pullback merely to avoid wrapper costs. Check for conflicting
+registrations and expose unsupported configurations explicitly.
+
+Retain input snapshots unless the backend's overwrite/lifetime analysis or an
+explicit contract establishes that reverse can still read the correct values.
+Direct accumulation into a shadow needs correct transpose/conjugation, baseline
+and alias semantics. An inactive input does not authorize removing an active
+workspace shadow, marking a whole operation inactive, or sharing writable
+cotangents with primal data. Handle constant-view overhead through a supported
+representation or a justified rule; do not assume all view reverses are no-ops.
+
+## Validate and promote only the supported result
+
+For a rule or representation change, exercise the supported partial activities,
+nonzero gradient baselines, repeated calls, overwrite versus accumulation,
+views/aliases and input mutation between augmented forward and reverse. For
+complex rules, include transpose/conjugation and independent real/imaginary
+coordinate checks under the documented cotangent convention. Verify rejection
+before mutation for unsupported aliases. Use independent finite differences or
+an adjoint reference, then return to the requested application composition.
+
+Before promoting a prototype, run the relevant companion regression suite and
+compatibility checks. Distinguish a diagnostic variant, a tested implementation
+and a documented proposal. A small composition passing does not certify the
+full operation family, higher derivatives, devices or distributed execution.
+
+Report the observed bottleneck, intervention, remaining coupled effects,
+correctness evidence and measured scope. Keep dated timings, package-specific
+layouts and application reproducers outside the generic skill distribution.
+Do not encode one experiment's speedup, preferred backend setting or compiler
+workaround as a universal requirement. Skill guidance does not implement a new
+AD algorithm or automatically enable an optimization.
