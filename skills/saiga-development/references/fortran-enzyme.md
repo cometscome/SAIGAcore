@@ -1,115 +1,73 @@
-# Fortran / Enzyme integration
+# Fortran automatic differentiation
 
-Read this when extending SAIGA to Fortran, diagnosing a Fortran AD boundary,
-or using Lattice Tool Kit (LTK). Resolve repository paths below from the SAIGA
-checkout located by SKILL.md. This file guides decisions; version pins,
-commands, numerical tolerances and dated results belong in the binding and
-executable example, not duplicated here.
+Use this guidance for a Fortran application integration. Resolve all repository
+paths from the SAIGA checkout located by SKILL.md. Read
+`spec/bindings/fortran.md` first and, when using Enzyme,
+`spec/bindings/fortran-enzyme.md`. No application-specific source is required
+to understand these contracts. Version pins and failure reproducers belong
+with the experiment that demonstrates them, not in universal skill rules.
 
-## Start with the demonstrated boundary
+## Establish the intended calculation
 
-Read `spec/bindings/fortran-enzyme.md`. For Wilson gauge action, also read
-`spec/profiles/wilson-gauge-serial-v0.md` and
-`examples/ltk-fortran-enzyme/README.md`, then inspect the bridge and tests.
+Read the selected build path and actual routines before choosing the derivative
+boundary. Identify the equation, fixed sources, requested fields/parameters,
+normalization, adjoint ordering, hidden state and mutation. Check an independent
+primal when semantics are uncertain; AD and finite differences can agree for
+the wrong function. Separate compiling/running the application, a minimal AD
+probe and differentiation of the real numerical call graph.
 
-Separate three milestones: compiling/running the original application,
-differentiating a small scalar/complex example, and differentiating the actual
-application call graph. A successful toy does not establish derived-type or
-application support. Return to the original numerical entry point before
-claiming integration. A thin scalar-loss wrapper is appropriate; replacing
-the original calculation with the independent reference is not evidence that
-the original code differentiates.
+For a fixed-source inverse quadratic action, read
+`spec/profiles/inverse-quadratic-action-v0.md`. The common fermion example is
+language-independent: a justified implicit rule excludes solver iterations,
+while AD still differentiates the operator. Preserve the true action separately
+from the derivative-only bilinear. Keep active coefficients and caches visible,
+check true residuals before accumulation, and do not generalize the shortcut to
+arbitrary solve outputs or higher derivatives.
 
-The recorded LTK experiment calls original `meas1` through `gauge_action`,
-including serial periodic wing updates. Enzyme generates the local and halo
-derivatives. SAIGA contributes contracts and independent validation here;
-there is no Fortran SAIGA MPI runtime or handwritten gauge-force rule in this
-path. Explain this division when asked what SAIGA adds.
+## Inspect Fortran representation
 
-## Visibility, ABI and state
+Check numerical kinds and implicit typing, ABI/module compatibility, lower
+bounds, component order, descriptors, aliases and storage lifetimes. INTENT is
+not an activity annotation. Mixed records require separate treatment of numerical
+cotangents, fixed metadata and resources. A successful explicit-shape example
+does not certify allocatable/pointer components or noncontiguous sections.
 
-- Ensure the selected backend sees the numerical bodies. The LTK fixture
-  combines compatible Flang LLVM bitcode before the Enzyme pass. A successful
-  gfortran build or a callable native library alone does not establish AD
-  visibility. Inspect actual opaque calls and compiler runtime helpers.
-- Keep module files and native interfaces consistent with the chosen
-  toolchain. Record kinds, array lower bounds, extents, record layout, hidden
-  arguments and contiguity. `SEQUENCE` does not imply `bind(C)` interoperability.
-  Do not infer C/Julia ABI compatibility from a same-compiler Fortran test.
-- Explicit-shape record-array success does not establish assumed-shape,
-  allocatable/pointer-component or polymorphic support. Noncontiguous arguments
-  can introduce temporaries and copy-back; check primal/shadow index maps and
-  alias lifetimes before claiming a borrowed view.
-- `intent(in/out/inout)` is not an activity, ownership or output-seed annotation.
-  Classify numerical data, structural metadata and workspaces by the requested
-  derivative. Preserve active workspace shadows even when the workspace is
-  not a requested input.
-- Prefer an existing explicit-argument entry when it captures the requested
-  calculation. If COMMON, SAVE or module state participates, account for its
-  active storage, shadows, mutation and cross-call lifetime. Choosing LTK's
-  explicit `meas1` path does not certify differentiation of the HMC global state.
+Account for COMMON/SAVE/module state and runtime allocation/assignment calls.
+Prefer small boundary/representation changes that preserve numerical arithmetic
+when the backend needs them. Prove primal equivalence and disclose source changes
+and copies. For an intended in-place alias, use a valid interface rather than
+assuming the legacy alias is legal. Never discard a reachable error path.
 
-## Diagnose lowering without changing the derivative
+If compiler type information is insufficient, audit the actual lowered graph
+before considering a scoped metadata bridge. Reject unsupported lowering and
+verify that removing metadata recovers the original numerical IR. Do not infer
+inactivity from LLVM integer accesses or silence failures with Const. A prior
+workaround is evidence to investigate, not a required transformation for a new
+compiler or unrelated application.
 
-Preserve the raw failure and exact toolchain settings before applying a
-workaround. The recorded LTK pipeline fails on integer `1 - parity` without
-additional type information. Its successful `annotate_types.py` supplies
-truthful internal Enzyme type metadata for an audited, pinned lowering; it
-does not change numerical instructions, input activity or mathematical rules.
+## Validate the requested derivative
 
-Do not copy this into a generic "integers are inactive" pass: LLVM integer
-storage can carry floating-point bits. Reuse the bridge only inside its
-source/compiler/call-graph restrictions. For another application or compiler,
-inspect the representation anew, preserve the requested activity, and reject
-unsupported reinterpretations or opaque operations. Do not loosen checks
-merely to obtain a successful compilation. Frontend-provided type information
-is preferable when available and verified.
+Test field-only, coefficient-only and joint activity when requested. At zero
+coefficient, preserve its derivative path even if the primal term vanishes.
+Rebuild active caches in AD or provide a correct cache derivative; refresh native
+primal caches for every perturbed evaluation too. Distinguish the derivative of
+a legacy cutoff from a deliberately chosen smooth family and document semantic
+changes separately from compiler adaptations.
 
-Keep compiler remedies in the binding, separate from language-neutral SAIGA
-requirements. After source/compiler changes, rerun the raw compatibility case
-and numerical acceptance checks; if the raw path succeeds, test that path
-fully before retiring the bridge. Removing added metadata should recover the
-original numerical IR for a metadata-only claim. Retain rejection checks for
-the unsafe lowerings the bridge explicitly excludes.
+Use independent primal/adjoint checks and complete-action finite differences
+with the same fixed sources and fresh solves. Exercise nonunit seeds, scalar
+and field baselines, repeat calls, overwrites and saved-state preservation.
+For HMC, validate force conventions, H=K+S step-size behavior, reversal and paired
+trajectories. Keep this application-specific acceptance work out of unrelated
+kernel requirements. Match accuracy, warmup and allocator policy for timings.
 
-## Shadows, halos and gauge validation
+Large aggregates or shadow initialization can cause compiler/resource problems;
+explicit active workspace arguments may help, but require fresh correctness and
+size tests. Report copies, persistent storage, stack, heap and tape separately.
+No CG tape does not imply low-memory operator reverse.
 
-A mixed Fortran record's AD shadow is not automatically a usable application
-field: numerical cotangents and structural metadata have different roles.
-If future communication needs a field-like view, borrow valid primal metadata
-and alias the actual shadow numerical storage under I-SHADOW; avoid copying or
-accumulating the same gradient twice.
-
-For a fresh scalar gradient, initialize numerical shadows to zero. For
-accumulation, preserve completed owned baselines and initialize output-ghost
-seeds according to the requested objective. Nonzero ghost shadows are seeds
-for output uses, not arbitrary baselines that survive an overwrite. Test
-poisoned input ghosts, zero old-ghost sensitivity, unchanged owned primal data,
-and repeated reverse calls with nonzero owned baselines.
-
-Keep intended halo routing, its independently specified adjoint, and full
-action finite differences as separate checks. Include periodic seams and all
-corners the application consumes or claims valid. Use an independent primal
-reference and a step sweep where useful; do not rely only on a matching
-forward/reverse pair or the application's existing analytic force.
-
-For a real loss on complex links, specify the real inner product and real/imag
-cotangent convention. Distinguish the ambient matrix gradient from an SU(3)
-tangent derivative and from the application's HMC-force convention. Boundary
-tangent checks do not certify all generator normalizations or a full HMC
-trajectory derivative. Use the Wilson profile's scope when reproducing that
-fixture, rather than imposing Wilson-specific tests on unrelated applications.
-
-## Extending to MPI is a separate implementation task
-
-Read `spec/050-communication-adjoint.md` and `spec/060-resource-lifecycle.md`.
-Identify the actual application rank map, transfer stages and regions before
-reusing an existing plan. LTK's MPI rank convention differs from the current
-Julia Cartesian profile; later wing transfers include earlier wings. The
-current Julia face-only contract is not a full corner-halo implementation.
-
-Specify reverse stage order, owner-add semantics, overwritten destination
-seeds, complex wire order, communicator/module interoperability and buffer
-lifetimes. Validate the intended map, adjoint and composed objective across
-the requested decompositions. Serial halo success and upstream `WithMPI`
-sources are evidence to inspect, not proof of working distributed AD.
+When the operator uses MPI or another transport, additionally follow
+`spec/050-communication-adjoint.md` and `spec/060-resource-lifecycle.md` for its
+actual maps, seed semantics and resource lifetime. Serial success and compatible
+linking are not distributed conformance. Distinguish backend capability, a
+binding remedy, contract coverage and implemented runtime support in the result.

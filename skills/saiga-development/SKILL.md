@@ -33,11 +33,14 @@ be located, ask for its location rather than inventing an API.
   section below and `implementations/julia-complex-blas/README.md`.
   Resolve repository paths from the
   located SAIGA project, not the installed skill directory.
-- Fortran / Enzyme or LTK integration: read
-  [the Fortran integration guidance](references/fortran-enzyme.md), then
-  `spec/bindings/fortran-enzyme.md` and the requested operation profile.
-  The recorded LTK result is serial local AD with a bounded compiler bridge;
-  it does not establish a Fortran MPI runtime.
+- Fortran integration: read
+  [the Fortran guidance](references/fortran-enzyme.md), then
+  `spec/bindings/fortran.md` and the requested operation profile. When using
+  Enzyme, also read `spec/bindings/fortran-enzyme.md`. A language contract or
+  historical compiler workaround does not certify all Fortran applications.
+- Inverse quadratic actions, including common fermion actions:
+  `spec/profiles/inverse-quadratic-action-v0.md`. Establish the intended map
+  before excluding a solver from AD; no package-specific API is assumed.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -69,6 +72,21 @@ disagree, identify the discrepancy and resolve only what the task requires.
   resolve an AD error by making an active communication operation inactive.
 
 ## Implement and test the requested slice
+
+Before changing an operator, action, differentiation target or solver boundary,
+read the executed implementation and establish its mathematical map. Identify
+fixed sources, requested fields and coefficients, normalization, adjoint order,
+boundaries, hidden state and mutations. Validate an independent primal when
+semantics are uncertain; matching AD and finite differences of the wrong map
+is not enough. This is a targeted audit, not a requirement to reread an entire
+application for an unrelated edit.
+
+Exclude solver iterations only under a justified operation-level derivative.
+For inverse quadratic actions use the profile above, preserve the true action
+separately from the derivative-only functional, and reject inadequate solves
+before accumulating gradients. Preserve active parameter/cache dependencies,
+including at zero, and distinguish a deliberate smooth family from legacy
+cutoff semantics. Compiler representation adaptations need separate validation.
 
 State the intended function, differentiated inputs, mutation behavior,
 decomposition and supported backend. Choose a small meaningful example before

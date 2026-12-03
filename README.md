@@ -20,8 +20,13 @@ adapters and external application source are not required.
 - [Example map](examples/README.md): ordinary functions, custom fields, and the
   optional explicit Region Program.
 - [Julia / Enzyme binding](spec/bindings/julia-enzyme.md): concrete backend settings.
-- [Fortran / Enzyme binding](spec/bindings/fortran-enzyme.md): experimental serial
-  LTK gauge-action AD, including a checked LLVM type-metadata bridge.
+- [Fortran contracts](spec/bindings/fortran.md): kinds, arrays, hidden state,
+  aliases, ABI and validation for different Fortran applications.
+- [Fortran / Enzyme guidance](spec/bindings/fortran-enzyme.md): backend-specific
+  visibility, type information and scoped compiler adaptations.
+- [Inverse-quadratic actions](spec/profiles/inverse-quadratic-action-v0.md):
+  an implicit first-order boundary, with fermion actions and active operator
+  coefficients as application-independent examples.
 - [Complex BLAS companion](implementations/julia-complex-blas/README.md): optional
   generic complex GEMM and dotc reverse rules.
 

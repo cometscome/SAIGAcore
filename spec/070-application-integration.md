@@ -12,6 +12,53 @@ binding; Enzyme annotation types are not language-independent SAIGA concepts.
 
 ## 1. Value, metadata, resource and cache are different roles (I-STATE)
 
+### Identify the requested map before its derivative (I-MAP)
+
+For a new or changed action/operator/solver boundary, establish the mathematical
+map from the implementation actually executed, including its build-selected
+variants and hidden state. Record the correspondence of program variables to
+inputs, fixed sources, intermediate solutions and outputs. Specify operator
+ordering, boundary phases, normalization and the requested variation. An
+independent primal reference tests this intended map; AD versus finite
+differences of the same wrong map is not sufficient evidence.
+
+An implicit operation-level derivative may replace differentiation of a solver's
+iterations only under its stated mathematical assumptions. It must preserve
+the requested derivatives and distinguish the physical output from any
+derivative-only functional. A successful local representation adaptation must
+be reported as such, with primal equivalence checks; it is not evidence that
+the original lowering works unchanged. See the
+[inverse quadratic profile](profiles/inverse-quadratic-action-v0.md).
+
+When comparing performance, match the mathematical workload, numerical accuracy,
+compiler settings, warmup and allocator policy. Report timing ranges and separate
+kernel, solver, complete-application, compilation and memory costs. A scalar
+local-gradient timing alone does not establish full-application performance.
+Application-specific acceptance conditions belong in the operation profile.
+
+### Requested parameter dependencies (I-PARAMETER)
+
+A numerical coefficient is active when its derivative is requested, even when
+its current value is zero or the application stores it beside structural
+metadata. Declare partial versus total derivatives, fixed sources and any
+parameter-to-operator normalization. Derived caches must preserve every
+requested dependency: rebuild them inside the AD boundary or provide the
+correct cache derivative. Freezing a solver's saved vectors under a justified
+implicit rule does not authorize freezing a parameter-dependent operator cache.
+
+Audit branches that suppress small coefficients before promising derivatives.
+State whether the target is the legacy piecewise program or a smooth physical
+family. Removing a cutoff is a semantic change, even when the expressions agree
+away from the cutoff; report it separately from representation-only adaptations.
+
+For each supported activity combination, validate independent primal semantics,
+fresh-primal finite differences, nonunit seeds and repeated accumulation onto
+existing field and scalar baselines. Include zero and small coefficients when
+those cases belong to the declared domain. A finite-difference test must hold
+the declared fixed quantities constant, including sources generated earlier
+from the operator. These obligations do not claim active-source, trajectory or
+higher-order derivatives without separate contracts and evidence.
+
 A field object can contain differentiable numerical storage, fixed structural
 metadata, borrowed resources and mutable derived caches. Classify these by
 their role in the requested calculation, not by their language-level type.
@@ -175,6 +222,7 @@ Neither proves independent-agent reproducibility or formal correctness.
 
 | Obligation | Executable reference | Remaining gap |
 |---|---|---|
+| I-MAP / I-PARAMETER | Integration-specific independent primal and derivative checks; no generic detector | Operator semantics, active caches and cutoff handling require per-binding evidence |
 | I-STATE / I-SHADOW | `examples/distributed-primitives-enzyme/test/mixed_field_mpi_case.jl` | Active metadata and general shadow cost |
 | I-AD-BOUNDARY | Same mixed-field test and `callable_mpi_case.jl` | Other annotations, widths and backends |
 | I-TOPOLOGY | `cartesian_2d_mpi_case.jl`, `matrix_components_mpi_case.jl` | Same-shape incompatible-plan rejection |

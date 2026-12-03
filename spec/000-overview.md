@@ -18,11 +18,17 @@ separate local backend package, not a general complex MPI or GPU implementation.
 Language-neutral requirements live in the numbered contracts. Concrete Julia
 annotations and optional compiler settings are documented separately in
 [the Julia / Enzyme binding](bindings/julia-enzyme.md). Runtime activity is an
-optional backend setting, not a SAIGA requirement. The experimental
-[Fortran / Enzyme binding](bindings/fortran-enzyme.md) validates local AD through
-unchanged LTK numerical code under the [serial Wilson profile](profiles/wilson-gauge-serial-v0.md).
-It includes a version-specific LLVM type-metadata bridge, not a Fortran MPI
-runtime or a general second-language implementation of SAIGA.
+optional backend setting, not a SAIGA requirement.
+[Fortran contracts](bindings/fortran.md) cover language-specific kinds, storage,
+state and ABI obligations; [Fortran / Enzyme guidance](bindings/fortran-enzyme.md)
+separately describes backend visibility and audited lowering adaptations.
+Neither document is a general Fortran AD runtime or a compiler support guarantee.
+
+The proposed [inverse-quadratic action profile](profiles/inverse-quadratic-action-v0.md)
+defines a first-order solver boundary and uses fermion actions as a common,
+application-independent example. It includes active operator coefficients,
+cache and cutoff semantics, solve accuracy, accumulation and validation.
+The mathematical contract does not certify arbitrary solve VJPs or higher derivatives.
 
 The bounded [dense tensor contraction profile](profiles/tensor-contraction-v0.md)
 separates local network contraction plus scalar reduction from future tensor

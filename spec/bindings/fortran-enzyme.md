@@ -1,166 +1,90 @@
-# Fortran / Enzyme binding
+# Fortran / Enzyme binding guidance
 
-Status: experimental **serial local-AD binding**, validated with LTK on
-2026-12-03. This is not a Fortran implementation of SAIGA's MPI runtime or
-collective driver. The language-neutral contracts remain in [010](../010-kernel-boundary.md),
-[020](../020-opaque-application-contract.md), [050](../050-communication-adjoint.md)
-and [070](../070-application-integration.md).
+Status: experimental backend guidance, subordinate to the language-specific
+[Fortran contracts](fortran.md) and language-independent SAIGA specifications.
+It is application-independent. It does not provide a general Fortran SAIGA
+runtime, certify every frontend, or prescribe application field types.
 
-## Supported experimental slice
+## Backend-visible numerical code
 
-The [LTK experiment](../../examples/ltk-fortran-enzyme/README.md) calls unchanged
-application code through `gauge_action(u,beta)`. The wrapper constructs the
-Wilson scalar loss from `meas1(u,plaq)`; Enzyme differentiates the actual LTK
-matrix products, conjugations, shifts and serial periodic wing updates.
-No hand-derived force, application pullback or communication derivative is
-installed. LTK's analytic HMC force is not used as an implementation or oracle.
+For LLVM-level Enzyme integration, make the selected numerical bodies visible
+as compatible LLVM IR/bitcode, or supply a supported derivative interface for
+opaque calls. A native Fortran library successfully called by a driver does not
+by itself establish that Enzyme can differentiate the implementation. Record
+the frontend, LLVM and Enzyme revisions and pass/link order actually used.
 
-The application retains its `g_field0` / `g_field1` types and numerical source.
-The bridge and test driver import Enzyme; the application does not. The bridge
-uses the ordinary-function path, without Region Programs or footprints.
+Start with the normal supported frontend/backend path. Check the requested
+real/complex operations, derived-type layout and input activity, then return
+to the actual application operator. Do not substitute a separately rewritten
+reference operator and describe that as differentiation of the original code.
+The independent reference is a correctness oracle, not the implementation.
 
-| Concern | Tested representation |
-|---|---|
-| Objective | One real(8) scalar, unit reverse seed, one process |
-| Activity | All numerical link entries of `u` active; `beta` fixed |
-| Input / mutation | Owned entries preserved; `meas1` overwrites periodic ghosts |
-| Cotangent | Distinct `g_field0(4)` storage, real/imaginary components as in C-COMPLEX-COPY |
-| Metadata | Integer parity/direction and compile-time geometry, not cotangents |
-| Local workspace | Original LTK temporaries; Enzyme owns their derivative/tape requirements |
-| ABI | Same-compiler Fortran calls, explicit-shape arrays, fixed-size SEQUENCE records |
-| Compiler | Flang/LLVM 21.1.8; Enzyme commit `6d31bfedec0202322bb29e7f3130817680bac66c` |
-| Pipeline | Flang `-O1 -flto`, `llvm-link`, checked type metadata, Enzyme pass, final `-O2` link |
+## Recover type information only with evidence
 
-Only the shapes, inputs and activities in the evidence are validated. Dynamic
-descriptors, allocatable/pointer **components**, assumed-shape AD entry points,
-polymorphism, active coefficients, overlapping storage, GPU, MPI, higher
-derivatives and full HMC differentiation are outside this slice. Allocatable
-containers in the *test driver* do not establish AD support for allocatable
-components: the differentiated callee receives the ordinary explicit-shape
-record array.
+Mixed numerical and structural storage may lose type information during
+lowering. If a bounded metadata bridge is necessary, audit the source, actual
+reachable IR and storage interpretation before adding truthful type hints.
+LLVM integer-typed accesses can carry floating-point bits; neither an integer
+SSA type nor a field offset is a universal proof of inactivity.
 
-## Binding obligations
+Restrict the bridge to the audited kinds, widths, layout and call graph. Detect
+unsupported casts/reinterpretations, indirect or opaque calls, and mixed-storage
+cases it cannot justify. Allocation-wide hints require proof of the allocation's
+storage type and lifetime, not a blanket assumption about pointers. Prefer
+frontend/backend type support where it works and is validated.
 
-### F-VISIBILITY: make the numerical call graph visible
+A metadata-only claim requires recovery of the original numerical IR when added
+annotations are removed. Include negative tests for unsupported lowering and
+numerical checks of the differentiated map. Metadata must not change activity,
+replace operations or suppress an active dependency. Version-specific metadata
+interfaces are backend implementation details, not SAIGA Core requirements.
 
-A native binary or shared-library call is not automatically differentiable.
-Compile the relevant Fortran units to compatible LLVM IR and combine them before
-the Enzyme pass, or supply supported rules at actual opaque boundaries. Merely
-calling a gfortran-built library from another language does not satisfy this.
+## Globals, descriptors and runtime calls
 
-The experiment compiles the pinned LTK module, `su3`, random-library link
-dependency, serial boundary file and `meas1` separately, then links their
-bitcode with the bridge and driver. Random generation is not in the AD call
-graph. Backend choices belong to this binding, not SAIGA Core. `-O1` here is a
-versioned prerequisite for the audited lowering; it is not a universal
-requirement for Fortran or Enzyme.
+Enzyme must receive compatible shadows for active storage, including scratch
+and hidden state used by the selected operator. Diagnose active-global failures
+separately from unsupported allocatable/descriptor or runtime-call derivatives.
+Adding a shadow for a global does not solve every subsequent lowering problem.
 
-### F-ABI: preserve representation across the derivative boundary
+Possible scoped remedies include explicit state arguments, local/private scratch,
+fixed-size results, or explicit field assignments for a trivial constructor.
+Apply a remedy only after identifying the failing boundary and validating the
+intended primal equivalence. These are optional binding adaptations, not evidence
+of general active COMMON, arbitrary allocation or constructor support.
+Preserve activity and side effects; never use Const merely to silence a failure.
 
-Fortran arguments are normally passed by reference. Function results and
-array descriptors can introduce hidden arguments. Use interfaces and module
-files from the same toolchain and record kinds, lower bounds, extents,
-contiguity and record layout. Do not assume `.mod` portability between compilers.
+Large aggregate initializers may expand excessively during LLVM optimization.
+Explicit active workspace arguments with caller-owned zero shadows can change
+that representation while preserving the map. Check compile/resource costs and
+correctness on the requested larger shape after the adaptation. This does not
+establish scalable or allocation-free reverse execution.
 
-The tested LTK records contain `COMPLEX*16` arrays and two default integers.
-Their LLVM representation is audited as double pairs and i32 metadata.
-`SEQUENCE` is not a C-interoperability declaration. This experiment neither
-casts the record to a C struct nor exports a `bind(C)` interface. A future
-C/Julia bridge must define its own interoperable ABI, ownership and lifetime;
-do not infer one from the native Fortran result.
+## Solver and custom-rule boundaries
 
-Passing a noncontiguous section can create a temporary and copy-back. A future
-view/descriptor binding must prove primal and shadow index/alias correspondence
-and lifetime under [070](../070-application-integration.md). Equal shape alone
-does not establish that correspondence. The current fixture passes complete,
-contiguous record arrays.
+For the [inverse-quadratic action profile](../profiles/inverse-quadratic-action-v0.md),
+compile or delimit the primal solver outside the differentiated operator graph.
+Hold only the mathematically justified saved vectors fixed. Fields, requested
+coefficients, active caches and operator communication remain differentiable.
+Enzyme generates the operator derivative; the inverse-action identity is an
+explicit mathematical boundary rule, not differentiation of the solver.
 
-### F-TYPES: restore truthful types, never remove numerical activity
+If a custom rule is necessary for an unsupported primitive, target its actual
+boundary and specify aliasing, mutation, activity and lifetime semantics. Verify
+that the configured pass pipeline consumes rule registration and selects the
+intended rule; registration data alone is not evidence of execution. Preserve
+the failing reproducer and the exact working pass order as versioned binding
+evidence, without imposing those pass names on every backend version.
 
-The tested default Flang-21/Enzyme pipeline **fails** on unchanged LTK:
-`gshift1`'s integer `1 - parity` is treated as an unknown active operation.
-The raw diagnostic is retained and executable. The successful pipeline and its
-failure reproducer are versioned together rather than treating a local compiler
-workaround as a language-wide requirement.
+## Claim and validation boundaries
 
-The successful workaround is a narrow LLVM **type-metadata** bridge. For the
-pinned sources and `-O1` lowering, it attaches `enzyme_truetype` Integer metadata
-to scalar i32 memory accesses and Float@double metadata to scalar double
-accesses in the two AD entry points' reachable call graph. No instruction,
-numerical formula, activity selection or derivative is replaced. Bit-copy
-operations remain differentiated by Enzyme. This is a backend integration
-dependency on Enzyme's internal metadata format, not a new SAIGA annotation
-language or a generic Fortran compiler pass.
+Validate U-only or analogous field-only activity, parameter-only activity and
+joint activity separately when supported. Include nonunit seeds, existing
+baselines, saved-state preservation and independent finite differences. Follow
+F-VALIDATE for the capability record, including source/IR changes and rejected
+features. A compiler workaround, ordinary Enzyme differentiation, SAIGA contract
+coverage and a distributed SAIGA runtime are distinct claims.
 
-Why the restriction matters: an LLVM integer can hold floating-point bits.
-Blindly declaring all integer-typed memory inactive is invalid. The fixture
-pins and checks original source bytes, checks the compiler revision, audits
-the reachable graph and rejects bitcasts, pointer/integer reinterpretation,
-indirect/opaque calls, vector accesses and unaudited integer load/store widths.
-The audited LTK source contains only complex-double numerical storage and
-integer metadata in this path. This combination is bounded evidence, not a
-proof for arbitrary LLVM IR. Compiler/source changes require a fresh audit and
-the same numerical tests. Unsupported lowering must fail explicitly.
-
-The metadata fix does not create a handwritten derivative, mark the halo
-inactive, activate constant inputs, or require runtime-activity detection.
-Separate first-party type information emitted by a future frontend would be
-preferable; successful native lowering should replace this workaround when
-the raw compatibility test starts passing.
-
-### F-STATE: separate numerical shadows from metadata and hidden state
-
-Initialize numerical cotangents separately from metadata. For a fresh scalar
-gradient, set all numerical shadow entries to zero. For accumulation, retain
-the completed **owned** gradient baseline while setting output-ghost seeds to
-zero. Nonzero ghost shadows would seed extra uses of the overwritten output;
-they are not an unrelated baseline that can be preserved unchanged.
-
-The test uses two reverse calls and verifies `baseline + 2*gradient`, zero old
-ghost sensitivity, and unchanged owned primal entries and primal metadata.
-It does not assert that AD-generated shadow metadata is a valid application
-field. A future communication adapter must borrow the primal metadata and
-alias the actual shadow numerical storage if reconstruction is needed, per
-I-SHADOW. It must not duplicate numerical accumulation.
-
-Fortran `intent(in/out/inout)` describes permitted definition/use; it does not
-specify activity, output seeds, distributed ownership, or cotangent zeroing.
-In particular, `intent(out)` on a workspace is not an instruction to make its
-shadow inactive.
-
-LTK's HMC entry uses `COMMON /config/`, but the selected `meas1` path accepts
-`u` explicitly. This avoids differentiating hidden global state. A future
-COMMON/SAVE/module-state integration must account for every active storage
-location and its shadow, cross-call mutation and reentrancy. Merely marking
-global data constant would change the requested derivative.
-
-### F-BOUNDARY: preserve the whole map consumed by the objective
-
-In the serial LTK path, `set_wing_g2` is ordinary copy code, differentiated by
-Enzyme. Its x, y, z, t updates progressively fill a complete periodic halo,
-including corners. The test checks labelled destinations, the independently
-specified transpose, and the real inner-product law. Reverse adds ghost
-contributions to their true owners and consumes overwritten ghost cotangents.
-There is no custom halo pullback in this experiment.
-
-For an MPI extension, introduce prepared communication operations with the
-same semantics and reverse their epochs in reverse order. LTK's MPI variants
-use an x-y rank convention different from the current Julia Cartesian profile
-and include previously filled wings in later transfers. The current Julia
-face-only profile cannot be assumed to implement that full map. Specify rank
-mapping, staging/regions, complex wire order, buffer/communicator ownership,
-output seeds and lifetime, then run the three independent checks in `050`.
-Neither this serial result nor the presence of `WithMPI` files establishes MPI
-support. Interoperability between MPI modules/handles must also be explicit.
-
-## Evidence and conformance boundary
-
-The [serial Wilson profile](../profiles/wilson-gauge-serial-v0.md) states the
-mathematical and numerical obligations independently of compiler details.
-The [example results](../../examples/ltk-fortran-enzyme/README.md) record exact
-commands, revisions, source hashes, shapes, tolerances, errors and failures.
-
-The existing Julia regressions are separate; they were not rerun merely to add
-this binding document. No existing Julia runtime or communication code changed.
-No memory/performance claim is made: local AD can allocate tape, temporary
-arrays and shadows even when the original function mutates its halos in place.
+Retain versioned failure reproducers with the experiment that needs them.
+On upgrades, rerun the raw path and remove a workaround only after validating
+the replacement. Dated application experiments may motivate these rules but
+are not prerequisites for understanding or using this binding guidance.
