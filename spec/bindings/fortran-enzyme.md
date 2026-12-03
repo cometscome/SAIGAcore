@@ -88,3 +88,14 @@ Retain versioned failure reproducers with the experiment that needs them.
 On upgrades, rerun the raw path and remove a workaround only after validating
 the replacement. Dated application experiments may motivate these rules but
 are not prerequisites for understanding or using this binding guidance.
+
+## Optional complex product, QR and SVD rules
+
+The [Fortran companion](../../implementations/fortran-complex-linalg/README.md) provides opt-in first-order forward and reverse
+Enzyme boundaries backed by shared complex128 mathematical kernels. Its supported
+slice is compact serial CPU storage, Q-only full-column-rank QR, and positive
+simple-spectrum thin SVD for phase-invariant losses. It specifies saved-state
+ownership, input-gradient accumulation and output-seed consumption. Run its
+language-specific tests; common formulas alone do not establish binding/ABI
+correctness. This is separate from the real square spectral-factor profile and
+does not certify arbitrary tensor objects, distributed factorizations or AD2.

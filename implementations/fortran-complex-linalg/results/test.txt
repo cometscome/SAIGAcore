@@ -1,0 +1,8 @@
+ case 0 5 3 passed
+ case 1 5 3 passed
+ case 2 5 3 passed
+ case 3 5 3 passed
+ case 2 3 5 passed
+ coordinate_checks 300 max_fd_error 1.4192119701661454E-09
+ rule_counts 14 28 28
+FORTRAN_PASS

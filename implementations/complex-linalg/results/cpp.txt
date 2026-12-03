@@ -1,0 +1,9 @@
+case 0 5x3 passed
+case 1 5x3 passed
+case 2 5x3 passed
+case 2 3x5 passed
+case 3 5x3 passed
+case 4 5x3 passed
+coordinate_checks 360 max_fd_error 2.79005e-09
+rule_counts 26 55 55
+CPP_PASS

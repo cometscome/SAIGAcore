@@ -1,0 +1,90 @@
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !33 !enzyme_augment !34 !enzyme_gradient !35 void @saiga_zmatmul(i32, i32, i32, ptr, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !36 !enzyme_augment !37 !enzyme_gradient !38 void @saiga_zqr_q(i32, i32, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zqr_q_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !36 !enzyme_augment !37 !enzyme_gradient !38 void @saiga_zqr_q(i32, i32, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zqr_q_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !33 !enzyme_augment !34 !enzyme_gradient !35 void @saiga_zmatmul(i32, i32, i32, ptr, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !39 !enzyme_augment !40 !enzyme_gradient !41 void @saiga_zsvd(i32, i32, ptr, ptr, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zsvd_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack160, ptr %.repack161, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack, ptr %99, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack160 = load double, ptr %.elt159, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack = load double, ptr %98, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !39 !enzyme_augment !40 !enzyme_gradient !41 void @saiga_zsvd(i32, i32, ptr, ptr, ptr, ptr) #1
+
+
+aug foundcalled: declare ptr @saiga_zsvd_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #10
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss.7 void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack = load double, ptr %98, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss.7 void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack160 = load double, ptr %.elt159, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss.7 void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack, ptr %99, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss.7 void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack160, ptr %.repack161, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack160, ptr %.repack161, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack, ptr %99, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack160 = load double, ptr %.elt159, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack = load double, ptr %98, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack160, ptr %.repack161, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double %.unpack, ptr %99, align 8, !tbaa !27, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack160 = load double, ptr %.elt159, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function preprocess__QMapplicationPloss void (ptr, ptr, ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of load   %.unpack = load double, ptr %98, align 8, !tbaa !19, assumed {[-1]:Float@double}
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+

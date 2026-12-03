@@ -2,6 +2,11 @@
 
 Status: specification index; implemented subsets and exploratory designs coexist
 
+The [capability map](../docs/capabilities.md) identifies the implementation,
+supported slice and validation entry point for each path. In particular, the
+optional serial and MPI complex-factorization companions are separate from the
+Julia halo runtime and from the proposed real spectral-response profile.
+
 ## Reading this specification
 
 The default path is an ordinary application function differentiated by a local

@@ -1,0 +1,5 @@
+flang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+Target: x86_64-conda-linux-gnu
+Thread model: posix
+InstalledDir: /tmp/saiga-fortran-tools/llvm/bin
+Configuration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-flang.cfg

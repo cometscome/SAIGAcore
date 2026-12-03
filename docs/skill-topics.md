@@ -4,12 +4,15 @@ This distribution collects general lessons from integration work without
 including application-specific adapters, source audits, benchmark results or
 reports. Start with the [development skill](../skills/saiga-development/SKILL.md).
 Instructions are not evidence that every described capability is implemented.
+Use the [capability and validation map](capabilities.md) to distinguish the
+Julia runtime, optional companions and proposed operation profiles.
 
 | Topic | General contract or guidance |
 |---|---|
 | Ordinary application functions versus optional explicit execution IR | [Kernel boundary](../spec/010-kernel-boundary.md), [opaque calls](../spec/020-opaque-application-contract.md) |
 | Numerical values, metadata, caches, aliases and borrowed shadow views | [Application integration](../spec/070-application-integration.md) |
 | Logical seeds, owner-add/overwrite, complex pairings, replicated baselines | [Communication adjoints](../spec/050-communication-adjoint.md) |
+| Adapting to row/column, halo, sample or asynchronous MPI parallelization | [MPI portability decision procedure](../skills/saiga-development/references/mpi-portability.md) |
 | Plans, saved numerical operands, buffer leases and communicator lifetime | [Resource lifecycle](../spec/060-resource-lifecycle.md) |
 | Fortran kinds, hidden state, descriptors, ABI and lowering | [Language contract](../spec/bindings/fortran.md), [Enzyme guidance](../spec/bindings/fortran-enzyme.md) |
 | Inverse quadratic actions, fixed sources, active caches and true residuals | [Operation contract](../spec/profiles/inverse-quadratic-action-v0.md) |
@@ -18,6 +21,8 @@ Instructions are not evidence that every described capability is implemented.
 | Native C++ rule ABI and prepared distributed composition | [Binding guidance](../spec/bindings/cpp-enzyme.md) |
 | Logical/physical tensor maps and distributed contraction acceptance | [Proposed profile](../spec/profiles/distributed-tensor-contraction-v0.md) |
 | View/activity failures and local backend diagnostics | [Skill procedure](../skills/saiga-development/SKILL.md), [Julia binding](../spec/bindings/julia-enzyme.md) |
+| Complex product, Q-only QR and thin SVD JVP/VJP across C++/Julia/Fortran | [Shared implementation and tests](../implementations/complex-linalg/README.md), [skill guidance](../skills/saiga-development/references/complex-primitive-ad.md) |
+| MPI complex product/QR/SVD, replicated factor seeds and frozen-sample RSVD | [MPI companion and tests](../implementations/mpi-complex-linalg/README.md), [shared primitive guidance](../skills/saiga-development/references/complex-primitive-ad.md) |
 | Opaque complex BLAS primitives and saved operands | [Optional generic companion](../implementations/julia-complex-blas/README.md) |
 | Matched AD benchmarks, wrapper/tape costs and operation-level rule boundaries | [Performance guidance](../skills/saiga-development/references/ad-performance.md), [Julia diagnostics](../spec/bindings/julia-enzyme.md#performance-diagnostics) |
 | Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |

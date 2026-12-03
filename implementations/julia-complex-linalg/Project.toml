@@ -1,0 +1,8 @@
+name = "SAIGAComplexLinalg"
+uuid = "e464bed0-c7f9-4b97-a174-dcb3613afc04"
+version = "0.1.0"
+[deps]
+Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
+[compat]
+Enzyme = "=0.13.221"
+julia = "1.12"

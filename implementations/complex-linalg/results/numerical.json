@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "product": [
+    {
+      "shape": [
+        2,
+        4,
+        3
+      ],
+      "duality": 2.1537999656603364e-16,
+      "coordinate_fd": 1.259180981705299e-09
+    },
+    {
+      "shape": [
+        4,
+        2,
+        1
+      ],
+      "duality": 8.920984333861404e-16,
+      "coordinate_fd": 1.3558354439169307e-10
+    },
+    {
+      "shape": [
+        1,
+        1,
+        3
+      ],
+      "duality": 1.4704458373395467e-16,
+      "coordinate_fd": 7.077312918105021e-11
+    }
+  ],
+  "qr": [
+    {
+      "shape": [
+        5,
+        3
+      ],
+      "duality": 9.992007221626409e-16,
+      "coordinate_fd": 4.3976472463569394e-10
+    },
+    {
+      "shape": [
+        3,
+        3
+      ],
+      "duality": 3.3306690738754696e-16,
+      "coordinate_fd": 3.708418572223593e-10
+    },
+    {
+      "shape": [
+        4,
+        1
+      ],
+      "duality": 2.5176904647496136e-16,
+      "coordinate_fd": 9.671180523085354e-11
+    }
+  ],
+  "svd": [
+    {
+      "shape": [
+        4,
+        7
+      ],
+      "duality": 8.542533035016968e-16,
+      "coordinate_fd": 2.9948028501536328e-09,
+      "phase": 2.8399671854942953e-16
+    },
+    {
+      "shape": [
+        7,
+        4
+      ],
+      "duality": 5.329070518200751e-15,
+      "coordinate_fd": 4.285757415622982e-09,
+      "phase": 2.708270268617871e-16
+    },
+    {
+      "shape": [
+        3,
+        3
+      ],
+      "duality": 7.674889560356906e-16,
+      "coordinate_fd": 7.098187593257421e-10,
+      "phase": 3.1949691873345406e-16
+    },
+    {
+      "shape": [
+        3,
+        1
+      ],
+      "duality": 1.199786139262301e-16,
+      "coordinate_fd": 2.972757595642861e-10,
+      "phase": 6.619326948090199e-17
+    },
+    {
+      "shape": [
+        1,
+        3
+      ],
+      "duality": 3.3306690738754696e-16,
+      "coordinate_fd": 1.5750128978808675e-10,
+      "phase": 0.0
+    }
+  ],
+  "rejections": [
+    "QR rank deficiency",
+    "QR requires real diagonal gauge",
+    "SVD simple separated spectrum required",
+    "SVD positive spectrum required",
+    "SVD cotangent depends on factor phase",
+    "output aliases input",
+    "nonfinite input/output",
+    "thin QR requires rows >= columns"
+  ]
+}

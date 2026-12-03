@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "recorded_utc": "2026-12-03T23:22:18.976162+00:00",
+  "cotangent_convention": "g=dL/dRe(z)+i*dL/dIm(z); dL=Re(sum(conj(g)*dz))",
+  "languages": {
+    "cpp": {
+      "real_imag_coordinate_checks": 360,
+      "max_fd_error": 2.79005e-09,
+      "error_metric": "absolute/max(1,abs(fd),abs(ad))",
+      "forward": true,
+      "reverse": true,
+      "log": "complex-linalg/results/cpp.txt"
+    },
+    "julia": {
+      "real_imag_coordinate_checks": 300,
+      "max_fd_error": 8.378631122241131e-10,
+      "error_metric": "absolute",
+      "forward": true,
+      "reverse": true,
+      "log": "julia-complex-linalg/results/test.txt"
+    },
+    "fortran": {
+      "real_imag_coordinate_checks": 300,
+      "max_fd_error": 1.4192119701661454e-09,
+      "error_metric": "absolute",
+      "forward": true,
+      "reverse": true,
+      "log": "fortran-complex-linalg/results/test.txt"
+    }
+  },
+  "total_coordinate_checks": 960,
+  "mathematical_tests": {
+    "status": "passed",
+    "product_geometries": 3,
+    "qr_geometries": 3,
+    "svd_geometries": 5,
+    "rejections": 8
+  },
+  "llvm_enzyme_revision": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "julia": "1.12.6",
+  "julia_enzyme": "0.13.221",
+  "scope": [
+    "serial CPU complex128 compact column-major buffers",
+    "matmul, Q-only thin QR, positive separated thin SVD",
+    "phase-invariant SVD losses",
+    "first-order AD",
+    "C++ matrix-free fixed-sketch operator composition, including partial capture activity"
+  ],
+  "limitations": [
+    "C++ callback fixture requires inlining to expose pointer captures on recorded Enzyme version",
+    "not arbitrary tensor objects or contraction axis layouts",
+    "not degenerate or zero SVD spectra, AD2, MPI or GPU",
+    "raw LLVM active primal/shadow alias must be excluded by caller"
+  ]
+}

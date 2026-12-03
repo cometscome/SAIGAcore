@@ -1,0 +1,56 @@
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !28 !enzyme_augment !29 !enzyme_gradient !30 void @saiga_mpi_apply(i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_apply_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !28 !enzyme_augment !29 !enzyme_gradient !30 void @saiga_mpi_apply(i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_apply_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !28 !enzyme_augment !29 !enzyme_gradient !30 void @saiga_mpi_apply(i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_apply_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_mpi_fixed_rhs void (i64, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !25 !enzyme_augment !26 !enzyme_gradient !27 void @saiga_mpi_fixed_rhs(i64 noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_fixed_rhs_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !28 !enzyme_augment !29 !enzyme_gradient !30 void @saiga_mpi_apply(i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_apply_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_sum void (i64, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !31 !enzyme_augment !32 !enzyme_gradient !33 void @saiga_mpi_sum(i64 noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_mpi_sum_aug(i64 noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #8
+
+warning: <unknown>:0:0: in function saiga_mpi_apply void (i64, ptr, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_mpi_fixed_rhs void (i64, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+

@@ -243,3 +243,17 @@ requires labelled routes, transpose identities and complete-contraction finite
 differences. This mathematical contract does not add a tensor Alltoallv operation
 to the Julia runtime or certify empty-rank, weighted-route or arbitrary
 redistribution implementations.
+
+
+## Replicated factor outputs
+
+For an operation with partitioned matrix inputs but replicated numerical outputs
+(such as singular values), a downstream use on every rank contributes a separate
+cotangent. Sum those contributions before applying the factorization pullback.
+Do not all-reduce the existing baselines of partitioned matrix gradients. This is
+independent of the driver's choice of one logical final scalar seed.
+
+The optional [MPI complex companion](../implementations/mpi-complex-linalg/README.md)
+implements this distinction for its specific block-cyclic factorization boundary
+and exercises rank-dependent singular-value uses and intermediate Allreduce
+outputs. It does not change the existing Julia runtime's supported field types.

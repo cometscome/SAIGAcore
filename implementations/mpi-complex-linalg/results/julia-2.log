@@ -1,0 +1,8 @@
+]0;Julia]0;Julia]0;Julia]0;JuliaTest Summary:           | Pass  Total  TimeTest Summary:           | Pass  Total  Time
+MPI Julia actual Enzyme |  414    414  0.3s
+
+MPI Julia actual Enzyme |  414    414  0.3s
+ranks 2 coordinates 368 max_fd 1.2406439209300402e-9
+values [3.747419907066023, -7.306768247163237, -0.13108269808153028, 0.24625072108322138, 2.233013754459913, 0.37440120035536606, 1.976391043510835, 1.808443962755839, 1.5009341172081199, -0.509194086929815]
+Julia 1.12.6 Enzyme 0.13.221
+MPI_JULIA_PASS

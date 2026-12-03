@@ -1,5 +1,37 @@
 # Generic validation
 
+For component-specific limits and separate native-complex test commands, start
+with the [capability map](../docs/capabilities.md). The Julia launcher below
+does not exercise the serial or MPI complex QR/SVD companions.
+
+## Distribution check
+
+`distribution-files.txt` lists the reviewed generic publication files. Prepare a
+clean checkout from the current remote revision, copy only in-scope changes,
+review additions to this manifest, and stage those paths explicitly. Run:
+
+```sh
+python3 validation/test_distribution.py
+python3 validation/check_distribution.py
+git diff --cached --check
+```
+
+The checker rejects files outside the manifest, missing candidate files,
+unstaged tracked changes and local documentation references missing from the
+export. It does not infer that newly listed content is application-independent:
+review that policy before adding a path. With a Git-free clean export, use
+`python3 validation/check_distribution.py --archive` instead. Build outputs and
+unrelated files must not be included in such an export.
+
+Keep application integrations in their own workspace. If an existing workspace
+contains unrelated staged work, preserve its files and index and publish from
+the isolated checkout. A file being untracked locally does not prove it is absent
+from GitHub; compare against the actual remote tree. After publication, verify
+the remote revision and candidate content. These structural checks do not rerun
+the numerical tests or refresh their dated results.
+
+## Julia numerical validation
+
 Run commands from the repository root with Julia 1.12:
 
 ```sh
@@ -67,3 +99,11 @@ could not start MPI processes. All completed numerical suites passed.
 [Machine-readable results](results.json) record suite totals and SHA-256 hashes
 of the tested Julia sources, package environments, and preferences. Counts in
 this table include nested tests and should not be summed as independent coverage.
+
+## Consistency review — 2026-12-04
+
+[Review results](consistency-review-20261204.json) record fresh serial and MPI
+complex-companion checks, four core conformance suites, and regression tests
+for missing MPI evidence and publication-file checks. These results are
+separate from the older launcher evidence above; see the record for commands
+and suites not rerun.

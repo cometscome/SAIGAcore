@@ -1,0 +1,5 @@
+warning: <unknown>:0:0: in function preprocess_mpi_loss void (ptr, ptr, ptr, ptr): Enzyme: Cannot deduce type of store   store double 0.000000e+00, ptr %6, align 8, !tbaa !23, assumed {[-1]:Float@double}
+
+error: <unknown>:0:0: in function preprocess_mpi_loss void (ptr, ptr, ptr, ptr): Enzyme: No forward mode derivative found for saiga_mpi_apply
+ at context:   call void @saiga_mpi_apply(i64 %17, ptr %1, ptr %2, ptr nonnull %7, ptr nonnull %8, ptr nonnull %5) #6
+

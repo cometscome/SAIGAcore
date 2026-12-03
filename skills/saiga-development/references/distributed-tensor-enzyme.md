@@ -8,6 +8,10 @@ Locate the SAIGA checkout and read `spec/bindings/cpp-enzyme.md`,
 contracts. Inspect current source and executable evidence before applying a
 historical workaround.
 
+When the target uses a different decomposition or communication schedule, first
+use [MPI portability](mpi-portability.md) to select the ownership, assembly and
+AD boundary. Keep native C++ ABI details in this reference.
+
 ## Establish the real numerical path
 
 Trace the package's actual contraction through lazy metadata changes, physical
@@ -24,6 +28,18 @@ compare it against the original package entry. Preserve source identity. A
 prepared path using unchanged package primitives does not establish direct AD
 of the package's object API. Retain bounded direct-entry diagnostics; a timeout
 is inconclusive and not a permanent expected-failure condition.
+
+For a type-polymorphic application callback, consider instantiating the same
+unchanged body with native tensors for the reference and prepared views for AD.
+This preserves contraction ordering and captured-input wiring without manually
+reimplementing the application schedule. Verify source identity and compare
+elementwise labelled outputs, not only a norm. State the signatures/layouts
+supported by the prepared overloads; reusing a template body does not establish
+general object-API differentiation. Keep active captures explicit. A frozen
+capture needs an owned snapshot and a stated refresh boundary; it cannot later
+become active without changing the derivative contract. Test zero directions
+separately from static Const activity, since they need not select the same
+backend rule ABI.
 
 For opaque distributed BLAS, keep operation-level VJPs in the binding. Preserve
 the native backend and use distributed products for its reverse when supported.

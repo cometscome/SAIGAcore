@@ -226,3 +226,14 @@ The cotangent convention agrees with C-COMPLEX-COPY in `050`. Local BLAS
 support does not implement complex communication or tensor redistribution.
 See the package README for activities, alias checks, saved-state copies,
 backend settings, executable finite-difference tests and unsupported cases.
+
+## Optional complex product, QR and SVD rules
+
+The [Julia companion](../../implementations/julia-complex-linalg/README.md) provides opt-in first-order forward and reverse
+Enzyme boundaries backed by shared complex128 mathematical kernels. Its supported
+slice is compact serial CPU storage, Q-only full-column-rank QR, and positive
+simple-spectrum thin SVD for phase-invariant losses. It specifies saved-state
+ownership, input-gradient accumulation and output-seed consumption. Run its
+language-specific tests; common formulas alone do not establish binding/ABI
+correctness. This is separate from the real square spectral-factor profile and
+does not certify arbitrary tensor objects, distributed factorizations or AD2.

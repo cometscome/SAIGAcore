@@ -4,15 +4,24 @@ Status: exploratory v0.0
 
 ## State classes
 
-A distributed array element is classified as one of:
+Describe ownership and physical copies at each operation boundary, in the
+actual communicator:
 
 - `owned`: exactly one rank owns the mathematical degree of freedom;
 - `ghost`: a cached copy populated by communication;
-- `replicated`: every participating rank intentionally holds the same value;
-- `reduced`: the value is produced by a collective reduction.
+- `replicated`: participating ranks hold copies of one logical value.
 
-The classification is part of the differentiable kernel boundary. Memory
-location alone is insufficient to infer ownership.
+Record how a value was produced separately. `reduced` describes a reduction
+result, not an alternative ownership class: a SUM allreduce produces a reduced,
+replicated result; a SUM reduce produces a reduced result owned by its root.
+Independent rank-local inputs are not replicas merely because their numerical
+values happen to agree. State the communicator or subgroup over which a value
+is replicated, as well as any partitioning across groups.
+
+Ownership, production history, AD activity and final output seeds are separate
+parts of the differentiable kernel boundary. Memory location alone is
+insufficient to infer them. See `010` and `050` for gradient assembly and the
+adjoints of intermediate collective uses.
 
 ## Forward halo rule
 

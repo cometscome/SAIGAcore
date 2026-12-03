@@ -80,3 +80,24 @@ before mutation. Use shapes that cause actual remote movement. A compilation
 timeout is inconclusive: preserve the probe and rerun acceptance if it later
 succeeds. These requirements do not themselves establish GPU, complex-tensor,
 factorization, higher-derivative or asynchronous support.
+
+## Optional complex product, QR and SVD rules
+
+The [shared companion](../../implementations/complex-linalg/README.md) provides opt-in first-order forward and reverse
+Enzyme boundaries backed by shared complex128 mathematical kernels. Its supported
+slice is compact serial CPU storage, Q-only full-column-rank QR, and positive
+simple-spectrum thin SVD for phase-invariant losses. It specifies saved-state
+ownership, input-gradient accumulation and output-seed consumption. Run its
+language-specific tests; common formulas alone do not establish binding/ABI
+correctness. This is separate from the real square spectral-factor profile and
+does not certify arbitrary tensor objects, distributed factorizations or AD2.
+
+
+The separate [MPI complex companion](../../implementations/mpi-complex-linalg/README.md)
+implements a bounded block-cyclic complex128 subset with actual ScaLAPACK
+products, Q-only QR, thin SVD and physical adjoints. Its C++/Flang LLVM rules and
+Julia rules are explicitly opt-in. It tests 1/2/4 ranks, partial reverse activity,
+replicated singular-value seeds and a matrix-free RSVD composition. Small square
+factor cores are replicated; this is not a claim of arbitrary tensor layout,
+empty-rank, arbitrary forward Const-pointer adaptation or package-wide support.
+See its exact ABI, type annotations, setup/close and saved-state preconditions.

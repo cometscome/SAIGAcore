@@ -12,6 +12,9 @@ adapters and external application source are not required.
 
 ## Start here
 
+- [Capability and validation map](docs/capabilities.md): implemented components,
+  their limits, proposed profiles, and the checks for each path.
+
 - [Collected skill topics](docs/skill-topics.md): reusable lessons across
   language bindings, ownership, solver boundaries, memory and MPI timing.
 
@@ -32,6 +35,11 @@ adapters and external application source are not required.
   coefficients as application-independent examples.
 - [C++ / Enzyme tensor binding](spec/bindings/cpp-enzyme.md): requirements for native
   distributed operations, backend ABI checks and independent validation.
+- [Complex product/QR/SVD companion](implementations/complex-linalg/README.md):
+  optional shared complex128 JVP/VJP kernels and tested C++, Julia and Fortran
+  Enzyme forward/reverse bindings, including a matrix-free operator fixture.
+- [MPI complex linear algebra](implementations/mpi-complex-linalg/README.md): opt-in
+  distributed complex product/QR/SVD and first-order Enzyme rules in C++/Julia/Fortran.
 - [Complex BLAS companion](implementations/julia-complex-blas/README.md): optional
   generic complex GEMM and dotc reverse rules.
 
@@ -85,6 +93,9 @@ for results and limits.
 | `spec` | Boundaries, ownership, communication, lifetime and integration contracts |
 | `implementations/julia` | SAIGA Core, MPI extensions and Enzyme communication rules |
 | `implementations/julia-complex-blas` | Optional local complex BLAS rules and tests |
+| `implementations/complex-linalg` | Shared serial complex product/QR/SVD kernels and C++ AD tests |
+| `implementations/julia-complex-linalg`, `implementations/fortran-complex-linalg` | Language bindings and serial AD tests |
+| `implementations/mpi-complex-linalg` | Optional block-cyclic complex MPI operations and AD tests |
 | `profiles` | Cartesian implementation and proposed tensor-network profile |
 | `adapters/reference-layouts` | Synthetic storage adapters for conformance |
 | `kernel-kit/halo-stencil` | Independent mathematical oracle |
@@ -94,13 +105,29 @@ for results and limits.
 
 ## Scope
 
-The implemented MPI subset is blocking CPU communication with width-one periodic
-faces and scalar all-reduce, including overwrite/add destinations, input-gradient
-accumulation and explicit logical output seeds. Complex BLAS support is local,
-first-order, width-one reverse for real-valued losses with fixed coefficients.
+The Julia SAIGA runtime implements blocking CPU communication with width-one
+periodic faces and scalar all-reduce, including overwrite/add destinations,
+input-gradient accumulation and explicit logical output seeds. Its optional
+Julia complex BLAS companion supplies local first-order, width-one reverse for
+real-valued losses with fixed GEMM coefficients.
+
+Separate opt-in companions implement serial and block-cyclic MPI complex128
+products, Q-only thin QR, and thin SVD with first-order forward/reverse bindings
+for C++, Julia and Fortran. Their rank, gap, gauge, layout and activity restrictions
+are part of the contract; they do not extend the Julia halo driver's public API.
+The MPI companion also implements physical conjugate transpose and scalar sum.
+It rejects empty local matrices and replicates square factor cores, so these
+correctness tests do not establish scalable memory or production performance.
 
 The explicit Region Program is optional; ordinary numerical functions do not
 need an application-wide handwritten pullback or new IR. General tensor redistribution,
 GPU backends, arbitrary aliases, higher derivatives, general cache validity
 and asynchronous failure recovery are not established by the current tests.
 Numerical conformance is evidence for tested conditions, not a formal proof.
+
+Use the [capability map](docs/capabilities.md) to select a component and its
+validation commands. The Julia validation launcher does not run the separate
+native complex-factorization companions. For a release candidate, run
+`python3 validation/check_distribution.py` in the clean publication checkout;
+the [publication procedure](validation/README.md#distribution-check) explains
+the reviewed file manifest and preservation of unrelated local work.

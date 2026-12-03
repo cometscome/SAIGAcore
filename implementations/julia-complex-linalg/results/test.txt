@@ -1,0 +1,10 @@
+Test Summary:                     | Pass  Total  Time
+actual Enzyme forward and reverse |  340    340  0.4s
+Test Summary:                           | Pass  Total  Time
+primal references and mutation contract |   11     11  0.8s
+Test Summary:          | Pass  Total  Time
+reject before mutation |    7      7  0.0s
+coordinate_checks 300 max_fd_error 8.378631122241131e-10
+rule_counts (24, 35, 35)
+Julia 1.12.6 Enzyme 0.13.221
+JULIA_PASS

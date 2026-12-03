@@ -1,0 +1,102 @@
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !26 !enzyme_augment !27 !enzyme_gradient !28 void @saiga_zqr_q(i32 noundef, i32 noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zqr_q_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !14 !enzyme_augment !15 !enzyme_gradient !16 void @saiga_zmatmul(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !14 !enzyme_augment !15 !enzyme_gradient !16 void @saiga_zmatmul(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !14 !enzyme_augment !15 !enzyme_gradient !16 void @saiga_zmatmul(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !14 !enzyme_augment !15 !enzyme_gradient !16 void @saiga_zmatmul(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !29 !enzyme_augment !30 !enzyme_gradient !31 void @saiga_zsvd(i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zsvd_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !14 !enzyme_augment !15 !enzyme_gradient !16 void @saiga_zmatmul(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zmatmul_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !26 !enzyme_augment !27 !enzyme_gradient !28 void @saiga_zqr_q(i32 noundef, i32 noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zqr_q_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !26 !enzyme_augment !27 !enzyme_gradient !28 void @saiga_zqr_q(i32 noundef, i32 noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zqr_q_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !29 !enzyme_augment !30 !enzyme_gradient !31 void @saiga_zsvd(i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zsvd_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+ aug: todiff: ; Function Attrs: noinline
+declare !enzyme_derivative !29 !enzyme_augment !30 !enzyme_gradient !31 void @saiga_zsvd(i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #3
+
+
+aug foundcalled: declare ptr @saiga_zsvd_aug(i32 noundef, i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) #9
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zqr_q void (i32, i32, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zsvd void (i32, i32, ptr, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+
+warning: <unknown>:0:0: in function saiga_zmatmul void (i32, i32, i32, ptr, ptr, ptr): Enzyme: Massaging provided custom augmented forward pass to handle constant argumented
+

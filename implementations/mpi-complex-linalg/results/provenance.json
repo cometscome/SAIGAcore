@@ -1,0 +1,42 @@
+{
+  "llvm": "clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /tmp/saiga-fortran-tools/llvm/bin\nConfiguration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-clang.cfg",
+  "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
+  "enzyme_plugin_sha256": "739d9e7ac6360fa7d2397febc4ebf8dbc5b1311dfadd2e5647cd8af99991cecc",
+  "mpi_compiler": "mpicxx: Open MPI 5.0.8 (Language: C++)",
+  "mpi_compile_flags": "-I/home/nagai/local/openmpi/include",
+  "mpi_link_flags": "-L/home/nagai/local/openmpi/lib -Wl,-rpath -Wl,/home/nagai/local/openmpi/lib -Wl,--enable-new-dtags -lmpi",
+  "providers": {
+    "/tmp/saiga-mptensor-scalapack-build/lib/libscalapack.so.2.2.1": "0f7907ccd4fc31db9bca9f37ee0af761c093e1a0de1ca36eefc14172ccc14c3f",
+    "/usr/lib64/libopenblas-r0.3.21.so": "2680c334f37371db6bf849707b90cc0905aeb3a064825302c18c3e556db83476"
+  },
+  "source_sha256": {
+    "src/distributed.cc": "6a7199a3e303a3d6ad20b39e2726d2710cf2401f06d8f46baa921998bafa5232",
+    "src/distributed.hpp": "11315e0bc3ff6137e73e3e4fe05d75c5d59f61c3fee999ca743d299461604c31",
+    "src/rules.c": "1cef826f2076cef49edce92e31f491ae9010e8008ce958a619da30c1395ffc9c",
+    "src/runtime.cc": "2dd26ff96d4fdf0e45b3e7d4c35bc9b03c4eaef93c5d423b8f5fb2bcb2353f31",
+    "include/saiga_mpi.h": "6127a0d5faeaf9f9e16d09c98ab87f7b0becf094501162ba4d5c6011f557bade",
+    "test/application.cc": "7fb64c20e1e12934833cb9f68fdc958649ebb4bc11445cf38622a80b25b6eb14",
+    "test/application.hpp": "8c036fb08dd5a3a34088550c0f62b3649e43c2a5799cca7eef9d5b5c7c9d95bd",
+    "test/contracts.cc": "f64c9412989194a4db9a5c9984cbb3c469ceab74d60cf69420987bfb05824a3b",
+    "test/rsvd.hpp": "2891cf235fc1ec961044ef5862bdec1293bf1d3a7942a21f99d8e5da211afd6a",
+    "test/rsvd_application.cc": "cca2d66d6e56d87697ec3f38458f1e5a24a72a94e42a4647fee638f1ca5a1ad6",
+    "test/rsvd_test.cc": "4733aa5b61e485d8aaab691d1121e86a05df3c782b0b1c0b30e5f90bd395a985",
+    "test/test.cc": "62fa990681d29ba252c371c87d7ce5ad1c3b13402efd4e6e9fc6c20478575033",
+    "fortran/application.f90": "4c6cdee4533d489454067ade6cd76120a2f1cbd93f9ec48c73843e8c6d60052a",
+    "fortran/saiga_mpi_complex_linalg.f90": "24e05c5527957fcf84a8798e97c741a4549e6e025431ec48bede6818bc90fbcc",
+    "julia/SAIGAMPIComplexLinalg.jl": "a77ff0ddad5ca9a5a9114adccef39e19480c44371eab8302dd43fdcf8ef03a7d",
+    "julia/test.jl": "614b3009cee8d9d15bd5581bd6010e8521fb1041ed35ddbc49ec32284f524420"
+  },
+  "scope": "CPU complex128, LP64, synchronous block-cyclic, first-order; optional primitive companion, not package-wide AD",
+  "harness_sha256": {
+    "build.sh": "433ac63d52f5ba5718e1bcf49ab0d9c6306395bd775f382383355c8bd154cb09",
+    "build_fortran.sh": "6c98eae95a602da31e8dbc24765126558c43862127236e419fe78870d6dff1bd",
+    "build_rsvd.sh": "3bccb1fa12e342d9d27c7db507aa93f812a59e00fbd31da25a196dafa8c799b1",
+    "build_test.sh": "0107b3764450a7d0b2f6f062dfaa9a1e79744391ec323c7b114a3920ba4dbd6f",
+    "run_tests.sh": "ba4fb9477c0c0e22ae294fcd6089dc521ec5d31058520d3d1d7d311f5b2472d2",
+    "test.sh": "4413f9db950959b92a0e392e6171e5e543bb1dd2856626ba92e70fb36c7905b6",
+    "compare.py": "6380b7fbe13b1905537f2839320785c8f95263e02e47ffb3f6d30f7e058c67f8",
+    "record_provenance.py": "cf6153206d25ca155d0d63f0cf58adeb0a010c4833c72ab829d8bd865db5030b",
+    "test_compare.py": "4832da4c10a7de1cbc5fe4854b2076812c181c4052dfe8d2cd1925632447f8da"
+  }
+}

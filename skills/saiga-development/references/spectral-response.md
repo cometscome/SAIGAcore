@@ -4,6 +4,10 @@ Read `spec/profiles/spectral-factor-response-v0.md` in the located SAIGA checkou
 when AD reaches an opaque SVD or truncation, plus the relevant language binding.
 This guidance does not establish a general SAIGA factorization runtime.
 
+For randomized factorizations supplied through operator callbacks, also read
+[randomized-spectral-response.md](randomized-spectral-response.md) for sample
+replay, callback conjugations and complex invariant-output checks.
+
 ## Spectral domain
 
 Inspect physical inputs, not only random full-rank fixtures. Fixed bond dimension
@@ -76,6 +80,11 @@ actual LAPACK symbol providers, including helpers inside ScaLAPACK: a library
 named `liblapack.so` may use an incompatible integer width. GEMM-only success is
 insufficient. Keep link-order remedies local, verify symbol resolution and do
 not change system alternatives as an integration workaround.
+
+Run native smoke tests in a standalone process as well as the hosted path:
+a numerical host can preload a different symbol provider and mask an ABI error.
+Require finite expected outputs and an explicit completion check, not exit status
+alone; some native runtime failures terminate with a successful process status.
 
 ## Thermal evidence
 

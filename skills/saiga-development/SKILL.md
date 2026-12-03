@@ -23,15 +23,27 @@ Keep necessary language/backend details in their explicitly scoped bindings.
 
 ## Locate the source of truth
 
-Locate the SAIGA project containing `spec/000-overview.md` and
-`implementations/julia/Project.toml` in the user's workspace. Read the overview
-and the contracts relevant to the task before editing. If the project cannot
-be located, ask for its location rather than inventing an API.
+Honor the user's named repository or checkout first. Locate its
+`spec/000-overview.md` and `implementations/julia/Project.toml`, and record the
+resolved root. If several checkouts match, compare their repository identity
+and requested reference files; never silently mix specifications, installed
+skill copies or implementations from different checkouts. Ask for the intended
+root only when the user's context does not resolve the ambiguity. If the project
+cannot be located, ask for its location rather than inventing an API.
+
+Read `docs/capabilities.md`, the overview and the contracts relevant to the task
+before editing. Select the named implementation and supported slice before
+treating a profile as implemented. Read only the conditional references needed
+for the task; update the capability map and README scope when support changes.
 
 - Ordinary application or adapter: `spec/010-kernel-boundary.md` and
   `spec/020-opaque-application-contract.md`.
 - Communication, ownership, output seeds, packing or mutation:
   `spec/050-communication-adjoint.md`.
+- Adapting to another MPI decomposition, ownership model, collective or
+  asynchronous schedule: read [MPI portability](references/mpi-portability.md).
+  Treat the block-cyclic companion as one implementation example, not a
+  universal storage/communication requirement.
 - Prepared operations, buffers, communicators or closing:
   `spec/060-resource-lifecycle.md`.
 - Real application types, mixed fields, topology or cache integration:
@@ -40,6 +52,12 @@ be located, ask for its location rather than inventing an API.
   language binding (`spec/bindings/julia-enzyme.md` for Julia) and operation
   profile, including its linked evidence and executable examples;
   historical compiler behavior is evidence, not a universal workaround.
+- Complex contraction, QR or SVD in C++, Julia or Fortran: read
+  [the common primitive guidance](references/complex-primitive-ad.md) and the
+  companion contract in `implementations/complex-linalg/README.md`. Include
+  actual forward/reverse backend tests for the requested languages. For MPI,
+  also inspect `implementations/mpi-complex-linalg/README.md` and its distributed
+  tests; serial rules do not certify distributed storage or collectives.
 - Complex BLAS failures in Julia/Enzyme: read the optional backend support
   section below and `implementations/julia-complex-blas/README.md`.
   Resolve repository paths from the
@@ -64,6 +82,10 @@ be located, ask for its location rather than inventing an API.
   [the spectral guidance](references/spectral-response.md) and
   `spec/profiles/spectral-factor-response-v0.md`. Establish the spectral domain;
   first-order AD plus differences is not second-order AD.
+- Randomized factorizations through operator callbacks: also read
+  [randomized spectral response](references/randomized-spectral-response.md).
+  Verify conjugations, captured-field activity and sample replay against the
+  executed program before selecting a derivative boundary.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -83,6 +105,8 @@ disagree, identify the discrepancy and resolve only what the task requires.
   may require a backend rule or a different compilation boundary; report that
   limitation explicitly.
 - Keep activity, ownership, value role, mutation and output semantics separate.
+  Record reduction history separately from ownership: an allreduce result is
+  both reduced and replicated in its communicator.
   An intermediate workspace may need a shadow even when its gradient is not a
   requested result. Do not replace that shadow with `Const` to silence errors.
 - Keep field-specific storage access in adapters. Do not require an
@@ -153,7 +177,9 @@ Use three independent checks when changing distributed behavior:
    independent serial reference and finite differences. Exercise repeated
    calls, existing shadows and multiple MPI decompositions as relevant.
 
-Run relevant regression tests. Reject unsupported configurations explicitly;
+Run relevant regression tests. State whether unsupported configurations are
+rejected by a runtime check, checked by the integration, or excluded by an
+unenforced caller precondition. Do not claim runtime rejection without evidence;
 do not silently reinterpret topology, boundary phases, complex conventions or
 storage layout. Scope specification changes to the behavior actually added.
 For specification-only work, distinguish required obligations from implemented
@@ -299,6 +325,16 @@ and remote verification. Updating the checkout or installed skill alone does not
 complete that request. Preserve newer remote changes and unrelated local work;
 report a publication blocker explicitly. Without such authorization, this
 guidance does not itself authorize publishing changes.
+
+Prepare publication from the current remote revision in a clean checkout when
+the working tree contains unrelated or staged experiments. Review an explicit
+file set using `validation/distribution-files.txt` and run
+`python3 validation/check_distribution.py` there; include required reference
+files and recorded evidence, but do not bulk-stage another task's files. Extend
+the manifest only after reviewing each addition for the generic-content policy.
+Preserve the original index and files. Validate the exact candidate, update the
+remote without overwriting newer commits, and verify the resulting remote paths
+and content. A clean export check is not numerical validation.
 
 Record commands, versions, dependency provenance, tested decompositions,
 results, and untested cases. Separate source changes, adapter code, new backend
