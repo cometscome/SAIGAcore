@@ -1,0 +1,238 @@
+---
+name: saiga-development
+description: Develop or review SAIGA specifications, field adapters, distributed automatic differentiation primitives, and application integrations using contracts and conformance tests. Use for SAIGA development work, not generic Julia or physics questions.
+---
+
+# SAIGA development
+
+Keep application-owned types and numerical calculations intact where possible.
+Use the AD backend for local differentiation and SAIGA for explicit distributed
+semantics and resource lifetimes. Answer in the user's language; maintain this
+skill in English.
+
+## Locate the source of truth
+
+Locate the SAIGA project containing `spec/000-overview.md` and
+`implementations/julia/Project.toml` in the user's workspace. Read the overview
+and the contracts relevant to the task before editing. If the project cannot
+be located, ask for its location rather than inventing an API.
+
+- Ordinary application or adapter: `spec/010-kernel-boundary.md` and
+  `spec/020-opaque-application-contract.md`.
+- Communication, ownership, output seeds, packing or mutation:
+  `spec/050-communication-adjoint.md`.
+- Prepared operations, buffers, communicators or closing:
+  `spec/060-resource-lifecycle.md`.
+- Real application types, mixed fields, topology or cache integration:
+  `spec/070-application-integration.md`, including its enforcement-gap table.
+- Local activity errors or view/permutation integration: also read the relevant
+  language binding (`spec/bindings/julia-enzyme.md` for Julia) and operation
+  profile, including its linked evidence and executable examples;
+  historical compiler behavior is evidence, not a universal workaround.
+- Complex BLAS failures in Julia/Enzyme: read the optional backend support
+  section below and `implementations/julia-complex-blas/README.md`.
+  Resolve repository paths from the
+  located SAIGA project, not the installed skill directory.
+- Explicit scheduling/versioning, only when needed:
+  `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
+
+Inspect the corresponding source and executable tests. Specifications contain
+both implemented subsets and proposed designs. Treat neither an API sketch nor
+a historical test count as evidence of current support. If documents and code
+disagree, identify the discrepancy and resolve only what the task requires.
+
+## Preserve the boundaries
+
+- Default to differentiating an ordinary application function. Inject callable
+  communication capabilities; keep SAIGA, MPI and Enzyme imports in the
+  integration layer, not the numerical application.
+- Do not require a Region Program, footprints, application-wide pullback or
+  handwritten local derivatives for an ordinary function the backend can see.
+  A separate module is not necessarily opaque to AD. A compiled opaque call
+  may require a backend rule or a different compilation boundary; report that
+  limitation explicitly.
+- Keep activity, ownership, value role, mutation and output semantics separate.
+  An intermediate workspace may need a shadow even when its gradient is not a
+  requested result. Do not replace that shadow with `Const` to silence errors.
+- Keep field-specific storage access in adapters. Do not require an
+  `AbstractArray` subtype or a whole-field conversion. Do not promote
+  lattice-specific shape assumptions into universal tensor contracts.
+- Keep the final logical output seed separate from collective pullbacks.
+  Preserve preexisting gradient baselines exactly once. Distinguish overwrite
+  and accumulate destinations, including their different ghost adjoints.
+- Preserve communication ordering and plan lifetime through reverse. Never
+  resolve an AD error by making an active communication operation inactive.
+
+## Implement and test the requested slice
+
+State the intended function, differentiated inputs, mutation behavior,
+decomposition and supported backend. Choose a small meaningful example before
+claiming package-wide integration. Check physical layout, metadata, aliases and
+resource ownership rather than assuming a successful toy adapter generalizes.
+
+For a real-package integration, apply the obligations in `070`:
+
+- Classify numerical storage, fixed metadata, borrowed resources and caches by
+  their role in the requested derivative, not their field types. Constructing
+  a shadow does not imply zero initialization. Zero numerical cotangents only;
+  preserve input baselines when accumulation is requested.
+- Check the representation reaching the AD rule, not just the caller's
+  annotation. Fix a backend representation mismatch at the appropriate
+  boundary; do not add an application-wide pullback to hide it. Internal
+  annotation support is not automatically a new public driver capability.
+- When `communication_shadow` is needed, verify aliasing of the actual shadow
+  storage, no writes to primal data, preservation of unrelated cotangents and
+  borrowed-resource lifetime. Do not use it to discard requested derivatives
+  of coefficients mislabeled as metadata.
+- Establish logical owner/component mapping in the actual communicator.
+  Duplication does not reorder ranks; equal shapes do not prove plan validity.
+  Check output seed rank after any reordering. Distinguish documented
+  preconditions from incompatibilities the runtime actually rejects.
+- Check the exact region a transfer makes valid. Do not promote a partial
+  exchange to a whole-halo/cache-valid event. Separate read-only sharing and
+  borrowed metadata from unsupported overlapping numerical writes.
+
+Do not require a particular package's metadata fields, alias constructor or
+communicator-reordering strategy from every adapter. Read the profile-specific
+contract and report internal-API dependencies explicitly.
+
+Use three independent checks when changing distributed behavior:
+
+1. Intended map: labelled sites/components reach independently specified
+   destinations, in the specified wire order.
+2. Adjoint consistency: verify the transpose/adjoint law with the appropriate
+   inner product and overwrite/accumulate semantics. Matching wrong forward
+   and reverse maps can pass this test, so it does not replace check 1.
+3. Composition: compare the complete differentiated calculation against an
+   independent serial reference and finite differences. Exercise repeated
+   calls, existing shadows and multiple MPI decompositions as relevant.
+
+Run relevant regression tests. Reject unsupported configurations explicitly;
+do not silently reinterpret topology, boundary phases, complex conventions or
+storage layout. Scope specification changes to the behavior actually added.
+For specification-only work, distinguish required obligations from implemented
+checks and proposed tests; do not imply that documentation changes implement
+those checks or that historical test results were rerun.
+
+## Diagnose local activity and view failures
+
+Use this procedure when a local backend rejects a requested derivative or when
+connecting borrowed views. It does not require every integration to use views.
+
+1. Reproduce the failure with the requested input activity and backend settings.
+   Reduce it to view construction and use, separately from contraction and MPI
+   when possible. Compare all-active and partial-input cases. Distinguish a
+   fixed mathematical index map, AD-inactive metadata, and compiler-known values:
+   these are not equivalent. In Julia, `Const(p)` does not make `p` a compile-time
+   constant. Compare literal, runtime-argument and specialized representations
+   only as relevant diagnostics; do not change the mathematical map.
+2. First investigate whether a small primal representation or call-boundary
+   change lets the backend differentiate the original numerical implementation.
+   Julia call-site inlining or a fixed-view wrapper are examples, not required
+   APIs or guaranteed fixes. Keep such remedies in the language/package binding,
+   not SAIGA Core. If a custom rule is necessary, target the smallest unsupported
+   operation and specify its alias/mutation semantics; do not replace a whole
+   contraction or application merely to hide a constructor failure. Inspect the
+   backend-selected boundary annotations: registering a custom rule does not
+   itself determine which arguments or return values are active.
+3. Preserve the requested derivative. Do not activate constant inputs and
+   discard extra gradients, remove workspace shadows, or mark active operations
+   inactive to obtain a passing test. Respect a request for static activity;
+   do not silently enable `runtime_activity=true`. If no supported path is found,
+   report the bounded failure rather than changing those constraints.
+4. Verify the storage map, not just shapes. For a borrowed view, its cotangent
+   must reach the matching parent shadow, never primal numerical storage. If
+   writes already accumulate through an aliased shadow view, a second constructor
+   reverse scatter would double count. Do not infer that every view constructor
+   has a no-op reverse: copied storage or differentiable view parameters need
+   their own derivative semantics. Preserve borrowing lifetimes through reverse.
+5. Test non-identity input AND output maps, the supported partial-input choices,
+   nonzero input-gradient baselines and repeated calls. Distinguish overwrite
+   from accumulation by checking sensitivity to the old destination. Test
+   read-only views sharing a parent without claiming arbitrary overlapping writes.
+   Compare with an independent reference/finite differences. After the minimal
+   case passes, return to the real package entry point and the relevant MPI
+   composition tests; a toy constructor success is not package integration.
+
+Record the actual call path and backend, including whether a wrapper delegates
+to unchanged package code or replaces it. A wrapped fallback passing does not
+establish that the default backend works. Preserve the original failure as a
+versioned reproducer and rerun compatibility tests after compiler/dependency
+changes; update an expected-failure test if the backend gains support.
+
+For a no-copy or in-place claim, separate warmed primal allocations from
+cotangent storage, AD tape, communication buffers and replicated-gradient
+snapshots. Measure relevant sizes before making memory claims; no primal
+allocation does not establish allocation-free reverse or faster execution.
+Keep language-neutral contracts, binding-specific remedies, and dated evidence
+in their respective spec/binding/experiment documents. Local contraction plus
+scalar reduction is not evidence for tensor redistribution, SVD or GPU support.
+
+## Optional complex BLAS support in Julia/Enzyme
+
+When the failure reaches an unsupported complex BLAS call, consider the
+existing `SAIGAComplexBLAS` companion before authoring another rule. Inspect
+its current source and compatibility bounds; it supplies generic `gemm!` and
+two-vector `dotc` reverse rules. Load it
+explicitly in the integration environment, not the numerical application.
+`using SAIGA` alone does not enable it. Registration affects the process;
+check for conflicting rules rather than layering duplicate implementations.
+
+Match the requested operation to the package's supported slice: CPU complex
+strided storage, real-valued final loss, first-order reverse of width one, and
+constant GEMM coefficients. Do not silently treat requested coefficient
+derivatives as constants. Keep unsupported operations explicit; local success
+does not establish MPI composition, SVD, GPU or higher derivatives. Diagnose
+remaining application activity or mutation failures separately; availability
+of a BLAS rule does not authorize changing the requested derivative or
+backend settings.
+
+For a native-BLAS claim, distinguish successful AD from Enzyme's bitcode BLAS
+substitution. Follow the companion README's dedicated-environment procedure and verify
+the effective preference, rather than changing the user's global settings or
+inferring native execution from a Julia method name. Disabling substitution
+can expose another unsupported boundary, such as `dotc`; diagnose it separately.
+Recheck version-specific settings and compatibility after backend upgrades.
+
+Validate with the companion's `test/runtests.jl` and a composition fixture
+for the application actually requested by the user. Use
+independent finite differences for both real and imaginary coordinates under
+the documented cotangent convention. Preserve partial activity, input-gradient
+baselines, transpose/conjugation, overwrite/add behavior, borrowed shadow
+mapping and saved inputs across later mutation. Check alias rejection before
+mutation. Tape copies and reverse temporaries must not be described as
+allocation-free execution. Consult current tests and logs rather than treating
+historical counts as freshly verified results.
+
+## Integration experiments without an existing AD implementation
+
+When the user requests this experiment, do not copy existing application AD
+rules, pullbacks or analytic gradients. Inspect primal APIs and code instead.
+Check automatic extension loading: merely avoiding an exported AD function
+does not disable its registered rules. Use an isolated test dependency with
+the AD extension disabled and assert that it is not loaded. Preserve the
+original checkout. Record any source/metadata changes and verify primal source
+identity. If isolation cannot be established, report the experiment as
+inconclusive rather than claiming independent differentiation.
+
+Distinguish "without existing application AD" from "without handwritten
+derivative rules." The complex BLAS companion can satisfy the former while
+adding explicit backend rules; it cannot satisfy the latter. Use it only when
+consistent with the requested scope, disclose it, and retain the application
+extension-isolation and primal-source-identity checks.
+
+An existing AD implementation may be used as an additional comparison only
+when permitted and clearly separated from implementation and independent
+references. Do not use it as the sole correctness oracle.
+
+## Report evidence and limits
+
+Record commands, versions, dependency provenance, tested decompositions,
+results, and untested cases. Separate source changes, adapter code, new backend
+rules and unchanged local formulas. Report barriers honestly, including any
+primal rewrite or resource cost. In-place primal execution does not establish
+low-memory reverse execution. Numerical tests are not formal proofs.
+
+Using this skill in one session demonstrates a guided implementation attempt,
+not reproducibility by an independent agent. Keep the task brief and acceptance
+criteria reproducible if a later independent evaluation is desired.

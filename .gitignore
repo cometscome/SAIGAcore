@@ -1,0 +1,4 @@
+# Per-example environments are regenerated locally; validation has a pinned lockfile.
+examples/**/Manifest.toml
+*.log
+.DS_Store

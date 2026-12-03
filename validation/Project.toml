@@ -1,0 +1,15 @@
+[deps]
+Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
+MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
+SAIGA = "a2a7639b-a4e4-4ef3-b35d-4ed7c68e35f3"
+SAIGAComplexBLAS = "0160e4c2-1a5e-4cf7-9535-c467c7828b4b"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+SAIGA = {path = "../implementations/julia"}
+SAIGAComplexBLAS = {path = "../implementations/julia-complex-blas"}
+
+[compat]
+Enzyme = "=0.13.221"
+MPI = "=0.20.29"
+julia = "1.12"

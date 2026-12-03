@@ -1,0 +1,9 @@
+name = "SAIGAConformance"
+uuid = "eb593810-d1b9-4f95-8785-a35b11dd1403"
+version = "0.0.1"
+
+[deps]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+julia = "1.11"

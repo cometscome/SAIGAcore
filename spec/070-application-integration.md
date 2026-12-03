@@ -1,0 +1,178 @@
+# Application Integration Contracts
+
+Status: generic integration obligations;
+implemented evidence and unimplemented enforcement are distinguished below.
+
+This document specifies what an integration must preserve, not a new required
+IR or an additional declaration language. The communication maps remain in
+[050](050-communication-adjoint.md), resources in
+[060](060-resource-lifecycle.md), and the ordinary-function API in
+[010](010-kernel-boundary.md). Julia method names below describe the current
+binding; Enzyme annotation types are not language-independent SAIGA concepts.
+
+## 1. Value, metadata, resource and cache are different roles (I-STATE)
+
+A field object can contain differentiable numerical storage, fixed structural
+metadata, borrowed resources and mutable derived caches. Classify these by
+their role in the requested calculation, not by their language-level type.
+A floating-point boundary phase is not automatically active or constant;
+an integer index is not a numerical cotangent; a communicator is not owned by
+every object that contains a reference to it.
+
+The integration must identify the numerical values whose cotangents are
+represented, and the metadata needed to interpret and move them. An active
+workspace needs cotangent storage even if its initial value is not a requested
+input. This does not require reflection over every field or a new schema from
+the application: adapter methods and documented preconditions can supply the
+information.
+
+Current transfers differentiate mutable packed numerical values with fixed
+topology, layout and coefficients. Differentiating a boundary phase or other
+transfer coefficient requires a different, explicitly specified derivative;
+copying that coefficient from the primal is not such a derivative.
+
+## 2. Shadow storage and its communication view (I-SHADOW)
+
+For the current field adapter:
+
+- `shadow_like` constructs compatible storage; it does **not** universally
+  promise zero initialization. The vector adapter uses `similar`.
+- `zero_shadow!` clears the numerical cotangent storage covered by the adapter,
+  not communicators, topology, fixed phase values or the primal's caches.
+  Call it for a fresh gradient; omit it deliberately when accumulating an
+  existing input gradient. Initialize workspace cotangents as required by the
+  differentiated function rather than assuming all workspaces are overwritten.
+- The optional `communication_shadow(adapter, primal, shadow)` returns a
+  communication view. Its default is the supplied shadow. When needed, borrow
+  fixed metadata from the primal and alias the actual mutable shadow storage.
+
+The view must not copy a full numerical field, zero existing cotangents,
+redirect writes into primal data, modify unrelated scalar cotangents, or create
+ownership of borrowed resources. Small wrapper construction is permitted; no
+allocation-free claim follows. Only adapter-declared numerical storage may be
+written by its transfer methods. Borrowed metadata and resources must remain
+valid until those methods finish.
+
+The current Enzyme rule calls this hook before `reverse_exchange!`.
+A caller invoking `reverse_exchange!` directly must supply a valid communication
+shadow itself; that API does not receive a primal from which to reconstruct
+metadata. An AD-internal shadow is not necessarily a standalone primal field.
+
+An adapter may need a version-sensitive primal alias constructor. Record that
+internal dependency; it is not a universal requirement on other applications.
+
+## 3. AD boundary representation (I-AD-BOUNDARY)
+
+The backend binding must preserve the requested derivative when its internal
+argument representation differs from the user's annotation. In the tested
+Julia path, a caller's `Duplicated` field can reach a communication rule as
+`MixedDuplicated`; the latter stores its shadow in a reference. The binding
+unwraps that reference and applies the same communication adjoint. The adapter
+does not need Enzyme-specific dispatch or a local mathematical pullback.
+
+This support is limited to the tested mutable-storage transfer contract and
+reverse width 1. The driver's top-level activity dispatch still accepts
+`Const`, `Active`, `Duplicated`, and `DuplicatedNoNeed`, not arbitrary annotations.
+Internal mixed-field support does not establish top-level `MixedDuplicated`,
+batched reverse, active metadata, or replicated arbitrary-structure assembly.
+Unsupported combinations must not be made to pass by discarding activity.
+
+## 4. Topology identity and plan validity (I-TOPOLOGY)
+
+The binding must relate each logical owned component to a rank in the actual
+runtime communicator and to a local storage location. World rank, Cartesian
+rank and application index order need not coincide. Equal buffer lengths,
+shapes or communicator sizes do not establish equal ownership maps.
+
+The current Cartesian profile uses `rank = cx + px*cy`. A binding with another
+rank convention can order a new communicator by that key; duplication alone
+would not perform this conversion. Reordering is one implementation strategy,
+not a universal requirement. A future route-based backend could use an explicit
+map instead. `SingleReplicated(seed_rank=...)` refers to the **runtime** rank;
+bindings must translate an application-root choice if one is requested.
+
+Reusing a plan requires compatible ownership/rank mapping, component meaning,
+layout interpretation, boundary/update semantics and resource lifetime, not
+the same object identity or the same shape alone. Reuse with distinct fields
+is permitted when these conditions hold. Structural changes require a newly
+prepared compatible plan; do not change them between forward and its reverse.
+
+**Current enforcement gap:** `validate_cartesian_field` checks field/adapter
+type, adapter validation and owned/component shapes. It does not generally
+compare application communicator identity, coordinates or a topology version
+with the prepared plan. Checking topology during runtime creation alone does
+not validate every later field/plan combination. Incorrect same-shape reuse is outside the supported preconditions and is not guaranteed to fail.
+A coordinated negative test and plan-compatibility check are future work, not
+an already implemented safety guarantee.
+
+## 5. Partial updates and cache validity (I-REGION)
+
+A transfer promises only its specified destination region and update semantics.
+The current 2D face transfer excludes corners. Completion does not certify
+that all application halo data or derived caches are fresh. An integration
+must not set a broader cache-valid flag on the strength of that partial update.
+Local writes must follow the application's invalidation requirements.
+
+An integration can mark its mutated workspace dirty, communicate faces and
+read those faces explicitly. It must not infer a full-halo validity guarantee.
+A cache-aware path must define which regions/epochs it certifies and test stale
+corner/cache behavior. There
+is no generic cache-update protocol in SAIGA today. This is an operation-level
+promise, not a demand for a Region Program for every local numerical loop.
+
+## 6. Aliases and resource ownership (I-LIFETIME)
+
+Separate these cases: read-only sharing of a numerical input; a communication
+view aliasing its shadow; borrowed metadata/communicators; and overlapping
+primal/shadow numerical storage or conflicting write regions. The first three
+are not evidence that the last case is supported. Read-only sharing such as
+`mul!(work, input, input)` with a distinct destination does not establish
+support for `mul!(input,input,input)`.
+
+For this profile, primal and shadow numerical storage and communication buffers
+must obey the disjointness prerequisites in `050`. No general alias detector
+is implemented. Fixed metadata may be shared only without conflicting mutation.
+Each resource has one owner responsible for release, regardless of the number
+of field/shadow/view objects borrowing it. Keep borrowed field metadata alive
+through reverse; finish and close plans before their runtime as in `060`.
+`similar` may allocate unused application buffers too: correct in-place AD
+does not imply a memory-efficient shadow or tape.
+
+## 7. Evidence for an integration claim (I-EVIDENCE)
+
+Record the actual primal operation, dependency revision, backend/thread/device
+configuration, supported activities, ownership, mutations and layouts. Separate
+unchanged primal code, added application code, adapter/binding code and common
+SAIGA changes. Pin or record any internal application API used by an adapter.
+Do not generalize a kernel test to its whole library or a single CPU thread to
+the multi-thread/GPU execution paths of a portability framework.
+
+When the task specifically excludes existing application AD, additionally
+check the loaded dependency path, disabled automatic AD extension registration,
+source identity and absence of use of existing derivative helpers. Preserve
+the original dependency. This is an experiment condition, not a ban on using
+existing AD integrations in ordinary SAIGA work. Extension isolation and source
+hashes support the recorded claim; they are not universal call-graph proofs.
+
+Keep intended-map tests, adjoint tests and composed finite differences distinct
+as in `050`. A reusable acceptance fixture states the input values or generation
+formula, decomposition, output seed, gradient baseline, expected effects and
+tolerances. Report unsupported cases and missing rejection tests separately.
+AI-skill validation checks instructions; numerical conformance checks code.
+Neither proves independent-agent reproducibility or formal correctness.
+
+## 8. Generic evidence and enforcement gaps
+
+| Obligation | Executable reference | Remaining gap |
+|---|---|---|
+| I-STATE / I-SHADOW | `examples/distributed-primitives-enzyme/test/mixed_field_mpi_case.jl` | Active metadata and general shadow cost |
+| I-AD-BOUNDARY | Same mixed-field test and `callable_mpi_case.jl` | Other annotations, widths and backends |
+| I-TOPOLOGY | `cartesian_2d_mpi_case.jl`, `matrix_components_mpi_case.jl` | Same-shape incompatible-plan rejection |
+| I-REGION | Cartesian face transfer tests | Application cache invalidation and lazy views |
+| I-LIFETIME | `transfer_semantics_mpi_case.jl` | Arbitrary aliases and asynchronous lifetimes |
+| I-EVIDENCE | Independent references in the generic test cases | External application integration must be tested separately |
+
+Paths in the last four rows are under `examples/distributed-primitives-enzyme/test/`.
+The obligations apply to future tensor integrations too; Cartesian face widths
+and matrix wire order are profile-specific. Tensor redistribution needs its
+own index, ownership, transfer and adjoint contracts before claiming support.
