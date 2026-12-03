@@ -3,8 +3,8 @@
 This synthetic experiment evaluates S=Re(phi^dagger (D^dagger D)^(-1) phi)
 using native CG, then differentiates only
 `B(U)=-2 Re(eta^dagger D(U) chi)` with saved eta and chi held fixed.
-It tests the [proposed inverse-quadratic contract](../../spec/profiles/inverse-quadratic-solve-v0.md).
-It is not an LTK Dirac operator, a generic solver rule or an MPI integration.
+It tests the [proposed inverse-quadratic contract](../../spec/profiles/inverse-quadratic-action-v0.md).
+It is not a physical Dirac operator, a generic solver rule or an MPI integration.
 
 `bilinear_ad.f90` contains a 6x6 complex operator parameterized by two complex
 values, the real bilinear scalar and its Enzyme call. Only this translation
@@ -16,7 +16,7 @@ or type-metadata workarounds in this fixture.
 
 ## Run
 
-Use the existing pinned [LTK toolchain setup](../ltk-fortran-enzyme/toolchain/setup.sh)
+Use the existing pinned [compiler toolchain setup](../../toolchains/llvm-enzyme/README.md)
 if the tools are absent. From this directory:
 
 ```sh
@@ -62,6 +62,6 @@ result here. This is a small conditioning-specific example, not a general
 bound relating tolerance and force error.
 
 [Run output](results/run.txt) and [provenance](results/provenance.json) record
-the executed fixture. LTK operator AD, COMMON/module-state support, delayed
+the executed fixture. Physical-operator AD, COMMON/module-state support, delayed
 reverse, mutation rejection, preconditioners, active phi/coefficients, higher
 derivatives and MPI remain untested. No performance or memory claim is made.

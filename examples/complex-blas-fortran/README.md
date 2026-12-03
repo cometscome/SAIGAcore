@@ -51,7 +51,7 @@ SAIGA_CHECK_LIMITATIONS=1 bash build.sh
 `SAIGA_FORTRAN_TOOLS` selects the toolchain installation; its default matches
 the workspace's existing Fortran experiments. `SAIGA_BLAS_LIBRARY` selects the
 native **LP64** OpenBLAS shared library (default `/lib64/libopenblas.so`). Follow
-the existing [toolchain setup](../ltk-fortran-enzyme/toolchain/setup.sh) if those
+the existing [toolchain setup](../../toolchains/llvm-enzyme/README.md) if those
 tools are not installed. No external application source is needed by this example.
 
 Tested tools:

@@ -1,5 +1,0 @@
-{
-  "source": "/home/nagai/local/openmpi/include/mpif.h",
-  "sha256": "6963c4976adeadb235ac443c6c09a8cc3c70c5a1735ed230534cdb061be0c43f",
-  "change": "omit unused gfortran-generated MPI_SIZEOF generic, incompatible with Flang kinds"
-}

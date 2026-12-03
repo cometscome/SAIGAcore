@@ -5,7 +5,7 @@ module bilinear_ad
   implicit none
   integer, parameter :: n = 6
 contains
-  ! Synthetic complex operator, not an LTK Dirac implementation.
+  ! Synthetic complex operator, independent of any physical Dirac implementation.
   subroutine apply_d(u,x,y)
     complex(real64), intent(in) :: u(2), x(n)
     complex(real64), intent(out) :: y(n)

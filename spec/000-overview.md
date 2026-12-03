@@ -34,6 +34,11 @@ The bounded [dense tensor contraction profile](profiles/tensor-contraction-v0.md
 separates local network contraction plus scalar reduction from future tensor
 redistribution. It has no Cartesian halo requirement.
 
+The [distributed tensor contraction profile](profiles/distributed-tensor-contraction-v0.md)
+specifies proposed acceptance obligations for physical redistribution and
+distributed products. See the [C++ binding guidance](bindings/cpp-enzyme.md).
+These documents do not add a tensor runtime or certify a particular package.
+
 For real application types, also read
 [070: Application Integration Contracts](070-application-integration.md).
 It separates numerical cotangents, fixed metadata, cache effects, topology
@@ -91,7 +96,3 @@ implementation.
 
 This initial logical-rank profile remains an oracle, not the complete public
 MPI/Enzyme acceptance suite. See `050` for the newer executable cases.
-
-The separate [CCS QCD profile](profiles/ccsqcd-fermion-mpi-v0.md) describes
-a bounded complex Fortran/C MPI binding. Its gauge/kappa and distributed
-validation evidence is separate from the generic operation and language contracts.

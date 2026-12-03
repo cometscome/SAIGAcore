@@ -1,7 +1,8 @@
 # Differentiable computation boundary
 
 Status: language-independent contracts, with a tested Julia binding and an
-experimental serial Fortran local-AD binding.
+experimental serial Fortran local-AD binding; a separate bounded C++ prepared
+tensor binding is documented in `bindings/cpp-enzyme.md`.
 
 ## Five separate decisions
 

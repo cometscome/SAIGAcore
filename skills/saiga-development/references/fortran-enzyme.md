@@ -72,12 +72,10 @@ actual maps, seed semantics and resource lifetime. Serial success and compatible
 linking are not distributed conformance. Distinguish backend capability, a
 binding remedy, contract coverage and implemented runtime support in the result.
 
-## Additional CCS binding work
+## Distributed Fortran operator integration
 
-For the bounded CCS Clover implementation, read
-`spec/profiles/ccsqcd-fermion-mpi-v0.md` and `examples/ccsqcd-enzyme/README.md`.
-Its direct-owner corner routes differ from a staged wing exchange; do not impose
-its transport algorithm or rank convention on other applications. Preserve the
+Direct-owner corner routes differ from a staged halo exchange; do not impose
+one transport algorithm or rank convention on every application. Preserve the
 same map, overwrite/add semantics and immutable plan lifetime through reverse.
 Use component blocks to avoid redundant scalar route metadata where storage is
 contiguous. Reused buffers do not remove AD tape or native solver workspaces.

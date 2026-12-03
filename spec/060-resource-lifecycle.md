@@ -20,11 +20,6 @@ identity checks are implementation regression tests; routing/adjoint checks
 are public semantic conformance tests. A future backend need not expose the
 same internal fields to satisfy the same semantic contract.
 
-The optional [CCS QCD binding](profiles/ccsqcd-fermion-mpi-v0.md) separately
-exercises duplicated communicators, reused block buffers and reverse plan
-leases in C/Fortran. Its close rejects a live reverse lease before freeing
-resources. This is distinct from the Julia APIs and tests listed above.
-
 ## Current Julia/MPI binding: runtime ownership
 
 The following method names, tag counts and diagnostics settings describe the
@@ -96,3 +91,20 @@ The current baseline does not yet pool MPI request objects, recover from a
 rank-local exception after only some ranks enter a collective, or expose an
 asynchronous API. Those require a cross-rank failure protocol and explicit
 request/buffer lease lifetimes.
+
+## Prepared native operations: proposed requirements
+
+A prepared distributed operation must retain immutable route metadata,
+communicators and native library descriptors through reverse. Explicit close
+must reject live reverse leases before freeing resources; distinguish this
+requirement from destructor-time or fault-recovery guarantees.
+
+Holding a plan alive does not preserve numerical input values. Save or recompute
+the operands required by nonlinear reverse operations. Validate this by mutating
+caller inputs and reusing primal scratch between augmented forward and reverse.
+Borrowed resources remain owned by the application. Teardown must release
+operations and library contexts before their communicators and MPI runtime.
+
+Leases do not imply allocation-free or low-memory execution: local copies,
+cotangents, packing buffers and saved operands need separate measurements.
+These requirements do not themselves implement a native tensor runtime.

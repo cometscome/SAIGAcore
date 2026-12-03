@@ -33,6 +33,10 @@ be located, ask for its location rather than inventing an API.
   section below and `implementations/julia-complex-blas/README.md`.
   Resolve repository paths from the
   located SAIGA project, not the installed skill directory.
+- Native distributed tensor or C++/ScaLAPACK integration: read
+  [the distributed tensor guidance](references/distributed-tensor-enzyme.md),
+  then `spec/bindings/cpp-enzyme.md` and the requested operation profile.
+  Distinguish prepared primitive composition from direct AD of package objects.
 - Fortran integration: read
   [the Fortran guidance](references/fortran-enzyme.md), then
   `spec/bindings/fortran.md` and the requested operation profile. When using
@@ -41,9 +45,6 @@ be located, ask for its location rather than inventing an API.
 - Inverse quadratic actions, including common fermion actions:
   `spec/profiles/inverse-quadratic-action-v0.md`. Establish the intended map
   before excluding a solver from AD; no package-specific API is assumed.
-- For the separate CCS Clover/MPI integration work, consult
-  `spec/profiles/ccsqcd-fermion-mpi-v0.md`; do not infer its support from the
-  generic Fortran contract.
 - Explicit scheduling/versioning, only when needed:
   `spec/030-versioned-execution.md` and `spec/040-distributed-state.md`.
 
@@ -256,6 +257,10 @@ when permitted and clearly separated from implementation and independent
 references. Do not use it as the sole correctness oracle.
 
 ## Report evidence and limits
+
+For the collected reusable topics and their locations, consult
+`docs/skill-topics.md`. Keep application-specific experiments and reports outside
+this generic distribution; retain only justified reusable contracts and examples.
 
 Record commands, versions, dependency provenance, tested decompositions,
 results, and untested cases. Separate source changes, adapter code, new backend

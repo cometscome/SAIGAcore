@@ -131,7 +131,7 @@ this does not change which numerical inputs are differentiated. Raw integer
 storage can encode floating-point values, so its machine type alone is not
 permission to make it inactive. Record any representation restrictions and
 reject unsupported lowering. The experimental [Fortran binding](bindings/fortran-enzyme.md)
-demonstrates a pinned, checked type-metadata bridge for serial LTK; it does not
+describes bounded type-information adaptations and their validation; it does not
 extend this document's Julia MPI implementation claims.
 
 ## 4. Topology identity and plan validity (I-TOPOLOGY)
@@ -226,7 +226,7 @@ libraries, allocator overhead and whole-process RSS are included. Zero retained
 heap growth is not zero scratch use or a proof of no leaks. Prepared transport
 buffers may be reusable while route metadata or backend tape still dominates.
 Measure the actual local shape and decomposition; tiny halo/owned ratios need
-not extrapolate to larger local domains. The CCS example records this split.
+not extrapolate to larger local domains. Record this split for the measured binding.
 
 For a distributed speedup claim, compare identical global inputs, parameters,
 accuracy requirements and output semantics (strong scaling), or explicitly name
@@ -256,3 +256,26 @@ Paths in the last four rows are under `examples/distributed-primitives-enzyme/te
 The obligations apply to future tensor integrations too; Cartesian face widths
 and matrix wire order are profile-specific. Tensor redistribution needs its
 own index, ownership, transfer and adjoint contracts before claiming support.
+
+## 9. Native distributed tensor integration obligations
+
+Distinguish primitive rules from an application-wide pullback, and prepared
+composition from direct AD of a package's object API. Compare original and
+prepared primal entry points against an independent reference. A direct-entry
+compiler timeout is inconclusive, not a permanent impossibility result.
+
+A backend may encode a constant pointer argument using a non-null shadow that
+aliases primal storage. Establish the actual ABI from generated IR or a minimal
+probe, and interpret such sentinels only at that boundary after rejecting active
+primal/shadow overlap. Check constant-input preservation and repeated calls;
+a successful first selected gradient can conceal corrupted constant inputs.
+
+Test actual remote movement and nonidentity input/output maps. Choose dimensions
+crossing native distribution blocks. A nonuniform target or labelled output
+can expose permutations that a norm-only loss would hide. Distinguish zero-count
+peer messages from empty local ranks, and state which are supported. Validate
+finite values before tolerance comparisons so NaN cannot pass through max-based
+error accumulation. Same-shape wiring and borrowed ownership remain explicit
+preconditions wherever the runtime does not enforce them.
+
+These are integration requirements, not claims of an included C++ tensor runtime.

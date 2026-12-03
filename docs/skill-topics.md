@@ -1,0 +1,34 @@
+# Reusable skill topics
+
+This distribution collects general lessons from integration work without
+including application-specific adapters, source audits, benchmark results or
+reports. Start with the [development skill](../skills/saiga-development/SKILL.md).
+Instructions are not evidence that every described capability is implemented.
+
+| Topic | General contract or guidance |
+|---|---|
+| Ordinary application functions versus optional explicit execution IR | [Kernel boundary](../spec/010-kernel-boundary.md), [opaque calls](../spec/020-opaque-application-contract.md) |
+| Numerical values, metadata, caches, aliases and borrowed shadow views | [Application integration](../spec/070-application-integration.md) |
+| Logical seeds, owner-add/overwrite, complex pairings, replicated baselines | [Communication adjoints](../spec/050-communication-adjoint.md) |
+| Plans, saved numerical operands, buffer leases and communicator lifetime | [Resource lifecycle](../spec/060-resource-lifecycle.md) |
+| Fortran kinds, hidden state, descriptors, ABI and lowering | [Language contract](../spec/bindings/fortran.md), [Enzyme guidance](../spec/bindings/fortran-enzyme.md) |
+| Inverse quadratic actions, fixed sources, active caches and true residuals | [Operation contract](../spec/profiles/inverse-quadratic-action-v0.md) |
+| Native C++ rule ABI and prepared distributed composition | [Binding guidance](../spec/bindings/cpp-enzyme.md) |
+| Logical/physical tensor maps and distributed contraction acceptance | [Proposed profile](../spec/profiles/distributed-tensor-contraction-v0.md) |
+| View/activity failures and local backend diagnostics | [Skill procedure](../skills/saiga-development/SKILL.md), [Julia binding](../spec/bindings/julia-enzyme.md) |
+| Opaque complex BLAS primitives and saved operands | [Optional generic companion](../implementations/julia-complex-blas/README.md) |
+| Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |
+
+## What belongs in the shared skill
+
+Promote reusable mathematical laws to the specifications, language/ABI issues to
+bindings, and conditional decision procedures to skill references. A compiler
+workaround must retain its actual preconditions and require revalidation; do not
+turn one application's layout, coefficient name or rank convention into a
+universal rule. Record only the tested or proposed scope and distinguish them.
+
+Generic, synthetic examples may supply executable evidence without external
+application code. See the [example index](../examples/README.md) and
+[generic validation](../validation/README.md). Application-specific evidence
+remains in the integration workspace and is not part of this distribution.
+Installing the skill does not install its toolchain or certify its proposals.

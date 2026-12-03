@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "status": "passed",
   "command": "bash build.sh",
-  "scope": "Synthetic 6x6 complex D, two complex inputs, first-order U gradient, fixed phi; not LTK",
+  "scope": "Synthetic 6x6 complex D, two complex inputs, first-order U gradient, fixed phi; no external application",
   "compiler": "flang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /tmp/saiga-fortran-tools/llvm/bin\nConfiguration file: /tmp/saiga-fortran-tools/llvm/bin/x86_64-conda-linux-gnu-flang.cfg",
   "enzyme_commit": "6d31bfedec0202322bb29e7f3130817680bac66c",
   "AD_translation_unit": "bilinear_ad.f90",
@@ -10,7 +10,7 @@
   "no_solver_in_AD": "Separate native object compiled without Enzyme or LTO",
   "plugin_sha256": "739d9e7ac6360fa7d2397febc4ebf8dbc5b1311dfadd2e5647cd8af99991cecc",
   "fixture_sha256": {
-    "bilinear_ad.f90": "a85d4518c3e047404425f9b86c8c3a49f1bd582f90fefba6a3801d1ac67bfbd8",
+    "bilinear_ad.f90": "a105646828b600ee479b479d6253036e9d20f4b2befc83a63f84ae5278d8775f",
     "test_inverse.f90": "f044247da8d3bb85dde670040691481dba1dc0b69e8e6c8f1dda77dbe9ae7f4d",
     "build.sh": "518a18fa6d8cbb6226688883e612e4cea78cd092e3c21ad8b64fdb9babbd9445"
   },
@@ -31,10 +31,10 @@
     "nonconvergence rejects before gradient update",
     "solve tolerance sweep"
   ],
-  "LTK_fermion_tested": false,
   "MPI_tested": false,
   "bilinear_object_undefined_symbols": [
     "                 U cos",
     "                 U sin"
-  ]
+  ],
+  "generic_distribution_check": "2026-12-03: rerun passed after comment-only generalization; original numerical arithmetic unchanged"
 }

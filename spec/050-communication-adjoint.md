@@ -11,9 +11,6 @@ CPU MPI, width-one periodic faces, reverse width 1. The complex copy/add law
 below is an adapter contract; this generic distribution does not include a
 complex MPI field adapter. Complex phase transforms, corner halos, tensor
 redistribution and arbitrary aliasing remain unvalidated by that generic runtime.
-The separate [CCS QCD binding profile](profiles/ccsqcd-fermion-mpi-v0.md)
-validates complex direct-owner gauge corner halos and spinor faces for its
-specific Fortran storage and rank map; it does not broaden the Julia API.
 
 All participating ranks call compatible operations in the same order. Plans
 remain open through reverse and metadata stays fixed. Primal and shadow
@@ -209,3 +206,40 @@ scalar is replicated.
 The conformance suite includes a composition in which an all-reduce result is
 weighted differently on each rank and then reduced again. Its derivative
 requires the first all-reduce pullback to collect every rank's contribution.
+
+## Fixed tensor redistribution (proposed obligations)
+
+A tensor redistribution is specified by a logical source/destination index map,
+source and destination ownership in the actual communicator, local storage
+positions, wire ordering and destination update semantics. A metadata-only lazy
+permutation and a physical data redistribution are distinct operations; neither
+shape equality nor an adjoint identity establishes the intended map.
+
+For a complete bijective route `P` with overwrite destination:
+
+```
+forward: (x,y) -> (x,Px)
+reverse: dx_before = dx_after + P^T dy_after
+         dy_before = 0
+```
+
+For packed Alltoallv, transpose the **actual packed map**: gather destination
+cotangents in the recorded receive order, exchange with forward receive
+counts/displacements as reverse send counts/displacements, then add through the
+inverse packing positions at source owners. Sending values back to the right
+rank with the wrong within-message order is incorrect. Integer position messages
+are fixed metadata; their associated floating-point payload remains active.
+Zero peer counts are valid independently of whether a rank has numerical storage.
+
+An accumulate update would retain `dy_before=dy_after`; a many-to-one route
+would sum incoming contributions. Those are mathematical obligations, not
+implemented variants of the bijective-overwrite example. Never apply inverse
+permutation logic to a nonbijective map without establishing its transpose.
+Validate MPI count/displacement bounds and destination coverage before numerical
+traffic. Keep route buffers/metadata valid through reverse.
+
+The [distributed tensor profile](profiles/distributed-tensor-contraction-v0.md)
+requires labelled routes, transpose identities and complete-contraction finite
+differences. This mathematical contract does not add a tensor Alltoallv operation
+to the Julia runtime or certify empty-rank, weighted-route or arbitrary
+redistribution implementations.
