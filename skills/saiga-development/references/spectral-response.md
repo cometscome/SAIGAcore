@@ -56,6 +56,14 @@ AD backend generates and which tensor actions have explicit rules. A forward
 value wrapper changes the application boundary; it does not establish direct AD
 of arbitrary native objects. Reverse registrations imply neither JVP nor AD2.
 
+For a higher-order claim, execute the actual nested AD path on a smooth,
+separated spectrum and a simpler tensor-only control. Name the nesting strategy:
+reverse-over-reverse and forward-over-reverse can reach different unsupported
+code or scalar types. Separate AD/backend failures from mathematical
+nondifferentiability. A timeout during compilation is inconclusive, not proof
+that the derivative is unsupported. AD1 plus finite differences can validate
+an AD2 result, but cannot substitute for executing AD2.
+
 For one replicated temperature all ranks carry the same logical direction.
 Reduce partitioned trace/diagonal contributions once; do not sum final replicated
 forward derivative copies. Reverse parameter-gradient assembly is different.

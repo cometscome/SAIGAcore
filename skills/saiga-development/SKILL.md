@@ -293,6 +293,13 @@ For the collected reusable topics and their locations, consult
 `docs/skill-topics.md`. Keep application-specific experiments and reports outside
 this generic distribution; retain only justified reusable contracts and examples.
 
+Honor an explicit standing user instruction to synchronize updates to GitHub:
+carry each in-scope specification/skill update through validation, publication
+and remote verification. Updating the checkout or installed skill alone does not
+complete that request. Preserve newer remote changes and unrelated local work;
+report a publication blocker explicitly. Without such authorization, this
+guidance does not itself authorize publishing changes.
+
 Record commands, versions, dependency provenance, tested decompositions,
 results, and untested cases. Separate source changes, adapter code, new backend
 rules and unchanged local formulas. Report barriers honestly, including any
