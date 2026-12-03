@@ -42,6 +42,20 @@ drift matters. Identify shared-machine noise. Before generalizing a speedup,
 measure relevant sizes and layouts: small-call overhead and large numerical
 kernels can have different bottlenecks.
 
+For distributed timings, synchronize before each timed batch and report the
+maximum rank elapsed time for completion, not only the root's local time or the
+sum of rank times. Record actual CPU affinity, threads per rank, node count and
+process counts. A multi-rank single-host result does not establish multi-node
+scaling; compare resource use explicitly against a serial reference.
+
+Verify optimization settings for linked native dependencies as well as the
+adapter. Separate a debugging build from a performance build and revalidate the
+measured path. Record the selected factorization algorithm and numerical-library
+backend: a default-configuration comparison can differ before AD is added.
+Report primal and value-plus-derivative timings together; do not attribute the
+whole cross-package timing gap to AD or compare a validated/warmed first timed
+call with a true first invocation containing compilation as if they were equal.
+
 ## Locate the cost before choosing an optimization
 
 Trace the executed path from the application through generic wrappers to
