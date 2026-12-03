@@ -24,6 +24,14 @@ Instructions are not evidence that every described capability is implemented.
 
 ## What belongs in the shared skill
 
+Generic content only is a standing policy for this distribution, including
+requests to publish all changes. Keep target-application names, APIs, storage
+conventions, adapters, workarounds and experimental results in the separate
+integration workspace. Do not restore excluded application material during a
+bulk synchronization. Generalization requires removing application assumptions,
+not merely replacing names; a lesson must remain valid under its stated
+preconditions when the target application changes.
+
 Promote reusable mathematical laws to the specifications, language/ABI issues to
 bindings, and conditional decision procedures to skill references. A compiler
 workaround must retain its actual preconditions and require revalidation; do not

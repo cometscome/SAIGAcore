@@ -10,6 +10,17 @@ Use the AD backend for local differentiation and SAIGA for explicit distributed
 semantics and resource lifetimes. Answer in the user's language; maintain this
 skill in English.
 
+## Keep the shared skill application-independent
+
+Generic content only is a standing publication policy, including requests to
+publish or synchronize all changes. Do not include target-application names,
+APIs, storage conventions, adapters, workarounds, benchmarks or reports in the
+shared skill or generic distribution. Keep that evidence in the separate
+integration workspace. Extract reusable contracts and decision procedures with
+explicit preconditions; removing a package name alone does not generalize its
+assumptions. Guidance for one application must not steer work on another.
+Keep necessary language/backend details in their explicitly scoped bindings.
+
 ## Locate the source of truth
 
 Locate the SAIGA project containing `spec/000-overview.md` and
