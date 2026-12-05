@@ -37,6 +37,27 @@ Port validation and output handling into the native entry point rather than
 leaving correctness dependent on a foreign-language wrapper. Verify the build,
 execution and acceptance workflow under the declared dependency requirements.
 
+## Keep target-application versions selectable
+
+Do not hard-pin the target application's version by default. Use the user's
+selected checkout and keep the integration outside it where practical. A
+revision recorded for reproducible validation is evidence, not automatically
+an enforced compatibility restriction. Do not reject a checkout solely because
+its commit differs from the tested revision, or silently switch/downgrade it to
+make the integration work. An optional exact-revision reproducibility mode is
+distinct from the default integration policy.
+
+Record the actual revision, relevant source hashes and local modifications.
+After a version change, rebuild and compare values and derivatives against the
+original application entry, including the supported MPI decompositions and
+ownership semantics. Passing on two commits with identical numerical bodies
+does not establish compatibility with changed APIs or algorithms. Track actual
+signature, source-layout, numerical-contract and ABI requirements; report and
+repair incompatibilities instead of substituting a different mathematical map.
+Keep demonstrated compiler, AD-backend and numerical-library constraints separate
+from the application version policy, and explain their scope. Selectable versions
+do not imply support for every future release.
+
 ## Locate the source of truth
 
 Honor the user's named repository or checkout first. Locate its
