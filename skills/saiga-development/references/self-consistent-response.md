@@ -38,6 +38,18 @@ few input directions such as temperature, VJPs for a scalar objective with many
 parameters, subject to actual backend/binding support. Current reverse rules do
 not automatically implement a forward-mode binding.
 
+For a scalar objective with a requested full field gradient, use the adjoint
+response. With `R(z,theta)=0`, solve `R_z^* lambda = L_z` and form
+`grad_theta L = L_theta - R_theta^* lambda` using VJPs and the declared real
+pairing for complex fields. For `R=z-F`, this is
+`(I-F_z)^* lambda=L_z` and `grad_theta L=L_theta+F_theta^* lambda`.
+Do not form this gradient, the residual Jacobian, or its transpose by sweeping
+coordinate JVPs, even in batches or across MPI ranks. Preserve matrix-free
+adjoint actions and check the true adjoint residual. A missing reverse rule is
+an implementation gap, not permission to substitute directional-derivative
+assembly. Validate the VJP/JVP pairing and complete gradient against independent
+differences; retain JVPs as directional APIs and test operators only.
+
 For an in-place residual update, distinguish an output cotangent from an existing
 input-gradient baseline. Do not assume that preloading a duplicated mutable
 argument supplies the desired output seed: custom augmentation rules can save
@@ -134,7 +146,13 @@ An admissible construction can select a reference gauge at the accepted state,
 then differentiate an update expressed in those fixed coordinates; another can
 differentiate a smooth alignment map. These are not interchangeable. Specify
 which reference data are constant, which phase corrections remain active, and
-why the resulting response preserves the intended observable. A random probe
+why the resulting response preserves the intended observable. Gauge probes used
+inside a Krylov response action must also preserve real-linearity in the tangent.
+For example, multiplying a vertical gauge direction by a norm of the input
+tangent makes the action nonlinear, even when that direction is invisible to
+the observable. Use a fixed linear functional instead and test zero, negative
+scaling and additivity before interpreting a failed linear solve as physical
+nonconvergence. A random probe
 used for alignment must be replayed in perturbation and MPI comparisons.
 
 For degenerate factors, distinguish internal retained-space rotations from a

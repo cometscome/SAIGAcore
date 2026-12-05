@@ -37,6 +37,23 @@ Port validation and output handling into the native entry point rather than
 leaving correctness dependent on a foreign-language wrapper. Verify the build,
 execution and acceptance workflow under the declared dependency requirements.
 
+## Use reverse mode for full scalar-objective gradients
+
+Do not implement a full gradient by collecting forward directional derivatives
+over input coordinates or basis vectors. Batching those directions, distributing
+them over MPI ranks, or explicitly building a Jacobian to transpose it does not
+make this an acceptable gradient implementation. Use reverse-mode VJPs and,
+for accepted converged solves, an implicit adjoint response. If the required
+reverse binding is missing, implement it or report that the full gradient is
+unsupported; do not ship coordinate-JVP assembly as a temporary fallback or
+claim the gradient task is complete because it passes finite differences.
+
+JVPs remain appropriate for explicitly requested directional responses,
+matrix-free response actions, and independent validation. Componentwise finite
+differences may validate a reverse gradient; they must not become its production
+implementation. This is an implementation policy, not a claim that forward-mode
+AD ceases to be automatic differentiation.
+
 ## Keep target-application versions selectable
 
 Do not hard-pin the target application's version by default. Use the user's

@@ -162,6 +162,27 @@ an untyped registration or change the numerical call to satisfy it. An isolated
 registration-only fixture should omit unrelated operation registrations. Record
 and test the pinned linker behavior; this is not a universal required file order.
 
+Inspect rule reachability after each pre-AD optimization stage. A backend may
+consume registration globals and retain only metadata references to augmented
+forward/reverse functions; ordinary global dead-code elimination can then drop
+those functions and leave null metadata operands. This can pass forward-only
+tests and fail when reverse mode first uses the rule. Preserve the registered
+functions as live roots, or omit that elimination stage between registration
+and AD. Check the actual intermediate IR and rerun reverse composition before
+changing numerical rules or attributing the crash to unsupported mathematics.
+
+For an opaque complex scalar return, distinguish its floating-point components
+from an aggregate containing pointers. A missing return-type fact can make a
+reverse call handler receive an unresolved pointer-shadow placeholder even
+though its numerical cotangent is handled separately. Inspect the inferred
+type and generated split augmented/reverse functions. When the native ABI
+proves the return is purely floating-point, supply the backend's return-type
+annotation before AD; do not classify arbitrary aggregates this way or replace
+an unresolved active value with zero just to pass the verifier. Test composed
+reverse derivatives, including real/imaginary output seeds, against independent
+differences and a JVP/VJP pairing. A successful IR verification alone does not
+establish that the numerical cotangent reached the inputs.
+
 Registration and activity adaptation are separate checks. A backend may consume
 a registration yet reject a mixed-field constant pointer when constructing the
 rule call. A supported call-handler interface can select shadows from the
@@ -218,6 +239,14 @@ recovery guarantee for MPI/runtime/allocation failures.
 
 ## Saved state and lifetime
 
+Audit the requested derivative mode in isolation as well as inside the numerical
+comparison driver. A driver that also runs JVPs and finite differences can
+attribute their retained allocations to a VJP incorrectly. Compare repeated
+derivative calls with a primal-only process, inspect allocation stacks, and
+separate application tapes from communicator/runtime initialization. Zero
+invalid-access reports is not a zero-leak result; do not dismiss all retained
+memory as MPI overhead or hide it with blanket suppressions.
+
 Fixed route metadata, numerical operands and native library scratch have
 different lifetimes. Holding a plan alive does not save input values. Mutate
 operands and reuse scratch between augmented forward and reverse to verify
@@ -258,6 +287,29 @@ handler, or use a backend-supported value-adjoint interface with a verified
 lifetime. Inspect generated calls and test a nonlinear scalar coefficient
 produced inside a loop; a direct-field pointer test may not expose this case.
 Keep the remedy scoped to the tested backend interface and revision.
+
+When a numerical entry only writes its observable to a file, an output tap may
+expose the already-computed scalar to AD without recreating its aggregation or
+normalization. Record the exact insertion and compare against the ordinary
+application's serialized value. An unchanged checkout does not mean an unchanged
+compiled translation unit: disclose generated instrumentation and any checked
+fixed-metadata specialization, and retain compatibility checks for the consumed
+source. Do not claim unsupported modes work because a specialized build succeeds.
+
+When the reference executable also links generated AD objects, inspect symbol
+resolution as well as source provenance. Weak template instantiations or shared
+library interposition can redirect an apparently ordinary reference call into
+an instrumented definition. Keep the reference entry bound to an independently
+compiled original body, and record the link or runtime binding evidence. Emit
+required native container/runtime symbols separately when retaining a generated
+translation unit would also export modified application entry points. Rerun
+value and derivative comparisons after changing that link boundary.
+
+Match inactive formatting/timing boundaries by the actual callee owner and
+audited effects. A mangled application symbol can contain a standard-library
+type through its arguments; substring matching that type can accidentally mark
+the entire numerical entry inactive. Check the generated differentiation target
+and require a nonzero sensitivity test against the original numerical function.
 
 An owning container adds a second lifetime boundary around its numerical
 elements. Coordinate container allocation, element construction, assignment,

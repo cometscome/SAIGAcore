@@ -71,6 +71,17 @@ not establish invariance of later truncation, finite iterations or fixed random
 sketches. Retain the original primal factors and disclose any numerical rank
 threshold; a pseudoinverse in the derivative does not justify changing the primal.
 
+The reverse rule must transpose the exact declared tangent map, including its
+gauge choice and fixed-rank restrictions. A conventional triangular-QR or
+simple-spectrum SVD VJP is not automatically the transpose of a horizontal or
+subspace JVP. Include every consumed factor output (both Q and R, or U, S and
+V^H), and transpose any additional linear gauge probe too. Derive the adjoint
+through matrix operations, not a coordinate sweep of the JVP. Check real-pairing
+identities on admissible complex directions, nonzero output seeds, structural
+rank cases and MPI layouts, then check the complete invariant observable against
+fresh-primal differences. A pairing test alone establishes neither an ambient
+derivative at rank loss nor physical correctness of the complete composition.
+
 For SVD gap checks, distinguish numerical rank from relative separation of each
 relevant positive pair. A small positive retained singular value may be separated
 from its neighbors even when its squared gap is small relative to the largest
