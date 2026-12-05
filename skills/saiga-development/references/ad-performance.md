@@ -48,6 +48,15 @@ sum of rank times. Record actual CPU affinity, threads per rank, node count and
 process counts. A multi-rank single-host result does not establish multi-node
 scaling; compare resource use explicitly against a serial reference.
 
+Concurrent MPI test jobs can each bind their ranks to the same cores even when
+the test runner respects a total process budget. Audit affinity across jobs,
+not just within one communicator. Before interpreting a timeout or slowdown as
+a collective or derivative failure, rerun the case alone or with explicitly
+disjoint resources; an unbound diagnostic run is another option. Keep placement
+under caller/scheduler control, record the launcher flags, and do not turn a
+machine-specific unbinding workaround into a library default. Concurrent
+correctness-test timings are not a scaling benchmark.
+
 Verify optimization settings for linked native dependencies as well as the
 adapter. Separate a debugging build from a performance build and revalidate the
 measured path. Record the selected factorization algorithm and numerical-library
