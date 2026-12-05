@@ -298,6 +298,17 @@ leak. A few stable repetitions establish only that tested range. Check values,
 full gradients, residuals and response work on the enlarged case as well as its
 memory; success on a small correctness fixture does not certify large inputs.
 
+Implicit response removes the need to retain the complete convergence history,
+but does not bound the reverse tape of one update to the primal's peak storage.
+Measure the differentiated-to-primal peak ratio as well as rank scaling. If the
+ratio is large, attribute the live peak to saved intermediates, factor/tensor
+copies, solver bases and native workspaces before proposing a remedy. Selective
+recomputation or checkpointing within an update may help, but is a separate
+implementation change: preserve replayed control flow, random samples, mutation
+and MPI collective order, and measure its time/memory tradeoff. Do not infer
+that implicit differentiation or distributed storage alone removes a capacity
+limit, or call a large but released tape a memory leak.
+
 When the goal is capacity beyond one node, report the worst rank and placement
 of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
 more than once and is not an exact physical node peak. More ranks on one host
