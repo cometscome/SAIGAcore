@@ -184,6 +184,22 @@ limit from one small single-host case. For spectral rules, also follow the
 
 ## Choose a small reusable boundary when measurements justify it
 
+Implement a custom derivative formula with the application's existing numerical
+library where that library supports the required operations. Reuse its tensor
+contractions, adjoints, factorizations, redistribution and accumulation rather
+than porting dense reference loops into a production adapter. A handwritten
+mathematical pullback does not require a second numerical backend. In a
+distributed application, gathering factors and repeating serial products on
+every rank can erase the primal's scaling even when the gradient is correct.
+Replacing those loops with local BLAS is a useful diagnostic intervention, not
+a substitute for restoring the native distributed path. Keep elementwise
+derivative coefficients on their existing owners; distinguish these necessary
+local updates from reimplementing matrix multiplication. If a native operation
+is missing, document the bounded fallback and its replication/memory cost.
+Validate the actual selected reverse path, layouts, saved-state lifetime and
+full gradient after reuse; a library call by name alone is not evidence of
+distributed execution or improved performance.
+
 Ordinary backend differentiation remains the default. First consider an
 equivalent supported primal expression or a small representation/call-boundary
 change. If wrapper differentiation dominates, consider a rule at the smallest
