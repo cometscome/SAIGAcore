@@ -53,6 +53,33 @@ evidence of correctness at degeneracy, or promote a correct restricted
 direction to a general ambient gradient. Separate common-domain agreement from
 diagnostic failures, and retain MPI decomposition tests for the distributed side.
 
+## Orthonormal compression at structural rank loss
+
+Distinguish a derivative of the package's triangular QR factors from a response
+of an invariant compression/uncompression. For `A=QR`, `Q^H Q=I`, a candidate
+horizontal response is `dR=Q^H dA` and
+`dQ=(I-QQ^H) dA R^+`. Check both `Q^H dQ=0` and
+`dQ R+Q dR=dA` on the declared fixed-rank family. The resulting `dR` need not be
+triangular. This is not a drop-in rule for losses that observe arbitrary entries
+of the native Q or R, and rank-changing directions require separate treatment.
+
+Before accepting such a boundary, establish that the actual downstream map is
+invariant under `Q -> QW`, `R -> W^H R`. Test extra skew-Hermitian gauge tangents
+`dQ += Q Omega`, `dR -= Omega R` in the complete observable, as well as primitive
+reconstruction and fresh-primal differences. A reconstruction test alone does
+not establish invariance of later truncation, finite iterations or fixed random
+sketches. Retain the original primal factors and disclose any numerical rank
+threshold; a pseudoinverse in the derivative does not justify changing the primal.
+
+For SVD gap checks, distinguish numerical rank from relative separation of each
+relevant positive pair. A small positive retained singular value may be separated
+from its neighbors even when its squared gap is small relative to the largest
+singular value squared. Use a scale-aware test and stable gap arithmetic, then
+verify retained factors and invariant outputs. Do not remove degeneracy checks
+or classify all small positive channels as exact nulls to make a trajectory pass.
+These are response-design obligations, not a certification of a general QR/SVD
+runtime or of any particular application's full derivative.
+
 ## Forward composition and native MPI
 
 Few input directions can favor forward mode. State which local derivatives the

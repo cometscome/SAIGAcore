@@ -59,6 +59,26 @@ choosing its own factor gauge is insufficient for arbitrary phase-sensitive
 losses or raw-vector finite differences. Such outputs require a specified gauge
 and matching alignment in the reference.
 
+Check this condition for the **complete downstream computation**, not just the
+loss used to test a single factorization. A later randomized approximation with
+a fixed sketch can depend on the basis selected by an earlier factorization.
+Invariance of the sampling distribution does not establish invariance for one
+realized sample. As a diagnostic, add a pure phase tangent
+`delta_U = U i diag(alpha)`, `delta_Vh = -i diag(alpha) Vh`, `delta_s = 0`
+at an intermediate SVD and propagate it through the remaining program. A
+phase-invariant final scalar must have zero response, within numerical error.
+Compare with a deterministic factorization path where available; keep the
+diagnostic phase perturbation out of the production derivative.
+
+If this test fails, a rule defined only for phase-invariant losses is outside
+its domain even when every individual spectrum is separated and every primitive
+test passes. Matching the executed backend's phase convention, or explicitly
+defining and validating a different canonicalized algorithm, is then necessary.
+Do not silently transport/resample sketches or canonicalize factors: these can
+change the fixed-sample primal map. A full-width sketch is a useful control but
+does not validate a genuinely approximate randomized path. Preserve failures as
+composition evidence and reject unsupported public AD requests.
+
 For a thin complex SVD, check the imaginary diagonal phase response as well as
 off-diagonal rotations. Rectangular factors also need contributions from the
 orthogonal complement. Reconstruction response to a pure phase perturbation
