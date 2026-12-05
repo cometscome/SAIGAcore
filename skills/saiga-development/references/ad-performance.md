@@ -248,6 +248,36 @@ workspace shadow, marking a whole operation inactive, or sharing writable
 cotangents with primal data. Handle constant-view overhead through a supported
 representation or a justified rule; do not assume all view reverses are no-ops.
 
+## Tune parallel granularity after restoring native storage
+
+Removing whole-field replication does not remove a small-kernel scaling limit.
+Inspect the shape distribution, block size and process grid of the expensive
+executed kernels, including intermediate contractions and factorizations. Count
+owned work at those boundaries: an empty partition in a persistent response
+vector does not mean that rank is idle in every intermediate operation, or that
+it may skip collectives. Distinguish avoidable replicated arithmetic from small
+distributed kernels whose communication/startup costs dominate useful work.
+
+Compare MPI ranks and numerical-library threads under a fixed physical-core
+budget when the backend supports both. Keep application OpenMP, BLAS threads,
+MPI thread support and nested parallelism distinct. Give each rank a disjoint
+CPU set large enough for its workers, verify the actual affinity and loaded
+threading backend, and keep placement under caller control. Run alternatives
+sequentially with matched inputs, tolerances and response action counts; bracket
+them with a repeated baseline when drift matters. Report time and core cost,
+not just MPI-rank efficiency for a hybrid run. Hybrid execution is a measured
+candidate, not a default improvement: small BLAS calls can become slower when
+threaded. A different grid or block size must preserve native ownership and be
+revalidated; it is not a reason to add per-action tensor repacking.
+
+Prioritize candidates by their measured contribution to end-to-end time. A
+frequent but cheap gather is not necessarily the dominant optimization target.
+Use exclusive costs or controlled interventions for any speedup bound; inclusive
+kernel and MPI timers overlap and cannot supply an additive Amdahl partition.
+After each successful change, profile again because the limiting operation may
+have shifted. Record negative tuning results with their tested size and backend
+instead of turning one machine's configuration into general skill policy.
+
 ## Validate and promote only the supported result
 
 For a rule or representation change, exercise the supported partial activities,
