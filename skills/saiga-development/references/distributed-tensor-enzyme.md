@@ -259,6 +259,20 @@ lifetime. Inspect generated calls and test a nonlinear scalar coefficient
 produced inside a loop; a direct-field pointer test may not expose this case.
 Keep the remedy scoped to the tested backend interface and revision.
 
+When a numerical entry only writes its observable to a file, an output tap may
+expose the already-computed scalar to AD without recreating its aggregation or
+normalization. Record the exact insertion and compare against the ordinary
+application's serialized value. An unchanged checkout does not mean an unchanged
+compiled translation unit: disclose generated instrumentation and any checked
+fixed-metadata specialization, and retain compatibility checks for the consumed
+source. Do not claim unsupported modes work because a specialized build succeeds.
+
+Match inactive formatting/timing boundaries by the actual callee owner and
+audited effects. A mangled application symbol can contain a standard-library
+type through its arguments; substring matching that type can accidentally mark
+the entire numerical entry inactive. Check the generated differentiation target
+and require a nonzero sensitivity test against the original numerical function.
+
 An owning container adds a second lifetime boundary around its numerical
 elements. Coordinate container allocation, element construction, assignment,
 resize and destruction; independently correct element rules do not guarantee
