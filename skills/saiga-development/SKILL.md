@@ -37,6 +37,20 @@ Port validation and output handling into the native entry point rather than
 leaving correctness dependent on a foreign-language wrapper. Verify the build,
 execution and acceptance workflow under the declared dependency requirements.
 
+## Preserve large numerical data in its native storage
+
+Avoid repacking large tensors or matrices as a primary performance requirement,
+not an optional cleanup. Preserve the application's numerical types, physical
+layouts and distributed ownership through AD, derivative rules and response
+solvers. Do not flatten, materialize a dense copy, gather or replicate a whole
+field merely to satisfy an adapter or solver interface. Prefer native operations,
+compatible views and reusable layouts/buffers. If a conversion is unavoidable,
+establish why the native interface cannot express the operation, minimize its
+scope and frequency, and measure its time, memory and communication costs in the
+complete calculation. Distinguish metadata-only views from physical copies and
+necessary library redistribution from an extra adapter-induced conversion.
+See [AD performance](references/ad-performance.md) for validation obligations.
+
 ## Use reverse mode for full scalar-objective gradients
 
 Do not implement a full gradient by collecting forward directional derivatives

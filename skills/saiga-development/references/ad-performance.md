@@ -6,6 +6,32 @@ and implementation paths from the SAIGA checkout located by SKILL.md. Read the
 relevant language binding for backend-specific tools; for Julia use the
 performance section of `spec/bindings/julia-enzyme.md`.
 
+## Avoid whole-field conversions
+
+Preserve large tensors and matrices in their native storage and distribution
+across forward, reverse and implicit-response paths. Repacking can consume
+memory bandwidth and temporary memory on one rank, and can add redistribution
+or whole-field replication under MPI. Check the executed adapter and derivative
+rules for flatten/unflatten pairs, dense materialization, transpose copies,
+gather/scatter and allreduce of full fields. A matrix-free Jacobian action does
+not imply a conversion-free implementation.
+
+Prefer the application's tensor/matrix operations, compatible views and layout
+reuse. Check whether a reshape or transpose changes metadata or actually moves
+elements; its name alone does not establish zero-copy behavior. Where the native
+library requires redistribution for a contraction or factorization, avoid an
+additional adapter conversion around it. Reuse buffers only when ownership,
+aliasing, mutation and saved-state lifetimes permit it.
+
+Before accepting a necessary conversion, document its boundary and reason,
+frequency per evaluation/iteration, local/global element counts, communication
+payload and peak temporary memory. Measure the relevant conversion and the
+complete derivative at representative sizes and MPI layouts, with unchanged
+accuracy. Test logical/physical index correspondence, empty owners, nonidentity
+layouts, conjugation and input preservation. Required AD tape copies and small
+replicated solver coefficient arrays are distinct from repacking a large field;
+neither distinction is a claim that the full computation is allocation-free.
+
 ## Establish comparable work
 
 Keep the intended numerical map, requested input activities, output seed,
