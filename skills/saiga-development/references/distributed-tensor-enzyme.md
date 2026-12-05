@@ -267,6 +267,15 @@ compiled translation unit: disclose generated instrumentation and any checked
 fixed-metadata specialization, and retain compatibility checks for the consumed
 source. Do not claim unsupported modes work because a specialized build succeeds.
 
+When the reference executable also links generated AD objects, inspect symbol
+resolution as well as source provenance. Weak template instantiations or shared
+library interposition can redirect an apparently ordinary reference call into
+an instrumented definition. Keep the reference entry bound to an independently
+compiled original body, and record the link or runtime binding evidence. Emit
+required native container/runtime symbols separately when retaining a generated
+translation unit would also export modified application entry points. Rerun
+value and derivative comparisons after changing that link boundary.
+
 Match inactive formatting/timing boundaries by the actual callee owner and
 audited effects. A mangled application symbol can contain a standard-library
 type through its arguments; substring matching that type can accidentally mark
