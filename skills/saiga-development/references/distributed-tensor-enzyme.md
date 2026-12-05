@@ -354,6 +354,23 @@ only after proving reverse no longer borrows its storage, for example because
 numerical tapes copied the required indices. Do not assert false memory-effect
 attributes or make all metadata destructors no-ops to bypass compilation.
 
+## Make the differentiated entry usable by a native caller
+
+Distinguish an internal test executable from a consumable library interface.
+Provide and test a separate caller project using the public headers and intended
+link targets. State whether users need original sources, a matching native
+library, generated derivative objects or an installed package; do not imply that
+an existing executable alone supplies a source-level AD integration. Keep ABI,
+MPI and numerical-library compatibility requirements explicit, and propagate
+build requirements to consumers rather than relying on incidental test includes.
+
+Return gradients in the application's native distributed storage. Document the
+complex pairing convention, input preservation, output side effects, collective
+participation and concurrency restrictions. Test a caller-owned scalar
+composition against the original numerical function and its explicit scalar
+arithmetic. Reusing a first derivative in another calculation does not establish
+AD through that derivative API, higher derivatives or an enclosing optimizer.
+
 ## Acceptance evidence that catches plausible omissions
 
 Use three independent checks: labelled intended routing, adjoint identities and

@@ -287,6 +287,26 @@ adapter-induced full-field copies and per-element metadata allocation. Record
 maximum and sum across ranks as well as how they change with problem size;
 matching allocation sizes alone do not prove matching numerical contents.
 
+For large-input qualification, vary input dimensions and auxiliary solver or
+environment dimensions explicitly. Record the largest executed intermediate,
+not just the number of differentiated input coordinates: native factorization
+workspaces and saved factors can grow faster than the input vector. Compare
+one accepted call with several calls on the same restored input. Distinguish
+cumulative allocation growing with call count from growing live storage or
+peak memory; account for bounded allocator/library caches before claiming a
+leak. A few stable repetitions establish only that tested range. Check values,
+full gradients, residuals and response work on the enlarged case as well as its
+memory; success on a small correctness fixture does not certify large inputs.
+
+When the goal is capacity beyond one node, report the worst rank and placement
+of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
+more than once and is not an exact physical node peak. More ranks on one host
+do not increase its installed memory; per-rank scaling there is evidence about
+distribution, not proof of multi-node capacity. Validate an actual multi-node
+run before claiming that limit has been removed. A cheap full-field gather may
+still impose a memory-capacity floor at high rank counts, even when its current
+wall-time contribution is small; prioritize memory and latency separately.
+
 Look for copy-then-zero temporaries immediately overwritten by another result,
 extra copies while transferring an owning closure into a tape, and index/view
 helpers that allocate in an element loop. Prefer compatible reusable metadata
