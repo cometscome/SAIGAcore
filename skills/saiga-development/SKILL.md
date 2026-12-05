@@ -21,6 +21,33 @@ explicit preconditions; removing a package name alone does not generalize its
 assumptions. Guidance for one application must not steer work on another.
 Keep necessary language/backend details in their explicitly scoped bindings.
 
+## Separate structural insights from verified improvements
+
+Admit reusable knowledge on two distinct grounds:
+
+- **Structural insights:** mathematical dependencies, storage/lifetime hazards,
+  distinctions between APIs, and questions that prevent an incorrect conclusion.
+  State the reasoning or inspected-source basis and its preconditions. These
+  can be useful without a performance experiment; do not turn a source observation
+  into a claim of correct execution or measured benefit in another application.
+- **Verified improvements:** claims that an intervention works, saves memory,
+  accelerates execution or improves scaling require implementation, independent
+  correctness checks and a matched before/after measurement of the claimed
+  outcome. Preserve the tested domain and evidence provenance; one successful
+  case is not a universal recommendation.
+
+Keep untested intervention plans and ineffective or inconclusive tuning attempts
+in integration research records, not in the skill as effective techniques or
+empirical lessons. A structural insight established independently of such an
+attempt may still belong here on its own basis. Diagnostic questions and
+acceptance conditions are useful guidance, not an optimization recipe. Fewer
+copies or allocations, a passing build, and another library's implementation
+alone do not establish an improvement.
+
+User policies and proposed mathematical contracts are separate from either kind
+of evidence. Preserve them as policies/contracts without inventing a benchmark
+justification. Updating this skill neither implements nor validates a technique.
+
 ## Respect the application's language
 
 Use the target application's implementation language and established build

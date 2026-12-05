@@ -6,6 +6,13 @@ and implementation paths from the SAIGA checkout located by SKILL.md. Read the
 relevant language binding for backend-specific tools; for Julia use the
 performance section of `spec/bindings/julia-enzyme.md`.
 
+The checks below identify dependencies, measurement pitfalls and acceptance
+conditions. They are not a catalogue of demonstrated optimizations. Apply the
+skill's two evidence categories: a structural observation can justify an audit,
+whereas a claim of benefit needs a correct implementation and matched measurements.
+Keep specific untested plans and unsuccessful tuning attempts in integration
+records; do not promote them by relabelling them as generic recommendations.
+
 ## Avoid whole-field conversions
 
 Preserve large tensors and matrices in their native storage and distribution
@@ -154,9 +161,10 @@ Do not infer a communication-time percentage from differences of separately
 timed medians, or promote a diagnostic serial replacement into a distributed
 implementation without preserving ownership, memory scaling and AD rules.
 
-Treat fewer allocations as evidence about memory, not automatically about
-speed. If removing copies barely changes time, investigate the remaining hot
-path. Keep application-storage shortcuts in the integration experiment; they
+Treat a reduced allocation count as evidence only about that count. It does not
+establish fewer allocated bytes, a lower live peak, or faster execution; measure
+each claimed outcome. If removing copies barely changes time, investigate the
+remaining hot path. Keep application-storage shortcuts in the integration experiment; they
 require a proven logical-to-physical map and are not generic SAIGA APIs.
 
 For poor MPI efficiency, inspect derivative arithmetic after factor gathering,
@@ -298,30 +306,32 @@ leak. A few stable repetitions establish only that tested range. Check values,
 full gradients, residuals and response work on the enlarged case as well as its
 memory; success on a small correctness fixture does not certify large inputs.
 
-Implicit response removes the need to retain the complete convergence history,
+Implicit response does not require retaining the complete convergence history,
 but does not bound the reverse tape of one update to the primal's peak storage.
 Measure the differentiated-to-primal peak ratio as well as rank scaling. If the
 ratio is large, attribute the live peak to saved intermediates, factor/tensor
-copies, solver bases and native workspaces before proposing a remedy. Selective
-recomputation or checkpointing within an update may help, but is a separate
-implementation change: preserve replayed control flow, random samples, mutation
-and MPI collective order, and measure its time/memory tradeoff. Do not infer
+copies, solver bases and native workspaces before proposing a remedy. If an
+experiment recomputes intermediates within an update, its acceptance must cover
+replayed control flow, random samples, mutation and MPI collective order, as
+well as the measured time/memory tradeoff. The existence of a replayable segment
+does not establish a reduction in the complete calculation's peak. Do not infer
 that implicit differentiation or distributed storage alone removes a capacity
 limit, or call a large but released tape a memory leak.
 
 When attributing tensor-copy allocations, distinguish saved primal snapshots
-from cotangent buffers initialized by copying and then zeroing. Removing the
-unneeded value copy can reduce traffic and allocation work without removing
-the cotangent payload or shortening its lifetime. A lower live peak may require
-changing which intermediates coexist, rather than only changing initialization.
+from cotangent buffers initialized by copying and then zeroing. Omitting the
+initial value copy does not remove the cotangent payload or shorten its lifetime.
+Inspect which buffers coexist; an initialization change alone is not evidence
+of a lower live peak.
 
 Inspect activity at each response-operator boundary. A full VJP that produces
-parameter cotangents only to discard them during a state-adjoint solve can do
-unneeded reverse work and retain extra intermediates. An action-specific state
-VJP is a candidate when supported; the final parameter VJP is still required
-for the total gradient. Do not freeze the parameter's dependence in the overall
-objective when specializing an internal block. Validate the operator's adjoint
-law, complete gradient, residuals and memory/time costs before adopting it.
+parameter cotangents only to discard them during a state-adjoint solve computes
+results that action does not consume. Determine whether those results are
+actually evaluated and which retained data also serve the required state VJP.
+If testing a specialized action, keep the final parameter VJP needed for the
+total gradient. Do not freeze the parameter's dependence in the overall objective.
+Validate the operator's adjoint law, complete gradient and residuals, then measure
+memory and time before claiming the specialization is useful.
 
 When specializing saved operands, combine reverse demand with overwrite and
 lifetime information. A constant operand can still supply values needed for
@@ -331,13 +341,14 @@ otherwise preserve a snapshot or a validated replay. Compiler overwrite/activity
 metadata is binding-specific, not a portable guarantee from a similar rule in
 another language.
 
-Lazy cotangents save work only when unused results stay unevaluated. Inspect
-the caller and closures: computing a full result and discarding components is
+Lazy cotangents defer evaluation; whether that avoids work depends on the caller.
+Inspect the caller and closures: computing a full result and discarding components is
 not demand-driven differentiation. Splitting response and parameter pullbacks
 may retain two tapes simultaneously; consider their construction/release schedule
-and measure the live peak. Reusing a single-update pullback can reduce repeated
-forward work while lengthening saved-data lifetimes. Validate repeated seeds,
-shadow reset and tape ownership before reusing a consuming reverse rule.
+and measure the live peak. Pullback reuse changes the recomputation schedule and
+saved-data lifetimes; neither its net speed nor peak-memory effect follows from
+the word "reuse". Validate repeated seeds, shadow reset and tape ownership before
+reusing a consuming reverse rule, then measure both effects.
 
 Distinguish allocator checkpoints from AD recomputation checkpoints. Rewinding
 an arena neither regenerates saved primal values nor restores mutation history;
@@ -345,8 +356,8 @@ buffers referenced by live pullbacks must not be recycled prematurely. Verify
 the selected backend's actual mutation/buffer support instead of inferring it
 from a primal allocator API. Likewise, a truncated factorization output does
 not imply truncated saved factors: inspect closure captures and native reverse
-workspaces. A lower-storage factor rule needs separate spectral-domain,
-residual and full-gradient validation.
+workspaces. An alternative factor rule needs separate spectral-domain, residual
+and full-gradient validation, plus peak measurement before calling it lower-memory.
 
 When the goal is capacity beyond one node, report the worst rank and placement
 of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
@@ -406,8 +417,9 @@ frequent but cheap gather is not necessarily the dominant optimization target.
 Use exclusive costs or controlled interventions for any speedup bound; inclusive
 kernel and MPI timers overlap and cannot supply an additive Amdahl partition.
 After each successful change, profile again because the limiting operation may
-have shifted. Record negative tuning results with their tested size and backend
-instead of turning one machine's configuration into general skill policy.
+have shifted. Keep ineffective or inconclusive tuning results in integration
+experiment records with their tested size and backend. Do not include those
+attempts as effective techniques or empirical lessons in the shared skill.
 
 ## Validate and promote only the supported result
 

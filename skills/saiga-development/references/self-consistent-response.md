@@ -80,9 +80,9 @@ more scalar reductions can offset the removal of large-vector communication.
 Keep necessary saved-state copies distinct from conversions or global replication.
 
 At a fixed accepted state, repeated adjoint actions share the same linearization
-point but have different cotangent seeds. If profiling shows repeated primal
-factorization dominates, consider preparing a reusable pullback once. This is
-not permission to replay a consuming tape: establish whether reverse mutates or
+point but have different cotangent seeds. That mathematical observation does not
+establish that the backend's pullback is reusable or that caching improves
+performance. When an integration tests reuse, establish whether reverse mutates or
 frees saved factors, containers, shadows or communication resources. Separate
 immutable saved numerical data from per-action mutable work and reset only the
 new cotangents, preserving caller baselines. Invalidate prepared data when the
@@ -91,7 +91,9 @@ seeds in different orders, repeated seeds, nonzero baselines, input mutation and
 final cleanup against independent fresh VJPs and the complete gradient. Measure
 preparation, action time and peak live memory; avoid duplicating or globally
 gathering the tape to obtain reuse. Backend support and these tests must precede
-any claim that a cached pullback is implemented or safe.
+any claim that a cached pullback is implemented or safe. Claim a performance
+benefit only after the matched comparison demonstrates it; keep an untested or
+ineffective caching plan in the integration experiment record.
 
 For R(z,theta)=0, use A=R_z and B=R_theta with the profile's JVP/VJP signs and
 pairing. Include both explicit and state-mediated observable dependence. At

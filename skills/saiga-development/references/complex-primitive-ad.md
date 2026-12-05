@@ -130,9 +130,12 @@ violate orthogonality. Retain rank/gap/gauge guards: a small primal residual is
 not a derivative error bound. Record this validation policy and its cost in
 primal comparisons and end-to-end timings; other failure statuses remain errors.
 
-When a validated rule gathers factors and repeats dense products on every rank,
-move those products to the native distributed backend while preserving its
-factorization, truncation, gauge and rejection domain. For a retained thin SVD,
+If a rule gathers factors and repeats dense products on every rank, that work
+does not shrink with rank count. The native-library policy favors expressing
+those products with the application's distributed operations, while preserving
+factorization, truncation, gauge and rejection domain. This policy is not evidence
+of a speedup: validate the new path and compare complete time and memory,
+including redistribution, before claiming an improvement. For a retained thin SVD,
 the projections `Uᴴ barU_kept` and `Vᴴ barV_kept` have shape `r × k`, where
 `r = min(m,n)` and `k` is the retained count. Their discarded rows carry response
 across the truncation boundary; replacing them with `k × k` cores changes the
