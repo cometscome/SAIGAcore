@@ -323,6 +323,31 @@ for the total gradient. Do not freeze the parameter's dependence in the overall
 objective when specializing an internal block. Validate the operator's adjoint
 law, complete gradient, residuals and memory/time costs before adopting it.
 
+When specializing saved operands, combine reverse demand with overwrite and
+lifetime information. A constant operand can still supply values needed for
+another operand's cotangent. Borrow an original value only if its storage,
+aliases and contents remain valid until every reverse consumer finishes;
+otherwise preserve a snapshot or a validated replay. Compiler overwrite/activity
+metadata is binding-specific, not a portable guarantee from a similar rule in
+another language.
+
+Lazy cotangents save work only when unused results stay unevaluated. Inspect
+the caller and closures: computing a full result and discarding components is
+not demand-driven differentiation. Splitting response and parameter pullbacks
+may retain two tapes simultaneously; consider their construction/release schedule
+and measure the live peak. Reusing a single-update pullback can reduce repeated
+forward work while lengthening saved-data lifetimes. Validate repeated seeds,
+shadow reset and tape ownership before reusing a consuming reverse rule.
+
+Distinguish allocator checkpoints from AD recomputation checkpoints. Rewinding
+an arena neither regenerates saved primal values nor restores mutation history;
+buffers referenced by live pullbacks must not be recycled prematurely. Verify
+the selected backend's actual mutation/buffer support instead of inferring it
+from a primal allocator API. Likewise, a truncated factorization output does
+not imply truncated saved factors: inspect closure captures and native reverse
+workspaces. A lower-storage factor rule needs separate spectral-domain,
+residual and full-gradient validation.
+
 When the goal is capacity beyond one node, report the worst rank and placement
 of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
 more than once and is not an exact physical node peak. More ranks on one host
