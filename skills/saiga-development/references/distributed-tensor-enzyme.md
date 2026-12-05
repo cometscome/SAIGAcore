@@ -29,6 +29,25 @@ prepared path using unchanged package primitives does not establish direct AD
 of the package's object API. Retain bounded direct-entry diagnostics; a timeout
 is inconclusive and not a permanent expected-failure condition.
 
+Before replacing an owning object with a prepared view, try binding a rule to
+the original primitive symbol while linking its unchanged numerical definition.
+Separate a missing IR dependency, exception lowering, activity adaptation and
+object lifetime failures. One failed compilation does not establish that the
+original API cannot be differentiated. Record any required compilation flags;
+successful normal execution does not certify exception paths.
+
+A registered derivative does not necessarily prevent backend type analysis from
+traversing the original owning-object implementation. Profile the compiler before
+attributing long compilation to a numerical failure. For an audited primitive
+with a complete active rule, one possible binding boundary exposes only its
+declaration to AD and links its unchanged native definition separately. Removing
+that body from the AD module is not permission to declare the active operation
+inactive. Preserve the exact ABI, borrowed aliases, shadow construction and
+destruction; metadata methods also retain their ordinary native lifetimes.
+Compare the original primal and the complete differentiated composition against
+independent differences after changing this boundary. Record the tested backend
+and module transformation rather than prescribing it to every application.
+
 For a type-polymorphic application callback, consider instantiating the same
 unchanged body with native tensors for the reference and prepared views for AD.
 This preserves contraction ordering and captured-input wiring without manually
@@ -47,6 +66,37 @@ Do not replace the full application derivative to conceal constructor or
 communication limitations. Report hand-written primitive rules separately from
 compiler-generated local derivatives and from test-only analytic references.
 
+## Promote an application fixture to a reusable input interface
+
+Use the application's native parser and observable selection semantics before
+inventing model-name switches. Derive topology, site counts, component extents,
+coefficients and normalization from the executed input. Auxiliary sites need
+not count as physical sites. Respect the original treatment of repeated keys,
+operator products and directed displacements; summing every parsed record can
+differ from an application that assigns into a keyed measurement map.
+
+Preserve heterogeneous component shapes in both input and gradient output. A
+packed gradient needs explicit per-component offsets and logical axis order;
+an equal-shaped stack is not a general field interface. Validate checkpoint
+metadata and all distributed checkpoint members before entering numerical MPI
+traffic. A different save-time rank count is distinct from a different logical
+input and should be tested through native redistribution.
+
+For complex operators, establish the input's bra/ket ordering from the actual
+contraction. Test against a complex Hermitian, non-real-symmetric oracle using
+independently specified components. Transposing the reference until values agree
+does not establish the intended convention. Distinguish reproducing the native
+observable from changing its physics, and document any proposed primal correction.
+
+Test a promoted interface beyond its original fixture: heterogeneous shapes,
+nontrivial topology, directed couplings, auxiliary components, and a non-product
+input as appropriate. Keep parser coverage, numerical-rule domain and complete
+derivative evidence separate. Accepting a file is not proof that every solver
+mode in that file is differentiable; require an explicit recorded override if
+the user chooses a different numerical algorithm. Package the full source build
+and a runnable acceptance matrix, not references to cached AD objects or an
+earlier experiment's temporary directories.
+
 ## Validate the backend ABI, including partial activity
 
 Inspect generated IR or a minimal rule probe for the exact pinned backend.
@@ -54,6 +104,39 @@ Rule signatures may duplicate integer handles as well as pointers. Constant
 pointer arguments may arrive with shadow equal to primal rather than null.
 Establish the convention for the selected backend; do not assume a universal
 null/alias rule.
+
+Audit the linked IR before running a large AD pass. A registration translation
+unit that only casts an operation address can emit a declaration without the
+operation's typed parameters. Depending on the IR linker and input order, this
+can replace the declaration used by actual numerical calls, even though the
+calls still carry their original arguments. Check the linked callee signature,
+hidden output pointer and call arity against the real ABI. Preserve a single
+concrete declaration through compilation/linking; do not infer parameters from
+an untyped registration or change the numerical call to satisfy it. An isolated
+registration-only fixture should omit unrelated operation registrations. Record
+and test the pinned linker behavior; this is not a universal required file order.
+
+Registration and activity adaptation are separate checks. A backend may consume
+a registration yet reject a mixed-field constant pointer when constructing the
+rule call. A supported call-handler interface can select shadows from the
+backend's activity information without freezing an input in a plan. Inspect
+the actual call sites, including captured references: outlining an aggregate
+can lose a field's static activity. Selective inlining is one possible remedy,
+not a universal requirement or permission to activate constant inputs.
+
+For an owning object returned through a hidden output pointer, a zero tangent
+may still require a valid shadow object with shape and layout metadata. Do not
+replace that object with a null data structure merely because its numerical
+derivative is zero. Preserve the input shadow's physical layout when adding a
+pullback; an overloaded addition may itself redistribute or replace its storage.
+
+Audit mutations of discrete layout metadata as well as numerical writes.
+A lazy axis permutation may leave the primal buffer untouched while changing
+the logical meaning of every entry. Its shadow must undergo the same metadata
+transition, and reverse must restore the preceding logical interpretation
+before earlier producers consume cotangents. Declaring index arithmetic inactive
+does not implement that transition. Test such operations within a contraction
+chain; checking buffer values or shape alone can miss a stale shadow axis map.
 
 Reject active primal/shadow overlap before calling the backend; only then decode
 its documented constant sentinel in the rule adapter. Otherwise a constant input
@@ -100,6 +183,78 @@ Local adapter copies, cotangents, saved operands and packing buffers all cost
 memory. Record those costs and do not infer no-copy or scalable execution from
 native BLAS use. Do not free an application-owned communicator or globally close
 BLACS from a borrowed adapter; application/test teardown owns that decision.
+
+Check allocation and deallocation across opaque constructors as well as numeric
+answers. A backend can drop frees whose allocation it cannot match, leaving a
+numerically correct derivative that leaks. Preserve the original primal
+destructor and make ownership of reverse shadows explicit. If a producing rule
+owns a shadow through its pullback, coordinate its destructor rule with that
+specific lifetime; a no-op destructor pullback is not valid for arbitrary
+objects or other constructors. Test with a memory checker and repeated calls.
+Only genuinely discrete metadata operations may be declared inactive.
+
+Track value versions when native assignment replaces a factor, changes its
+shape, or moves its storage. A shadow cannot merely follow the primal move if
+the producing operation still needs that shadow in reverse. One valid strategy
+retains the destination's previous shadow on a tape, initializes the new output
+shadow, routes its cotangent to the source, then restores the previous version.
+Coordinate this with constructor and destructor ownership. Exercise truncation,
+reassignment and repeated accumulation, including dynamically resized replicated
+coefficient vectors; their cotangents still require the declared collective sum.
+
+Test nested numerical functions as well as one combined reverse function. A
+backend can internally split a callee into augmented forward and reverse even
+when the public request is combined reverse. A temporary scalar's shadow may
+exist only in the reverse function. Capturing an inverted pointer during the
+augmentation is then invalid: generated calls can contain an undefined pointer
+and silently lose the coefficient response. Resolve that shadow in the reverse
+handler, or use a backend-supported value-adjoint interface with a verified
+lifetime. Inspect generated calls and test a nonlinear scalar coefficient
+produced inside a loop; a direct-field pointer test may not expose this case.
+Keep the remedy scoped to the tested backend interface and revision.
+
+An owning container adds a second lifetime boundary around its numerical
+elements. Coordinate container allocation, element construction, assignment,
+resize and destruction; independently correct element rules do not guarantee
+correct container reverse. If the original container operation needs its own
+rule, retain its primal implementation and explicitly route element cotangents
+while restoring earlier buffer versions. Do not let both generated container
+cleanup and element/producer rules free the same shadow allocation. Test nested
+calls, copies, growth/shrinkage, nonzero baselines and a memory checker.
+
+A loop may reconstruct an object at the same address on each iteration. An
+address is not a value version: a tape retaining only that address can read a
+later object or an already destroyed shadow. Preserve and restore the owning
+shadow storage at the matching lifetime boundaries, including container element
+addresses. Test at least two iterations of a non-inlined callee, not only repeated
+independent top-level calls. Coordinate this with producer pullbacks and verify
+that every allocation is freed exactly once.
+
+Include backend recomputation in the lifetime audit. A generated reverse
+function can replay a numerical prefix or load shadow storage before a custom
+reverse handler restores that object. A producer/destructor pair that passes an
+isolated test can therefore fail inside a nested application. Inspect the
+executed reverse prelude, then test a backend-supported caching policy or a
+narrower rule boundary. Do not assume that disabling recomputation is universally
+necessary or sufficient. Record the backend revision and settings, rerun the
+whole composition and memory checks, and account for the changed tape cost.
+
+Audit native methods returning an alias of an argument. The backend must not
+interpret that return as a separately owned shadow allocation. If an internal
+compiler representation duplicates lifetime ownership, a proven return-argument
+identity may be expressed before AD while retaining the original mutating call.
+This is a backend/binding normalization, not permission to assume that arbitrary
+reference-returning methods return their first argument. Retain a minimal
+reproducer and recheck after compiler upgrades; do not suppress duplicate frees
+at runtime or claim success from numerically correct output alone.
+
+Inactive metadata can own heap storage and mutate it. Inactivity is not a
+`nofree` promise. A compiler may preserve opaque calls by synthesizing variants
+that suppress deallocation, including frees inside resize operations. Inspect
+the generated calls when memory checks fail. Preserve ordinary metadata lifetime
+only after proving reverse no longer borrows its storage, for example because
+numerical tapes copied the required indices. Do not assert false memory-effect
+attributes or make all metadata destructors no-ops to bypass compilation.
 
 ## Acceptance evidence that catches plausible omissions
 

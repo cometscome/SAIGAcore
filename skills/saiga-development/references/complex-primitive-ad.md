@@ -117,6 +117,19 @@ alone does not imply scalable memory, especially when the factor core is large.
 
 ### Distribute an existing spectral pullback
 
+Diagnose a native factorization status before treating it as an AD failure.
+With small matrices and many ranks, redundant local numerical work can select
+different algorithms on empty owners and produce non-bitwise-identical replicas.
+Inspect the backend's precise status definition and preserve the rejected run.
+Do not simply ignore a warning or broadcast one rank's factors to conceal it.
+If a declared numerical policy accepts a particular consistency warning, bound
+the replica discrepancy collectively, establish one agreed spectrum, and check
+input reconstruction and both factor orthogonalities before use. Test rejection
+of a large replica discrepancy and of factors that reconstruct correctly but
+violate orthogonality. Retain rank/gap/gauge guards: a small primal residual is
+not a derivative error bound. Record this validation policy and its cost in
+primal comparisons and end-to-end timings; other failure statuses remain errors.
+
 When a validated rule gathers factors and repeats dense products on every rank,
 move those products to the native distributed backend while preserving its
 factorization, truncation, gauge and rejection domain. For a retained thin SVD,
