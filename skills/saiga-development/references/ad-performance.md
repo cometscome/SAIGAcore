@@ -257,12 +257,17 @@ owned work at those boundaries: an empty partition in a persistent response
 vector does not mean that rank is idle in every intermediate operation, or that
 it may skip collectives. Distinguish avoidable replicated arithmetic from small
 distributed kernels whose communication/startup costs dominate useful work.
+Do not select a process grid by balancing only persistent state: that can worsen
+the more expensive intermediate kernels. Validate the complete gradient after
+changing the grid, including layouts with newly empty owners.
 
 Compare MPI ranks and numerical-library threads under a fixed physical-core
 budget when the backend supports both. Keep application OpenMP, BLAS threads,
 MPI thread support and nested parallelism distinct. Give each rank a disjoint
 CPU set large enough for its workers, verify the actual affinity and loaded
-threading backend, and keep placement under caller control. Run alternatives
+threading backend, and keep placement under caller control. Check that requested
+thread counts take effect before timing; an ignored environment setting is not
+evidence of a hybrid run. Run alternatives
 sequentially with matched inputs, tolerances and response action counts; bracket
 them with a repeated baseline when drift matters. Report time and core cost,
 not just MPI-rank efficiency for a hybrid run. Hybrid execution is a measured
