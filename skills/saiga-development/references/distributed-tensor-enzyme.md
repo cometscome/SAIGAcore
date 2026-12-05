@@ -171,6 +171,18 @@ functions as live roots, or omit that elimination stage between registration
 and AD. Check the actual intermediate IR and rerun reverse composition before
 changing numerical rules or attributing the crash to unsupported mathematics.
 
+For an opaque complex scalar return, distinguish its floating-point components
+from an aggregate containing pointers. A missing return-type fact can make a
+reverse call handler receive an unresolved pointer-shadow placeholder even
+though its numerical cotangent is handled separately. Inspect the inferred
+type and generated split augmented/reverse functions. When the native ABI
+proves the return is purely floating-point, supply the backend's return-type
+annotation before AD; do not classify arbitrary aggregates this way or replace
+an unresolved active value with zero just to pass the verifier. Test composed
+reverse derivatives, including real/imaginary output seeds, against independent
+differences and a JVP/VJP pairing. A successful IR verification alone does not
+establish that the numerical cotangent reached the inputs.
+
 Registration and activity adaptation are separate checks. A backend may consume
 a registration yet reject a mixed-field constant pointer when constructing the
 rule call. A supported call-handler interface can select shadows from the
