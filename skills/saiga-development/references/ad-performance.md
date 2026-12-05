@@ -248,6 +248,142 @@ workspace shadow, marking a whole operation inactive, or sharing writable
 cotangents with primal data. Handle constant-view overhead through a supported
 representation or a justified rule; do not assume all view reverses are no-ops.
 
+## Tune parallel granularity after restoring native storage
+
+### Compare derivative scaling with the original operation
+
+When the issue is poorer AD parallel efficiency, a faster configuration at one
+process count does not answer it. Measure paired strong-scaling curves for the
+original operation and its complete value-plus-gradient calculation, using each
+path's own one-rank baseline. At fixed problem size define
+`S(P)=T(1)/T(P)`, `E(P)=S(P)/P` and `H(P)=T_AD(P)/T_primal(P)`.
+Then `E_AD(P)/E_primal(P)=H(1)/H(P)`: increasing AD overhead with rank count
+quantifies the scaling gap independently of a same-rank speed improvement.
+
+Qualify larger representative sizes with the original entry before drawing a
+large-size conclusion. Increasing different dimensions can change contraction
+aspect ratios, retained spectra and fixed-point work differently; record which
+dimension changed. Check primal acceptance, response acceptance, full-gradient
+consistency and iteration/action counts at every measured decomposition. Retain
+rejected candidates; do not relax tolerances to populate a performance table.
+If the original calculation still scales poorly, report that failure of workload
+qualification rather than declaring the AD scaling problem resolved.
+
+### Measure memory as a function of size and rank count
+
+Pair the scaling study with per-rank peak memory, cumulative allocation and
+allocation-count measurements for the original and differentiated paths. State
+whether measurements cover the numerical call or whole-process startup, input
+loading and output. Keep RSS distinct from requested live heap bytes; explain
+allocator caching, direct-mapping coverage and instrumentation overhead. The sum
+of individual rank peaks is an upper bound on simultaneous aggregate peak, not
+a synchronized measurement. Exclude or separately identify diagnostic exports
+that gather full fields after the timed calculation.
+
+Audit an allocation's purpose, shape, ownership, lifetime and frequency before
+calling it unnecessary or replicated. Distinguish distributed factor/tape payload,
+replicated spectra and small solver coefficients, native-library workspaces,
+adapter-induced full-field copies and per-element metadata allocation. Record
+maximum and sum across ranks as well as how they change with problem size;
+matching allocation sizes alone do not prove matching numerical contents.
+
+For large-input qualification, vary input dimensions and auxiliary solver or
+environment dimensions explicitly. Record the largest executed intermediate,
+not just the number of differentiated input coordinates: native factorization
+workspaces and saved factors can grow faster than the input vector. Compare
+one accepted call with several calls on the same restored input. Distinguish
+cumulative allocation growing with call count from growing live storage or
+peak memory; account for bounded allocator/library caches before claiming a
+leak. A few stable repetitions establish only that tested range. Check values,
+full gradients, residuals and response work on the enlarged case as well as its
+memory; success on a small correctness fixture does not certify large inputs.
+
+Implicit response removes the need to retain the complete convergence history,
+but does not bound the reverse tape of one update to the primal's peak storage.
+Measure the differentiated-to-primal peak ratio as well as rank scaling. If the
+ratio is large, attribute the live peak to saved intermediates, factor/tensor
+copies, solver bases and native workspaces before proposing a remedy. Selective
+recomputation or checkpointing within an update may help, but is a separate
+implementation change: preserve replayed control flow, random samples, mutation
+and MPI collective order, and measure its time/memory tradeoff. Do not infer
+that implicit differentiation or distributed storage alone removes a capacity
+limit, or call a large but released tape a memory leak.
+
+When attributing tensor-copy allocations, distinguish saved primal snapshots
+from cotangent buffers initialized by copying and then zeroing. Removing the
+unneeded value copy can reduce traffic and allocation work without removing
+the cotangent payload or shortening its lifetime. A lower live peak may require
+changing which intermediates coexist, rather than only changing initialization.
+
+Inspect activity at each response-operator boundary. A full VJP that produces
+parameter cotangents only to discard them during a state-adjoint solve can do
+unneeded reverse work and retain extra intermediates. An action-specific state
+VJP is a candidate when supported; the final parameter VJP is still required
+for the total gradient. Do not freeze the parameter's dependence in the overall
+objective when specializing an internal block. Validate the operator's adjoint
+law, complete gradient, residuals and memory/time costs before adopting it.
+
+When the goal is capacity beyond one node, report the worst rank and placement
+of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
+more than once and is not an exact physical node peak. More ranks on one host
+do not increase its installed memory; per-rank scaling there is evidence about
+distribution, not proof of multi-node capacity. Validate an actual multi-node
+run before claiming that limit has been removed. A cheap full-field gather may
+still impose a memory-capacity floor at high rank counts, even when its current
+wall-time contribution is small; prioritize memory and latency separately.
+
+Compare process-grid choices using the worst-rank live peak as well as elapsed
+time. A layout can reduce the capacity bottleneck mainly by redistributing
+intermediates, with little reduction in aggregate storage. Balanced persistent
+solver vectors do not certify balanced peaks from differently shaped contraction
+outputs. Validate the complete gradient after a layout change and distinguish
+an experimental grid-selection mechanism from a production default.
+
+Look for copy-then-zero temporaries immediately overwritten by another result,
+extra copies while transferring an owning closure into a tape, and index/view
+helpers that allocate in an element loop. Prefer compatible reusable metadata
+and moves where lifetime/aliasing contracts allow them. Validate metadata reuse
+on nonidentity layouts and empty owners, and tape changes with repeated seeds,
+saved-input mutation and nonzero cotangent baselines. Retain required saved
+values; fewer allocations do not establish a speedup or permission to weaken AD
+semantics. Test the memory measurement on known allocations and report unmeasured
+paths instead of asserting that the whole derivative has no replicated storage.
+
+### Select an intervention from the executed kernels
+
+Removing whole-field replication does not remove a small-kernel scaling limit.
+Inspect the shape distribution, block size and process grid of the expensive
+executed kernels, including intermediate contractions and factorizations. Count
+owned work at those boundaries: an empty partition in a persistent response
+vector does not mean that rank is idle in every intermediate operation, or that
+it may skip collectives. Distinguish avoidable replicated arithmetic from small
+distributed kernels whose communication/startup costs dominate useful work.
+Do not select a process grid by balancing only persistent state: that can worsen
+the more expensive intermediate kernels. Validate the complete gradient after
+changing the grid, including layouts with newly empty owners.
+
+Compare MPI ranks and numerical-library threads under a fixed physical-core
+budget when the backend supports both. Keep application OpenMP, BLAS threads,
+MPI thread support and nested parallelism distinct. Give each rank a disjoint
+CPU set large enough for its workers, verify the actual affinity and loaded
+threading backend, and keep placement under caller control. Check that requested
+thread counts take effect before timing; an ignored environment setting is not
+evidence of a hybrid run. Run alternatives
+sequentially with matched inputs, tolerances and response action counts; bracket
+them with a repeated baseline when drift matters. Report time and core cost,
+not just MPI-rank efficiency for a hybrid run. Hybrid execution is a measured
+candidate, not a default improvement: small BLAS calls can become slower when
+threaded. A different grid or block size must preserve native ownership and be
+revalidated; it is not a reason to add per-action tensor repacking.
+
+Prioritize candidates by their measured contribution to end-to-end time. A
+frequent but cheap gather is not necessarily the dominant optimization target.
+Use exclusive costs or controlled interventions for any speedup bound; inclusive
+kernel and MPI timers overlap and cannot supply an additive Amdahl partition.
+After each successful change, profile again because the limiting operation may
+have shifted. Record negative tuning results with their tested size and backend
+instead of turning one machine's configuration into general skill policy.
+
 ## Validate and promote only the supported result
 
 For a rule or representation change, exercise the supported partial activities,
