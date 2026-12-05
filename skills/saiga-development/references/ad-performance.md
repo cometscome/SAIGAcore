@@ -148,7 +148,10 @@ Confirm which rule family the measured application actually executes. A tested
 distributed retained-factor rule does not accelerate a different full-factor
 rule merely because both are present in the same library. Trace registration
 and dynamic call counts; record operand shapes and per-rank arithmetic work.
-Equal per-rank work across process counts is direct evidence of replication.
+For a fixed logical input, work that stays constant per rank as process count
+increases identifies a nonscaling component. Confirm matching logical operands
+and outputs before calling that work replicated; equal counts alone are not
+proof that ranks execute the same arithmetic.
 For implicit response, record Krylov actions and residuals alongside these
 counts so a change in iteration count is not mistaken for a kernel speedup.
 Distinguish repeated primal recomputation inside an adjoint action from the
