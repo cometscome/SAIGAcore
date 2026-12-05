@@ -77,7 +77,12 @@ for the task; update the capability map and README scope when support changes.
 - Self-consistent solutions or temperature response through converged solves:
   read [the response guidance](references/self-consistent-response.md) and
   `spec/profiles/self-consistent-response-v0.md`. Distinguish a finite iteration
-  program from a converged solution map.
+  program from a converged solution map. For an accepted converged or
+  approximately converged solution map, default to implicit response with
+  separate primal and response residual checks; keep upstream physical evolution
+  active and reject unsupported response domains. If convergence appears stalled,
+  consult primary literature and the solver's actual gauge/response implementation
+  before changing tolerances or the differentiated map.
 - SVD, truncation or forward thermodynamic response: read
   [the spectral guidance](references/spectral-response.md) and
   `spec/profiles/spectral-factor-response-v0.md`. Establish the spectral domain;

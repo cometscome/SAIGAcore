@@ -106,6 +106,41 @@ speed. If removing copies barely changes time, investigate the remaining hot
 path. Keep application-storage shortcuts in the integration experiment; they
 require a proven logical-to-physical map and are not generic SAIGA APIs.
 
+For poor MPI efficiency, inspect derivative arithmetic after factor gathering,
+not only collective calls. A distributed factorization can feed a replicated
+serial pullback whose per-rank work does not shrink with process count. Measure
+factor gathering, local factor algebra and forward recomputation separately;
+label nested timers as inclusive and do not add their maxima into a purported
+wall-time partition. Time spent in collectives can include waiting for unequal
+local work, so it is not automatically network transfer time. A small dimension
+relative to the distribution block/grid can also leave little useful work per
+rank; establish this from actual shapes and ownership before attributing a
+bottleneck to it.
+
+Use an isolated, gradient-validated numerical-kernel replacement to test a
+suspected local arithmetic bottleneck while retaining the same communication,
+iteration count, guards and threading. Faster replicated BLAS is still replicated
+work: distinguish reducing that cost from implementing a distributed pullback.
+Report elapsed time and speedup against each variant's own one-rank baseline;
+an optimized serial baseline can reduce parallel efficiency even while every
+multi-rank run becomes faster. Preserve the original benchmark and record the
+instrumentation overhead before treating diagnostic timings as production data.
+
+When replacing replicated products with distributed ones, use a validated,
+optimized replicated BLAS path as the adjacent reference. Otherwise an apparent
+MPI gain can mostly reflect replacing slow local loops. Measure the complete
+value-plus-gradient path as well as the changed rule, including redistribution
+and recomputation. Preserve validation costs too: a native BLAS call may omit
+finite-input/output checks performed by its previous wrapper. Check owned
+entries and coordinate failure across ranks, including empty owners; test the
+failure path and measure with those checks enabled. Distinguish collective abort
+from recoverable rejection rather than promising rollback after an abort.
+A faster distributed rule can add one-rank overhead and leave
+other replicated paths dominant. Report both same-rank improvement and scaling
+from each implementation's one-rank run; do not infer a large-size or multi-node
+limit from one small single-host case. For spectral rules, also follow the
+[retained-factor and phase requirements](complex-primitive-ad.md#distribute-an-existing-spectral-pullback).
+
 ## Choose a small reusable boundary when measurements justify it
 
 Ordinary backend differentiation remains the default. First consider an

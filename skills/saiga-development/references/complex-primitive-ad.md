@@ -34,6 +34,26 @@ Preserve the application's primal factorization where its factors satisfy the
 shared gauge/domain; the C++ mathematical functions can accept external factors.
 If the actual primitive backend changes, compare primal outputs explicitly.
 
+## Partial traces and repeated-index contractions
+
+Distinguish a one-input partial trace from a two-input bilinear contraction.
+For disjoint paired axes, `y[j] = sum_k A[j,k,k]` is complex-linear:
+`dy[j] = sum_k dA[j,k,k]`, while reverse adds `bar_y[j]` to every matching
+diagonal component of `bar_A` and leaves off-diagonal baselines unchanged.
+There is no conjugation in this linear trace map; conjugations can instead arise
+from the surrounding loss or an explicitly conjugated input. Preserve free-axis
+order and paired-axis extents in the actual native representation.
+
+Its distributed forward route can merge several owned contributions into one
+output. Its transpose copies that output cotangent back to all contributing
+owners; it is not merely an inverse permutation. Keep logical final seeds
+separate from this operation's collective adjoint. Test labelled free components,
+multiple traced pairs, nonidentity physical layouts, genuinely complex data,
+nonzero cotangent baselines and empty owners. A scalar norm or a trace on one
+rank does not establish the general route. A binding that gathers the output
+cotangent can be correct without having scalable replicated memory. These laws
+are adapter guidance, not additional certified language runtimes.
+
 ## Reverse is a separate acceptance criterion
 
 Register augmented forward and reverse, not only a tangent function. Save owned
@@ -94,6 +114,38 @@ reverse completes. Coordinate shape/domain/activity preflight before collective
 arithmetic. State which errors are collective and which remain caller obligations.
 Report replicated small-factor cores and tape memory: distributed input storage
 alone does not imply scalable memory, especially when the factor core is large.
+
+### Distribute an existing spectral pullback
+
+When a validated rule gathers factors and repeats dense products on every rank,
+move those products to the native distributed backend while preserving its
+factorization, truncation, gauge and rejection domain. For a retained thin SVD,
+the projections `Uᴴ barU_kept` and `Vᴴ barV_kept` have shape `r × k`, where
+`r = min(m,n)` and `k` is the retained count. Their discarded rows carry response
+across the truncation boundary; replacing them with `k × k` cores changes the
+derivative. A replicated `r × k` core is an intermediate design, not universally
+small or a fully memory-scalable algorithm. Preserve rectangular complements and
+the imaginary diagonal response as well as off-diagonal gap terms.
+
+For a supported phase convention expressed by weighted column anchors, compute
+anchors and phase cotangents from owned entries and reduce the column scalars.
+This can avoid full-factor gathering in reverse. It does not remove full-factor
+replication in the primal, tangent rule or recomputation; audit those paths
+separately. Keep the original anchor/rank/gap guards and owned saved factors.
+Canonicalize layouts through the native tensor operations before assuming that
+matching global indices have matching owners. Lazy axis metadata, physical
+adjoints and regrouping into matrices are distinct operations. Empty local
+owners must still enter required collectives. Restore the destination's actual
+layout when accumulating; do not allreduce an already assembled partitioned
+cotangent a second time.
+
+Validate phase-dependent losses in addition to invariant application energies:
+the latter can hide a missing phase pullback. Exercise separate factor seeds,
+retained/discarded coupling, tall and wide matrices, nonidentity axis groupings,
+nonzero baselines, saved-input mutation and repeated reverse calls. Add labelled
+map tests, reordered communicators and empty owners when supported, then test
+the actual AD backend composition. A manual primitive pullback probe alone does
+not certify backend registration or the complete application's derivative.
 
 For a genuinely fixed sample, an explicitly prepared frozen RHS is a legitimate
 operation boundary; retain and replay the exact numerical sample. This changes

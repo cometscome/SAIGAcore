@@ -171,6 +171,14 @@ test outstanding-request/buffer lifetimes before claiming asynchronous support.
 A barrier alone is not a substitute for completing outstanding requests.
 
 Keep collective order compatible under partial activity and zero tangents.
+Audit container pullbacks as well as individual field rules. A rank with zero
+locally owned entries may still need to enter collective redistribution during
+gradient accumulation. Do not guard that participation with local element count
+or local gradient magnitude. Distinguish a globally uninitialized container slot
+from an initialized distributed field with an empty local partition, using the
+adapter's declared metadata. Test container copies, assignments and resizing
+inside the differentiated composition with empty ranks and non-root output seeds;
+a standalone collective test does not exercise that traversal.
 Coordinate supported shape/metadata failures before numerical traffic. This
 preflight cannot repair a schedule mismatch, arbitrary exception or MPI failure.
 Save nonlinear operands separately from communication resources; a live plan
@@ -203,6 +211,37 @@ Report the adapter/kernel changes, actual process counts and owner maps, remaini
 preconditions, correctness evidence and separately measured performance. Link the
 block-cyclic companion as one implementation example and retain its limitations.
 Adding this procedure to the skill does not implement all the patterns above.
+
+## 7. Establish a useful scaling workload before benchmarking AD
+
+When asked to demonstrate MPI acceleration, first measure an existing application
+calculation with its native executable. A small correctness fixture need not
+scale. Prefer a documented input and record any changes in physical parameters,
+tensor dimensions, precision or stopping criteria. Save a single logical input
+state and reload/redistribute it for each process count; independently prepared
+states can change work, branches and iteration counts.
+
+Audit checkpoint contents and save order. A saved physical state does not imply
+that its auxiliary environment has been computed or is current. Rebuild invalid
+caches before comparison, and preserve their active dependence when they belong
+to the differentiated map.
+
+Keep two comparisons separate: native application strong scaling, and the same
+scalar calculation with versus without its derivative. A native executable may
+measure additional observables or include preparation/I/O. Do not use that time
+as the denominator of an AD overhead ratio for a narrower driver. Report
+end-to-end AD time, extra reverse/response cost, initialization and any recomputed
+forward operations. Match the mathematical map and requested accuracy, not merely
+array sizes. A finite trajectory and an implicit solution response require
+separate labels even if their energies agree.
+
+Fix BLAS/OpenMP threads and process placement, record the process grid, use
+maximum-rank elapsed time, warm up, retain individual samples and report spread.
+Do not overlap numerical benchmarks. Separate input preparation and correctness
+checks from timed regions. Validate the complete declared process-count matrix,
+including full gradients in a common logical ordering, before reporting speedup.
+Report replicated factor cores and Krylov vectors as potential scaling limits;
+distributed primal kernels alone do not establish scalable derivative memory.
 
 Declare the expected language/decomposition test matrix before parsing logs.
 Missing runs must fail validation; iterating over whichever log files happen to
