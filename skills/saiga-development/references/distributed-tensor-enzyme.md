@@ -14,6 +14,27 @@ AD boundary. Keep native C++ ABI details in this reference.
 
 ## Establish the real numerical path
 
+First identify the existing package function the user wants differentiated:
+qualified symbol, source/revision, signature, active arguments, selected output
+or mutation, and fixed inputs. Show its ordinary call next to the derivative
+call. The derivative target must remain identifiable from that interface; an
+agent-defined evaluator with hidden observable/solver semantics is not a
+substitute. An adapter in the same language is not automatically the native
+application API.
+
+Keep the original function body in the compilation path where possible. If a
+thin helper is needed for backend ABI or scalar output pairing, disclose its
+complete extra arithmetic and test the original call independently. Distinguish
+the original output from a normalized ratio or sum assembled by the caller.
+For stateful calls, distinguish fixed existing state, updated state and an
+implicitly solved state. Do not substitute a custom convergence/gauge map for
+the upstream solver while claiming to differentiate the same function. Source
+edits and semantic deviations require explicit evidence and disclosure; a
+replacement algorithm requires agreement. Compare finite differences of the
+original entry, not only of the helper's separately reconstructed calculation.
+When direct AD is still unsupported, name the failing original entry and report
+the remaining gap instead of presenting a replacement evaluator as completion.
+
 Trace the package's actual contraction through lazy metadata changes, physical
 redistribution, matrix multiplication and final reduction. A lazy transpose
 need not move data; a reshape or regrouping of contracted axes may. Separate

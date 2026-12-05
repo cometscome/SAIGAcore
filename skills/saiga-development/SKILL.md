@@ -117,6 +117,17 @@ disagree, identify the discrepancy and resolve only what the task requires.
 
 ## Preserve the boundaries
 
+- Identify the requested application's existing primal entry by its qualified
+  name, defining source, signature and return/mutation semantics before building
+  an AD interface. Differentiate that entry, not an agent-invented `evaluate`,
+  loss or solver that substitutes for it. Using the application's parser or
+  primitives inside a new evaluator does not establish AD of its existing API.
+  A helper may expose the original call to the backend or select an explicit
+  output seed, but must make that target and any additional arithmetic visible.
+  Do not silently add observable aggregation, normalization, solver iterations,
+  gauge fixing or stopping criteria. If a changed mathematical map is needed,
+  explain the concrete difference and obtain agreement before adopting it.
+  Renaming a replacement evaluator after an upstream function is not a fix.
 - Default to differentiating an ordinary application function. Inject callable
   communication capabilities; keep SAIGA, MPI and Enzyme imports in the
   integration layer, not the numerical application.
