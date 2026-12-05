@@ -21,6 +21,22 @@ explicit preconditions; removing a package name alone does not generalize its
 assumptions. Guidance for one application must not steer work on another.
 Keep necessary language/backend details in their explicitly scoped bindings.
 
+## Respect the application's language
+
+Use the target application's implementation language and established build
+tooling for new APIs, drivers, examples, tests and code generators. Do not
+introduce Python as convenient glue for a C++, Fortran or Julia application.
+This applies to optional user-facing wrappers as well as mandatory dependencies.
+Adding a different programming-language frontend or interpreter dependency
+requires explicit user agreement; when a native solution can complete the task,
+implement it without asking to introduce another language. An existing Python
+application naturally uses Python; established auxiliary tools are not a reason
+to rewrite unrelated code. Native build systems such as CMake/CTest are suitable
+for C++/Fortran projects. Keep MPI launch and scheduler control with the caller.
+Port validation and output handling into the native entry point rather than
+leaving correctness dependent on a foreign-language wrapper. Verify the build,
+execution and acceptance workflow under the declared dependency requirements.
+
 ## Locate the source of truth
 
 Honor the user's named repository or checkout first. Locate its

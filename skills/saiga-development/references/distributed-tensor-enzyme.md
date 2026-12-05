@@ -97,6 +97,31 @@ the user chooses a different numerical algorithm. Package the full source build
 and a runnable acceptance matrix, not references to cached AD objects or an
 earlier experiment's temporary directories.
 
+Treat the user-facing language and build dependencies as part of the integration
+contract. Respect the application's language by default; introducing a different
+language frontend or interpreter dependency, even an optional one, needs explicit
+user agreement. A script that launches a native derivative is not a native
+application API. Expose the native value/gradient call and place mandatory input
+validation, failure handling and result output in that path. Keep the user's MPI
+launcher and placement under their control. Test
+the direct executable and a native caller, including failure cases; correctness
+through an optional scripting wrapper does not certify the unwrapped entry.
+Keep MPI initialization and finalization with the caller, and destroy borrowed
+distributed objects before finalization. Test native checkpoint redistribution
+between save-time and load-time process counts and preservation of accepted
+outputs after a rejected invocation.
+
+A separate AD compiler invocation does not automatically inherit an MPI compiler
+wrapper's implicit header paths or definitions. Resolve the actual MPI build
+properties for both invocations without replacing the wrapper by its symlink
+target or copying unrelated C++ standard-library include paths. Validate the
+source generator, derivative generation, native link and executable tests from
+the delivered build system. Preserve independent reference provenance when
+porting tests; a native rewrite of a launcher is not new derivative evidence.
+If language independence is claimed, inspect build/test commands and exercise
+the workflow with the excluded interpreter unavailable or rejected. Ensure
+assertion-based numerical tests remain enabled in optimized test builds.
+
 ## Validate the backend ABI, including partial activity
 
 Inspect generated IR or a minimal rule probe for the exact pinned backend.
