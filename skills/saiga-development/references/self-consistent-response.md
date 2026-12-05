@@ -63,6 +63,22 @@ Apply the [MPI portability guidance](mpi-portability.md) to container pullbacks
 as well as individual tensors. Include empty local partitions and non-root
 output seeds in the complete response, not only standalone collective tests.
 
+Keep matrix-free response vectors, residuals and Krylov bases in the application's
+native distributed field representation. Matrix-free operator actions alone do
+not establish this: inspect adapters for whole-state flattening, dense packing,
+allgather/allreduce replication and unpacking at every action. Do not introduce
+these conversions merely to satisfy a solver's vector interface. Provide native
+copy/zero, owner-local scaling and accumulation, and global scalar inner products
+under the declared real/complex pairing. Preserve physical layouts across actions;
+validate mismatches instead of silently reordering or gathering. A deliberate
+representation change needs separate justification and measured costs. Small
+Krylov coefficient arrays (for example a restarted Hessenberg matrix) are not the
+field or Jacobian and can be replicated. Check empty owners, nonidentity layouts,
+nonholomorphic actions, restarts, true residual rejection and input preservation.
+Measure collective payload sizes and per-rank basis ownership as well as time;
+more scalar reductions can offset the removal of large-vector communication.
+Keep necessary saved-state copies distinct from conversions or global replication.
+
 For R(z,theta)=0, use A=R_z and B=R_theta with the profile's JVP/VJP signs and
 pairing. Include both explicit and state-mediated observable dependence. At
 finite temperature, occupations, statistical weights and constraint multipliers
