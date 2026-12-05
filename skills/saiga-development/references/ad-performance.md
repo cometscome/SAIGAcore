@@ -250,6 +250,55 @@ representation or a justified rule; do not assume all view reverses are no-ops.
 
 ## Tune parallel granularity after restoring native storage
 
+### Compare derivative scaling with the original operation
+
+When the issue is poorer AD parallel efficiency, a faster configuration at one
+process count does not answer it. Measure paired strong-scaling curves for the
+original operation and its complete value-plus-gradient calculation, using each
+path's own one-rank baseline. At fixed problem size define
+`S(P)=T(1)/T(P)`, `E(P)=S(P)/P` and `H(P)=T_AD(P)/T_primal(P)`.
+Then `E_AD(P)/E_primal(P)=H(1)/H(P)`: increasing AD overhead with rank count
+quantifies the scaling gap independently of a same-rank speed improvement.
+
+Qualify larger representative sizes with the original entry before drawing a
+large-size conclusion. Increasing different dimensions can change contraction
+aspect ratios, retained spectra and fixed-point work differently; record which
+dimension changed. Check primal acceptance, response acceptance, full-gradient
+consistency and iteration/action counts at every measured decomposition. Retain
+rejected candidates; do not relax tolerances to populate a performance table.
+If the original calculation still scales poorly, report that failure of workload
+qualification rather than declaring the AD scaling problem resolved.
+
+### Measure memory as a function of size and rank count
+
+Pair the scaling study with per-rank peak memory, cumulative allocation and
+allocation-count measurements for the original and differentiated paths. State
+whether measurements cover the numerical call or whole-process startup, input
+loading and output. Keep RSS distinct from requested live heap bytes; explain
+allocator caching, direct-mapping coverage and instrumentation overhead. The sum
+of individual rank peaks is an upper bound on simultaneous aggregate peak, not
+a synchronized measurement. Exclude or separately identify diagnostic exports
+that gather full fields after the timed calculation.
+
+Audit an allocation's purpose, shape, ownership, lifetime and frequency before
+calling it unnecessary or replicated. Distinguish distributed factor/tape payload,
+replicated spectra and small solver coefficients, native-library workspaces,
+adapter-induced full-field copies and per-element metadata allocation. Record
+maximum and sum across ranks as well as how they change with problem size;
+matching allocation sizes alone do not prove matching numerical contents.
+
+Look for copy-then-zero temporaries immediately overwritten by another result,
+extra copies while transferring an owning closure into a tape, and index/view
+helpers that allocate in an element loop. Prefer compatible reusable metadata
+and moves where lifetime/aliasing contracts allow them. Validate metadata reuse
+on nonidentity layouts and empty owners, and tape changes with repeated seeds,
+saved-input mutation and nonzero cotangent baselines. Retain required saved
+values; fewer allocations do not establish a speedup or permission to weaken AD
+semantics. Test the memory measurement on known allocations and report unmeasured
+paths instead of asserting that the whole derivative has no replicated storage.
+
+### Select an intervention from the executed kernels
+
 Removing whole-field replication does not remove a small-kernel scaling limit.
 Inspect the shape distribution, block size and process grid of the expensive
 executed kernels, including intermediate contractions and factorizations. Count
