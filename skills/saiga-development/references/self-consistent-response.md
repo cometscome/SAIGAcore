@@ -134,7 +134,13 @@ An admissible construction can select a reference gauge at the accepted state,
 then differentiate an update expressed in those fixed coordinates; another can
 differentiate a smooth alignment map. These are not interchangeable. Specify
 which reference data are constant, which phase corrections remain active, and
-why the resulting response preserves the intended observable. A random probe
+why the resulting response preserves the intended observable. Gauge probes used
+inside a Krylov response action must also preserve real-linearity in the tangent.
+For example, multiplying a vertical gauge direction by a norm of the input
+tangent makes the action nonlinear, even when that direction is invisible to
+the observable. Use a fixed linear functional instead and test zero, negative
+scaling and additivity before interpreting a failed linear solve as physical
+nonconvergence. A random probe
 used for alignment must be replayed in perturbation and MPI comparisons.
 
 For degenerate factors, distinguish internal retained-space rotations from a
