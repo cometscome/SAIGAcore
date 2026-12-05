@@ -137,6 +137,20 @@ independent costs. Static IR callsite counts are not dynamic call counts or time
 fractions. Neither type-stable wrappers nor an allocation-free primal establish
 an efficient reverse pass.
 
+A process RSS high-water mark includes runtime/JIT state and allocator-retained
+pages; it is not a measurement of live AD tape. For JIT-based applications,
+record the first-call process peak separately, warm the exact measured path,
+then measure the execution phase with its starting RSS and GC/allocator policy.
+Do not compare a warmed process RSS ratio directly with another implementation's
+malloc-only live-heap ratio. Neither cumulative allocation bytes nor a post-GC
+snapshot supplies the missing peak.
+
+Peak memory is the maximum of simultaneous live storage over time. Eliminating
+a dependency in one response action does not bound the full objective's peak:
+the final parameter pullback, observation contraction or another phase may
+still require it. Measure the complete requested derivative after any local
+change; do not add separately observed component peaks.
+
 ## Test a causal explanation
 
 Use controlled variants to separate plausible causes, such as saved-input
@@ -340,6 +354,14 @@ aliases and contents remain valid until every reverse consumer finishes;
 otherwise preserve a snapshot or a validated replay. Compiler overwrite/activity
 metadata is binding-specific, not a portable guarantee from a similar rule in
 another language.
+
+An object address identifies neither a saved value's version nor its distributed
+layout. Any reuse of owned snapshots must distinguish later mutation, address
+reuse and layout/communicator changes, and keep each version immutable until
+its last reverse consumer finishes. Audit the cache's own retention and lookup
+cost; sharing storage is not by itself evidence of a lower end-to-end peak.
+Test overlapping tapes and out-of-order reverse consumption, not only one
+forward/reverse pair.
 
 Lazy cotangents defer evaluation; whether that avoids work depends on the caller.
 Inspect the caller and closures: computing a full result and discarding components is
