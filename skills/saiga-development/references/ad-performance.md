@@ -309,6 +309,20 @@ and MPI collective order, and measure its time/memory tradeoff. Do not infer
 that implicit differentiation or distributed storage alone removes a capacity
 limit, or call a large but released tape a memory leak.
 
+When attributing tensor-copy allocations, distinguish saved primal snapshots
+from cotangent buffers initialized by copying and then zeroing. Removing the
+unneeded value copy can reduce traffic and allocation work without removing
+the cotangent payload or shortening its lifetime. A lower live peak may require
+changing which intermediates coexist, rather than only changing initialization.
+
+Inspect activity at each response-operator boundary. A full VJP that produces
+parameter cotangents only to discard them during a state-adjoint solve can do
+unneeded reverse work and retain extra intermediates. An action-specific state
+VJP is a candidate when supported; the final parameter VJP is still required
+for the total gradient. Do not freeze the parameter's dependence in the overall
+objective when specializing an internal block. Validate the operator's adjoint
+law, complete gradient, residuals and memory/time costs before adopting it.
+
 When the goal is capacity beyond one node, report the worst rank and placement
 of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
 more than once and is not an exact physical node peak. More ranks on one host
@@ -317,6 +331,13 @@ distribution, not proof of multi-node capacity. Validate an actual multi-node
 run before claiming that limit has been removed. A cheap full-field gather may
 still impose a memory-capacity floor at high rank counts, even when its current
 wall-time contribution is small; prioritize memory and latency separately.
+
+Compare process-grid choices using the worst-rank live peak as well as elapsed
+time. A layout can reduce the capacity bottleneck mainly by redistributing
+intermediates, with little reduction in aggregate storage. Balanced persistent
+solver vectors do not certify balanced peaks from differently shaped contraction
+outputs. Validate the complete gradient after a layout change and distinguish
+an experimental grid-selection mechanism from a production default.
 
 Look for copy-then-zero temporaries immediately overwritten by another result,
 extra copies while transferring an owning closure into a tape, and index/view
