@@ -42,6 +42,24 @@ drift matters. Identify shared-machine noise. Before generalizing a speedup,
 measure relevant sizes and layouts: small-call overhead and large numerical
 kernels can have different bottlenecks.
 
+When the requested benchmark should expose distributed numerical speedup,
+first qualify a workload with the original application entry: show a measured
+primal speedup before timing its derivative at the same size, input and accuracy.
+A tiny correctness fixture or a different hand-composed primal is insufficient
+for that claim. Check that logical input values are identical across process
+counts, then validate the full reverse gradient independently on that workload;
+directional finite differences can check it without constructing it. Keep a
+prepared synthetic state distinct from a physically optimized solution.
+
+Qualification includes the response domain. If a physically relevant input
+passes the application's stopping test but fails the implicit response's state
+residual, retain that rejection as an applicability result; do not relax its
+tolerance to obtain a timing. A passing input may support a separately labelled
+benchmark, but does not establish support for the rejected one. After changing
+the differentiated entry or from finite-iteration response to a fixed-point
+response, remeasure: earlier implementations' timings are historical evidence,
+not measurements of the new path.
+
 For distributed timings, synchronize before each timed batch and report the
 maximum rank elapsed time for completion, not only the root's local time or the
 sum of rank times. Record actual CPU affinity, threads per rank, node count and
@@ -125,6 +143,17 @@ local work, so it is not automatically network transfer time. A small dimension
 relative to the distribution block/grid can also leave little useful work per
 rank; establish this from actual shapes and ownership before attributing a
 bottleneck to it.
+
+Confirm which rule family the measured application actually executes. A tested
+distributed retained-factor rule does not accelerate a different full-factor
+rule merely because both are present in the same library. Trace registration
+and dynamic call counts; record operand shapes and per-rank arithmetic work.
+Equal per-rank work across process counts is direct evidence of replication.
+For implicit response, record Krylov actions and residuals alongside these
+counts so a change in iteration count is not mistaken for a kernel speedup.
+Distinguish repeated primal recomputation inside an adjoint action from the
+one-time converged solve; tape reuse is a separate memory/lifetime tradeoff,
+not a consequence of replacing a local matrix kernel.
 
 Use an isolated, gradient-validated numerical-kernel replacement to test a
 suspected local arithmetic bottleneck while retaining the same communication,
