@@ -162,6 +162,15 @@ an untyped registration or change the numerical call to satisfy it. An isolated
 registration-only fixture should omit unrelated operation registrations. Record
 and test the pinned linker behavior; this is not a universal required file order.
 
+Inspect rule reachability after each pre-AD optimization stage. A backend may
+consume registration globals and retain only metadata references to augmented
+forward/reverse functions; ordinary global dead-code elimination can then drop
+those functions and leave null metadata operands. This can pass forward-only
+tests and fail when reverse mode first uses the rule. Preserve the registered
+functions as live roots, or omit that elimination stage between registration
+and AD. Check the actual intermediate IR and rerun reverse composition before
+changing numerical rules or attributing the crash to unsupported mathematics.
+
 Registration and activity adaptation are separate checks. A backend may consume
 a registration yet reject a mixed-field constant pointer when constructing the
 rule call. A supported call-handler interface can select shadows from the
