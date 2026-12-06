@@ -367,6 +367,11 @@ while preserving activity, mutation, aliases and saved-state lifetimes. A lower
 rule boundary or fewer copies does not by itself imply faster execution.
 Keep diagnostic prototypes distinct from validated companion implementations.
 
+For a memory investigation, use [memory diagnosis](references/memory-diagnostics.md):
+locate the complete calculation's live peak and its owners first. Choose leak,
+allocation-traffic, primitive or size/rank tests only when they answer the
+remaining question; they are not a mandatory combined checklist.
+
 ## Optional complex BLAS support in Julia/Enzyme
 
 When the failure reaches an unsupported complex BLAS call, consider the

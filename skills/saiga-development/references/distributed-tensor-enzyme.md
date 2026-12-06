@@ -241,11 +241,12 @@ recovery guarantee for MPI/runtime/allocation failures.
 
 Audit the requested derivative mode in isolation as well as inside the numerical
 comparison driver. A driver that also runs JVPs and finite differences can
-attribute their retained allocations to a VJP incorrectly. Compare repeated
-derivative calls with a primal-only process, inspect allocation stacks, and
-separate application tapes from communicator/runtime initialization. Zero
-invalid-access reports is not a zero-leak result; do not dismiss all retained
-memory as MPI overhead or hide it with blanket suppressions.
+attribute their retained allocations to a VJP incorrectly. For excessive peak
+memory, follow [memory diagnosis](memory-diagnostics.md) to identify live owners.
+Use repeated calls and a memory checker when investigating a leak or changing
+ownership/destruction; they do not substitute for peak attribution. Separate
+application tapes from runtime initialization rather than dismissing retained
+storage as MPI overhead or hiding it with blanket suppressions.
 
 Fixed route metadata, numerical operands and native library scratch have
 different lifetimes. Holding a plan alive does not save input values. Mutate

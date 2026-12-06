@@ -194,6 +194,7 @@ skills/saiga-development/references/complex-primitive-ad.md
 skills/saiga-development/references/distributed-tensor-enzyme.md
 skills/saiga-development/references/fortran-enzyme.md
 skills/saiga-development/references/mpi-portability.md
+skills/saiga-development/references/memory-diagnostics.md
 skills/saiga-development/references/randomized-spectral-response.md
 skills/saiga-development/references/self-consistent-response.md
 skills/saiga-development/references/spectral-response.md
