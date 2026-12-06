@@ -381,7 +381,11 @@ native function whose owned input snapshots are smaller than its simultaneously
 saved intermediates. Replay and differentiate the complete function, including
 normalization and control flow, rather than reconstructing its formula in the
 adapter. Ensure the replay body is differentiated without recursively selecting
-the same checkpoint rule. An overwritten output needs both a fresh output shadow
+the same checkpoint rule. A separately compiled replay must retain the effective
+primitive derivative rules, spectral tangent/gauge conventions and input activity
+of the unreplayed path; identical primal source alone does not establish the
+same derivative. Check module-dependent rule selection explicitly.
+An overwritten output needs both a fresh output shadow
 and correct restoration of its previous shadow version after reverse; saving
 inputs alone does not establish mutation correctness. Scalar pairings used to
 invoke a distributed replay VJP still require one logical seed in the relevant
