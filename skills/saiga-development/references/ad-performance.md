@@ -346,6 +346,20 @@ does not establish a reduction in the complete calculation's peak. Do not infer
 that implicit differentiation or distributed storage alone removes a capacity
 limit, or call a large but released tape a memory leak.
 
+For intra-update recomputation, prefer a replay boundary around an existing
+native function whose owned input snapshots are smaller than its simultaneously
+saved intermediates. Replay and differentiate the complete function, including
+normalization and control flow, rather than reconstructing its formula in the
+adapter. Ensure the replay body is differentiated without recursively selecting
+the same checkpoint rule. An overwritten output needs both a fresh output shadow
+and correct restoration of its previous shadow version after reverse; saving
+inputs alone does not establish mutation correctness. Scalar pairings used to
+invoke a distributed replay VJP still require one logical seed in the relevant
+communicator. Check activity subsets, caller mutation, nonzero baselines and
+reordered communicators, then validate the full requested gradient. Measure the
+new complete peak: it may move to an unreplayed region, and combining two local
+memory reductions need not yield the sum of their separate benefits.
+
 A measured memory multiplier at one size is neither a constant-factor guarantee
 nor a capacity upper bound. Hold the rank layout and measurement boundary fixed
 while varying each relevant dimension, and report absolute primal and derivative
