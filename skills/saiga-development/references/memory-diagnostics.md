@@ -103,6 +103,39 @@ uninstrumented time/RSS under matched conditions. Local savings can leave the
 global peak unchanged or move it elsewhere. Keep a negative result in the
 experiment record, not in the skill as an effective technique.
 
+## Expose validated speed/memory priorities without changing the derivative
+
+When offering resource policies, let them select saved-value retention and
+recomputation, while preserving the original objective, active inputs, response
+scope and accuracy requirements. Freezing a dependency or relaxing convergence
+is a different calculation, not a memory policy. Describe each mode as a
+priority: neither a universally fastest path nor a fixed memory multiplier
+follows from its name. This is a configuration/acceptance contract; the measured
+benefit remains scoped to the integration's tested workloads.
+
+Make policy resolution explicit. Define precedence between named presets and
+individual switches; resolve or reject stale/conflicting cached settings rather
+than silently running a hybrid. State whether selection requires rebuilding or
+is supported at runtime. Record effective switches and identify the executable
+and linked/selected derivative path: a requested mode label does not establish
+which code ran. When changing resolution logic, test policy transitions in a
+reused configuration as well as fresh configurations and invalid selections.
+
+Validate each policy against the original objective, then compare complete
+gradients and relevant primal/response residuals across policies. Agreement
+between modes alone is insufficient because they can share a derivative error.
+Measure paired end-to-end time and peak memory under matched inputs, numerical
+work, ranks, threads and placement; keep profiler runs separate from speed and
+capacity runs. Report absolute values and matched primal baselines for each
+metric. Do not combine an earlier live-heap ratio with a later RSS ratio, or
+different sizes/revisions, to claim one reduction. Use these results to explain
+the tradeoff rather than promising a universal bound.
+
+For MPI, keep policy choices compatible across each participating communicator.
+A rank-local replay decision must not change collective participation/order;
+recomputation is distributed execution, not merely a local storage choice.
+Preserve native distributed storage rather than gathering replay inputs.
+
 ## MPI accounting when relevant
 
 For capacity, report the worst rank and actual host placement. Sum simultaneous

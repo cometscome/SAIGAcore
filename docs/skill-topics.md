@@ -29,6 +29,7 @@ Julia runtime, optional companions and proposed operation profiles.
 | Numerical warm starts versus runtime warmup; audit solver reinitialization inside the original entry | [Performance comparison guidance](../skills/saiga-development/references/ad-performance.md#establish-comparable-work) |
 | Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |
 | Excessive memory: simultaneous live owners, retention lifetimes, conditional diagnostics | [Memory diagnosis](../skills/saiga-development/references/memory-diagnostics.md) |
+| Speed/memory priorities: effective configuration, unchanged derivative and matched tradeoffs | [Resource policy guidance](../skills/saiga-development/references/memory-diagnostics.md#expose-validated-speedmemory-priorities-without-changing-the-derivative) |
 
 ## What belongs in the shared skill
 
