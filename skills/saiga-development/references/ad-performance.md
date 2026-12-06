@@ -151,6 +151,20 @@ the final parameter pullback, observation contraction or another phase may
 still require it. Measure the complete requested derivative after any local
 change; do not add separately observed component peaks.
 
+When attributing memory to a numerical backend versus an AD adapter, distinguish
+the allocating routine from the owner that keeps its result alive. A backend
+tensor constructor on the allocation stack does not make an AD-owned saved copy
+or cotangent a backend workspace. Measure original primitives and their actual
+production pullbacks separately, including live bytes while reverse is pending
+and the reverse execution peak. At the complete objective's peak, classify
+simultaneously live allocations using caller/lifetime evidence; keep saved
+values, cotangents, derivative-rule intermediates, native layout/communication
+buffers, factorization workspaces and unresolved allocations distinct. Primitive
+ratios alone cannot establish the cause of the complete objective's ratio.
+Validate a phase counter with known overlapping allocations and an independent
+heap profiler; state initialization exclusions and interception coverage. Do not
+add inclusive stack nodes or independently maximized phase/rank categories.
+
 ## Test a causal explanation
 
 Use controlled variants to separate plausible causes, such as saved-input
