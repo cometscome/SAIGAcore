@@ -18,7 +18,8 @@ Julia runtime, optional companions and proposed operation profiles.
 | Inverse quadratic actions, fixed sources, active caches and true residuals | [Operation contract](../spec/profiles/inverse-quadratic-action-v0.md) |
 | Converged self-consistent solutions versus finite iterations | [Response contract](../spec/profiles/self-consistent-response-v0.md), [skill guidance](../skills/saiga-development/references/self-consistent-response.md) |
 | SVD null spaces, spectral gaps, forward MPI directions and thermal validation | [Spectral response contract](../spec/profiles/spectral-factor-response-v0.md), [skill guidance](../skills/saiga-development/references/spectral-response.md) |
-| Native C++ rule ABI and prepared distributed composition | [Binding guidance](../spec/bindings/cpp-enzyme.md) |
+| Complete downstream phase invariance versus fixed-sample randomized composition | [Randomized spectral guidance](../skills/saiga-development/references/randomized-spectral-response.md) |
+| Native C++ object rules, nested reverse, loop lifetimes, recomputation, alias returns and prepared composition | [Binding guidance](../spec/bindings/cpp-enzyme.md), [skill procedure](../skills/saiga-development/references/distributed-tensor-enzyme.md) |
 | Logical/physical tensor maps and distributed contraction acceptance | [Proposed profile](../spec/profiles/distributed-tensor-contraction-v0.md) |
 | View/activity failures and local backend diagnostics | [Skill procedure](../skills/saiga-development/SKILL.md), [Julia binding](../spec/bindings/julia-enzyme.md) |
 | Complex product, Q-only QR and thin SVD JVP/VJP across C++/Julia/Fortran | [Shared implementation and tests](../implementations/complex-linalg/README.md), [skill guidance](../skills/saiga-development/references/complex-primitive-ad.md) |
@@ -26,6 +27,7 @@ Julia runtime, optional companions and proposed operation profiles.
 | Opaque complex BLAS primitives and saved operands | [Optional generic companion](../implementations/julia-complex-blas/README.md) |
 | Matched AD benchmarks, wrapper/tape costs and operation-level rule boundaries | [Performance guidance](../skills/saiga-development/references/ad-performance.md), [Julia diagnostics](../spec/bindings/julia-enzyme.md#performance-diagnostics) |
 | Cross-package input maps, finite-resolution accuracy and warm-start response acceptance | [Performance comparison guidance](../skills/saiga-development/references/ad-performance.md#establish-comparable-work) |
+| Numerical warm starts versus runtime warmup; audit solver reinitialization inside the original entry | [Performance comparison guidance](../skills/saiga-development/references/ad-performance.md#establish-comparable-work) |
 | Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |
 
 ## What belongs in the shared skill
@@ -49,3 +51,5 @@ application code. See the [example index](../examples/README.md) and
 [generic validation](../validation/README.md). Application-specific evidence
 remains in the integration workspace and is not part of this distribution.
 Installing the skill does not install its toolchain or certify its proposals.
+
+Thermal preparation through cached gates: [response guidance](../skills/saiga-development/references/self-consistent-response.md#thermal-preparation-and-cached-evolution-operators) distinguishes energy AD1 from free-energy AD2, fixed-step parameter families, physical initial spectra and tutorial reproduction evidence. This is guidance, not a new thermal runtime.

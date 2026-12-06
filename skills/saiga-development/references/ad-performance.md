@@ -87,6 +87,17 @@ end-to-end fresh-gradient measurement when that is the intended use; a reused
 buffer or reverse-only timing answers a different question. Keep valid primal
 state and correct gradient baselines across repeated samples.
 
+Distinguish runtime warmup from a numerical warm start. Inspect the original
+entry's initialization defaults and executed solver path: supplying a converged
+state does not establish that the solver reuses it. An entry may rebuild its
+environment on every call. Match fresh-solve versus cached-state semantics
+before comparing elapsed times, and include initialization and convergence when
+claiming the cost from supplied inputs to a fresh gradient. Record solver work
+or state reuse evidence; do not infer it from the benchmark wrapper alone.
+Audit optional observables and diagnostics enabled by defaults as well: a scalar
+energy entry may also compute unrelated quantities. Match these options through
+the application's supported configuration, or disclose the additional work.
+
 Use the same measurement protocol and comparable accuracy across alternatives.
 Record warmup, sample/batch counts, GC/allocator policy and timing dispersion.
 Run competing benchmarks sequentially; repeat or alternate matched runs when
