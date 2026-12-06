@@ -371,6 +371,8 @@ For a memory investigation, use [memory diagnosis](references/memory-diagnostics
 locate the complete calculation's live peak and its owners first. Choose leak,
 allocation-traffic, primitive or size/rank tests only when they answer the
 remaining question; they are not a mandatory combined checklist.
+When exposing speed/memory policies, also use that reference's policy-resolution
+and acceptance guidance; resource priorities must preserve the derivative target.
 
 ## Optional complex BLAS support in Julia/Enzyme
 
