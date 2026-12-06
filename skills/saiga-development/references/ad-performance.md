@@ -332,6 +332,14 @@ does not establish a reduction in the complete calculation's peak. Do not infer
 that implicit differentiation or distributed storage alone removes a capacity
 limit, or call a large but released tape a memory leak.
 
+A measured memory multiplier at one size is neither a constant-factor guarantee
+nor a capacity upper bound. Hold the rank layout and measurement boundary fixed
+while varying each relevant dimension, and report absolute primal and derivative
+peaks alongside their ratio. Fixed overhead, allocation thresholds, changing
+factorization workspaces and different simultaneous lifetimes can change that
+ratio. Similar growth over a finite range does not establish an asymptotic bound;
+do not extrapolate a safe problem size from one measured multiplier.
+
 When attributing tensor-copy allocations, distinguish saved primal snapshots
 from cotangent buffers initialized by copying and then zeroing. Omitting the
 initial value copy does not remove the cotangent payload or shorten its lifetime.
