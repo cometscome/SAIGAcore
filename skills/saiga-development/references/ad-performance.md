@@ -362,6 +362,9 @@ its last reverse consumer finishes. Audit the cache's own retention and lookup
 cost; sharing storage is not by itself evidence of a lower end-to-end peak.
 Test overlapping tapes and out-of-order reverse consumption, not only one
 forward/reverse pair.
+Before allowing rank-local cache hits to skip a copy or destruction, establish
+that those native operations contain no collectives; otherwise differing hit
+patterns can change the communicator's call sequence and deadlock.
 
 Lazy cotangents defer evaluation; whether that avoids work depends on the caller.
 Inspect the caller and closures: computing a full result and discarding components is
