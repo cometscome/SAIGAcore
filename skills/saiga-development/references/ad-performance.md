@@ -57,6 +57,25 @@ Separate two questions:
   and derivative equivalence, including mutation and numerical tolerances.
   A workaround should not silently handicap the reference implementation.
 
+For cross-package comparisons, verify the logical input map, conjugation and
+objective normalization, not just dimensions. Keep any one-time fixture import
+outside measured numerical work and disclose it. Equal truncation dimensions
+or primal stopping tolerances do not imply equal approximation error: different
+update/projector algorithms can produce different finite-resolution maps.
+Validate each reverse gradient against its own original objective, then report
+cross-package value/gradient discrepancies alongside resource use. Do not claim
+an equal-accuracy ranking until that accuracy is established.
+
+A detached converged warm start has zero parameter sensitivity at the start
+of an unrolled derivative. Primal convergence therefore does not establish
+convergence of that derivative: subsequent steps must propagate the missing
+response. When comparing it with an implicit adjoint, test sensitivity to the
+number of differentiated steps as well as finite differences with the declared
+starting-state semantics. Label a finite-iteration response as such; do not
+reduce its memory by silently freezing the environment or shortening the reverse
+trajectory without checking gradient accuracy. These are structural acceptance
+conditions, not evidence that one differentiation method uses less memory.
+
 If an experiment excludes existing application AD, keep that isolation intact.
 An allowed reference implementation belongs in a separate comparison environment,
 not in the supposedly independent path.

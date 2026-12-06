@@ -25,6 +25,7 @@ Julia runtime, optional companions and proposed operation profiles.
 | MPI complex product/QR/SVD, replicated factor seeds and frozen-sample RSVD | [MPI companion and tests](../implementations/mpi-complex-linalg/README.md), [shared primitive guidance](../skills/saiga-development/references/complex-primitive-ad.md) |
 | Opaque complex BLAS primitives and saved operands | [Optional generic companion](../implementations/julia-complex-blas/README.md) |
 | Matched AD benchmarks, wrapper/tape costs and operation-level rule boundaries | [Performance guidance](../skills/saiga-development/references/ad-performance.md), [Julia diagnostics](../spec/bindings/julia-enzyme.md#performance-diagnostics) |
+| Cross-package input maps, finite-resolution accuracy and warm-start response acceptance | [Performance comparison guidance](../skills/saiga-development/references/ad-performance.md#establish-comparable-work) |
 | Memory accounting and matched MPI speed measurements | [Integration obligations](../spec/070-application-integration.md), [measurement guidance](../skills/saiga-development/references/fortran-enzyme.md) |
 
 ## What belongs in the shared skill
