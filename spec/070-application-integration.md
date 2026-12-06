@@ -220,9 +220,10 @@ Neither proves independent-agent reproducibility or formal correctness.
 
 When claiming memory efficiency, distinguish persistent fields and saved
 solutions, numerical cotangents, native solver scratch, AD tape, communication
-routes/buffers and temporary copies. Report warmed allocation counts, peak live
-bytes and cumulative allocation separately, and state whether stack, runtime
-libraries, allocator overhead and whole-process RSS are included. Zero retained
+routes/buffers and temporary copies. For a capacity claim report peak memory;
+for an allocation-overhead claim report allocation traffic/counts. When reporting
+multiple metrics, keep them separate and state whether stack, runtime libraries,
+allocator overhead and whole-process RSS are included. Zero retained
 heap growth is not zero scratch use or a proof of no leaks. Prepared transport
 buffers may be reusable while route metadata or backend tape still dominates.
 Measure the actual local shape and decomposition; tiny halo/owned ratios need

@@ -87,6 +87,17 @@ end-to-end fresh-gradient measurement when that is the intended use; a reused
 buffer or reverse-only timing answers a different question. Keep valid primal
 state and correct gradient baselines across repeated samples.
 
+Distinguish runtime warmup from a numerical warm start. Inspect the original
+entry's initialization defaults and executed solver path: supplying a converged
+state does not establish that the solver reuses it. An entry may rebuild its
+environment on every call. Match fresh-solve versus cached-state semantics
+before comparing elapsed times, and include initialization and convergence when
+claiming the cost from supplied inputs to a fresh gradient. Record solver work
+or state reuse evidence; do not infer it from the benchmark wrapper alone.
+Audit optional observables and diagnostics enabled by defaults as well: a scalar
+energy entry may also compute unrelated quantities. Match these options through
+the application's supported configuration, or disclose the additional work.
+
 Use the same measurement protocol and comparable accuracy across alternatives.
 Record warmup, sample/batch counts, GC/allocator policy and timing dispersion.
 Run competing benchmarks sequentially; repeat or alternate matched runs when
@@ -156,33 +167,12 @@ independent costs. Static IR callsite counts are not dynamic call counts or time
 fractions. Neither type-stable wrappers nor an allocation-free primal establish
 an efficient reverse pass.
 
-A process RSS high-water mark includes runtime/JIT state and allocator-retained
-pages; it is not a measurement of live AD tape. For JIT-based applications,
-record the first-call process peak separately, warm the exact measured path,
-then measure the execution phase with its starting RSS and GC/allocator policy.
-Do not compare a warmed process RSS ratio directly with another implementation's
-malloc-only live-heap ratio. Neither cumulative allocation bytes nor a post-GC
-snapshot supplies the missing peak.
-
-Peak memory is the maximum of simultaneous live storage over time. Eliminating
-a dependency in one response action does not bound the full objective's peak:
-the final parameter pullback, observation contraction or another phase may
-still require it. Measure the complete requested derivative after any local
-change; do not add separately observed component peaks.
-
-When attributing memory to a numerical backend versus an AD adapter, distinguish
-the allocating routine from the owner that keeps its result alive. A backend
-tensor constructor on the allocation stack does not make an AD-owned saved copy
-or cotangent a backend workspace. Measure original primitives and their actual
-production pullbacks separately, including live bytes while reverse is pending
-and the reverse execution peak. At the complete objective's peak, classify
-simultaneously live allocations using caller/lifetime evidence; keep saved
-values, cotangents, derivative-rule intermediates, native layout/communication
-buffers, factorization workspaces and unresolved allocations distinct. Primitive
-ratios alone cannot establish the cause of the complete objective's ratio.
-Validate a phase counter with known overlapping allocations and an independent
-heap profiler; state initialization exclusions and interception coverage. Do not
-add inclusive stack nodes or independently maximized phase/rank categories.
+For a memory investigation, use [memory diagnosis](memory-diagnostics.md).
+Start with the complete requested calculation and identify its peak's live
+owners before selecting a local optimization. That procedure distinguishes
+capacity, allocation traffic and leaks, and makes additional measurements
+conditional on the unresolved question. Do not run every memory check as a
+fixed integration checklist.
 
 ## Test a causal explanation
 
@@ -324,146 +314,17 @@ rejected candidates; do not relax tolerances to populate a performance table.
 If the original calculation still scales poorly, report that failure of workload
 qualification rather than declaring the AD scaling problem resolved.
 
-### Measure memory as a function of size and rank count
+### Measure memory when capacity or distribution is the question
 
-Pair the scaling study with per-rank peak memory, cumulative allocation and
-allocation-count measurements for the original and differentiated paths. State
-whether measurements cover the numerical call or whole-process startup, input
-loading and output. Keep RSS distinct from requested live heap bytes; explain
-allocator caching, direct-mapping coverage and instrumentation overhead. The sum
-of individual rank peaks is an upper bound on simultaneous aggregate peak, not
-a synchronized measurement. Exclude or separately identify diagnostic exports
-that gather full fields after the timed calculation.
+Use the [memory diagnosis procedure](memory-diagnostics.md) for paired primal
+and derivative peaks, simultaneous ownership, and per-rank accounting. Extend
+the study over dimensions or rank counts when testing a capacity/scaling claim;
+a broad sweep is not a prerequisite for locating one excessive peak.
 
-Audit an allocation's purpose, shape, ownership, lifetime and frequency before
-calling it unnecessary or replicated. Distinguish distributed factor/tape payload,
-replicated spectra and small solver coefficients, native-library workspaces,
-adapter-induced full-field copies and per-element metadata allocation. Record
-maximum and sum across ranks as well as how they change with problem size;
-matching allocation sizes alone do not prove matching numerical contents.
-
-For large-input qualification, vary input dimensions and auxiliary solver or
-environment dimensions explicitly. Record the largest executed intermediate,
-not just the number of differentiated input coordinates: native factorization
-workspaces and saved factors can grow faster than the input vector. Compare
-one accepted call with several calls on the same restored input. Distinguish
-cumulative allocation growing with call count from growing live storage or
-peak memory; account for bounded allocator/library caches before claiming a
-leak. A few stable repetitions establish only that tested range. Check values,
-full gradients, residuals and response work on the enlarged case as well as its
-memory; success on a small correctness fixture does not certify large inputs.
-
-Implicit response does not require retaining the complete convergence history,
-but does not bound the reverse tape of one update to the primal's peak storage.
-Measure the differentiated-to-primal peak ratio as well as rank scaling. If the
-ratio is large, attribute the live peak to saved intermediates, factor/tensor
-copies, solver bases and native workspaces before proposing a remedy. If an
-experiment recomputes intermediates within an update, its acceptance must cover
-replayed control flow, random samples, mutation and MPI collective order, as
-well as the measured time/memory tradeoff. The existence of a replayable segment
-does not establish a reduction in the complete calculation's peak. Do not infer
-that implicit differentiation or distributed storage alone removes a capacity
-limit, or call a large but released tape a memory leak.
-
-For intra-update recomputation, prefer a replay boundary around an existing
-native function whose owned input snapshots are smaller than its simultaneously
-saved intermediates. Replay and differentiate the complete function, including
-normalization and control flow, rather than reconstructing its formula in the
-adapter. Ensure the replay body is differentiated without recursively selecting
-the same checkpoint rule. An overwritten output needs both a fresh output shadow
-and correct restoration of its previous shadow version after reverse; saving
-inputs alone does not establish mutation correctness. Scalar pairings used to
-invoke a distributed replay VJP still require one logical seed in the relevant
-communicator. Check activity subsets, caller mutation, nonzero baselines and
-reordered communicators, then validate the full requested gradient. Measure the
-new complete peak: it may move to an unreplayed region, and combining two local
-memory reductions need not yield the sum of their separate benefits.
-
-A measured memory multiplier at one size is neither a constant-factor guarantee
-nor a capacity upper bound. Hold the rank layout and measurement boundary fixed
-while varying each relevant dimension, and report absolute primal and derivative
-peaks alongside their ratio. Fixed overhead, allocation thresholds, changing
-factorization workspaces and different simultaneous lifetimes can change that
-ratio. Similar growth over a finite range does not establish an asymptotic bound;
-do not extrapolate a safe problem size from one measured multiplier.
-
-When attributing tensor-copy allocations, distinguish saved primal snapshots
-from cotangent buffers initialized by copying and then zeroing. Omitting the
-initial value copy does not remove the cotangent payload or shorten its lifetime.
-Inspect which buffers coexist; an initialization change alone is not evidence
-of a lower live peak.
-
-Inspect activity at each response-operator boundary. A full VJP that produces
-parameter cotangents only to discard them during a state-adjoint solve computes
-results that action does not consume. Determine whether those results are
-actually evaluated and which retained data also serve the required state VJP.
-If testing a specialized action, keep the final parameter VJP needed for the
-total gradient. Do not freeze the parameter's dependence in the overall objective.
-Validate the operator's adjoint law, complete gradient and residuals, then measure
-memory and time before claiming the specialization is useful.
-
-When specializing saved operands, combine reverse demand with overwrite and
-lifetime information. A constant operand can still supply values needed for
-another operand's cotangent. Borrow an original value only if its storage,
-aliases and contents remain valid until every reverse consumer finishes;
-otherwise preserve a snapshot or a validated replay. Compiler overwrite/activity
-metadata is binding-specific, not a portable guarantee from a similar rule in
-another language.
-
-An object address identifies neither a saved value's version nor its distributed
-layout. Any reuse of owned snapshots must distinguish later mutation, address
-reuse and layout/communicator changes, and keep each version immutable until
-its last reverse consumer finishes. Audit the cache's own retention and lookup
-cost; sharing storage is not by itself evidence of a lower end-to-end peak.
-Test overlapping tapes and out-of-order reverse consumption, not only one
-forward/reverse pair.
-Before allowing rank-local cache hits to skip a copy or destruction, establish
-that those native operations contain no collectives; otherwise differing hit
-patterns can change the communicator's call sequence and deadlock.
-
-Lazy cotangents defer evaluation; whether that avoids work depends on the caller.
-Inspect the caller and closures: computing a full result and discarding components is
-not demand-driven differentiation. Splitting response and parameter pullbacks
-may retain two tapes simultaneously; consider their construction/release schedule
-and measure the live peak. Pullback reuse changes the recomputation schedule and
-saved-data lifetimes; neither its net speed nor peak-memory effect follows from
-the word "reuse". Validate repeated seeds, shadow reset and tape ownership before
-reusing a consuming reverse rule, then measure both effects.
-
-Distinguish allocator checkpoints from AD recomputation checkpoints. Rewinding
-an arena neither regenerates saved primal values nor restores mutation history;
-buffers referenced by live pullbacks must not be recycled prematurely. Verify
-the selected backend's actual mutation/buffer support instead of inferring it
-from a primal allocator API. Likewise, a truncated factorization output does
-not imply truncated saved factors: inspect closure captures and native reverse
-workspaces. An alternative factor rule needs separate spectral-domain, residual
-and full-gradient validation, plus peak measurement before calling it lower-memory.
-
-When the goal is capacity beyond one node, report the worst rank and placement
-of ranks on hosts, as well as aggregate storage. Summed RSS includes shared pages
-more than once and is not an exact physical node peak. More ranks on one host
-do not increase its installed memory; per-rank scaling there is evidence about
-distribution, not proof of multi-node capacity. Validate an actual multi-node
-run before claiming that limit has been removed. A cheap full-field gather may
-still impose a memory-capacity floor at high rank counts, even when its current
-wall-time contribution is small; prioritize memory and latency separately.
-
-Compare process-grid choices using the worst-rank live peak as well as elapsed
-time. A layout can reduce the capacity bottleneck mainly by redistributing
-intermediates, with little reduction in aggregate storage. Balanced persistent
-solver vectors do not certify balanced peaks from differently shaped contraction
-outputs. Validate the complete gradient after a layout change and distinguish
-an experimental grid-selection mechanism from a production default.
-
-Look for copy-then-zero temporaries immediately overwritten by another result,
-extra copies while transferring an owning closure into a tape, and index/view
-helpers that allocate in an element loop. Prefer compatible reusable metadata
-and moves where lifetime/aliasing contracts allow them. Validate metadata reuse
-on nonidentity layouts and empty owners, and tape changes with repeated seeds,
-saved-input mutation and nonzero cotangent baselines. Retain required saved
-values; fewer allocations do not establish a speedup or permission to weaken AD
-semantics. Test the memory measurement on known allocations and report unmeasured
-paths instead of asserting that the whole derivative has no replicated storage.
+An implicit solve avoids retaining a whole convergence history, but its local
+VJP or a later observable can still dominate memory. A matrix-free action and
+native distributed storage do not by themselves bound the peak. After a
+measured improvement, check whether a different phase has become dominant.
 
 ### Select an intervention from the executed kernels
 
