@@ -1,6 +1,7 @@
 # Reviewed generic distribution files; review policy before adding paths.
 .gitattributes
 .gitignore
+LICENSE
 README.md
 adapters/reference-layouts/julia/ReferenceLayouts.jl
 conformance/Project.toml
@@ -188,6 +189,7 @@ kernel-kit/halo-stencil/julia/saiga_rule.jl
 profiles/cartesian/julia/CartesianMPI.jl
 profiles/cartesian/julia/CartesianProfile.jl
 profiles/tensor-network/README.md
+skills/saiga-development/LICENSE
 skills/saiga-development/SKILL.md
 skills/saiga-development/references/ad-performance.md
 skills/saiga-development/references/complex-primitive-ad.md

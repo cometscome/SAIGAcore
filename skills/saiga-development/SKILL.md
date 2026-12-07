@@ -1,5 +1,6 @@
 ---
 name: saiga-development
+license: MIT
 description: Develop or review SAIGA specifications, field adapters, distributed automatic differentiation, self-consistent and spectral response, and application integrations using contracts and conformance tests. Use for SAIGA development work, not generic Julia or physics questions.
 ---
 
@@ -9,6 +10,17 @@ Keep application-owned types and numerical calculations intact where possible.
 Use the AD backend for local differentiation and SAIGA for explicit distributed
 semantics and resource lifetimes. Answer in the user's language; maintain this
 skill in English.
+
+## License and generated code
+
+This skill and its original supporting material are licensed under the
+[MIT License](LICENSE). Keep that file when copying or redistributing the skill.
+Using the guidance alone does not require generated code to use MIT or carry a
+SAIGA notice. If an output copies or adapts SAIGA code or templates, preserve the
+MIT copyright and permission notice in copies or substantial portions.
+Preserve the licenses and notices of target-application and third-party code;
+source transformation and AD do not remove them. Do not add a blanket MIT header
+to generated or modified application files without checking their provenance.
 
 ## Keep the shared skill application-independent
 

@@ -131,3 +131,32 @@ native complex-factorization companions. For a release candidate, run
 `python3 validation/check_distribution.py` in the clean publication checkout;
 the [publication procedure](validation/README.md#distribution-check) explains
 the reviewed file manifest and preservation of unrelated local work.
+
+## License and generated code
+
+SAIGA's original code, specifications, documentation, examples, and development
+skill are licensed under the [MIT License](LICENSE), except where a separate
+license or notice states otherwise. Third-party material and dependencies retain
+their own licenses.
+
+Using the SAIGA skill does not, by itself, require generated code to be licensed
+under MIT or to carry a SAIGA notice. The applicable terms depend on what the
+output contains and incorporates:
+
+- **New implementations guided by the skill:** choose a license appropriate to
+  your project, subject to any applicable third-party terms.
+- **Copied or adapted SAIGA code or templates:** retain the MIT copyright and
+  permission notice in copies or substantial portions, including when they are
+  incorporated into generated code. MIT permits inclusion in projects with
+  other licenses, including proprietary projects, subject to its terms.
+- **Target-application or other third-party code:** preserve its license and
+  attribution requirements. Automatic differentiation, source transformation,
+  or AI-assisted generation does not remove those requirements. Distribution
+  of a combined program must also comply with applicable dependency licenses.
+
+These statements explain the scope of SAIGA's license; they do not relicense
+third-party material or grant rights that SAIGA's contributors do not hold.
+
+The skill folder includes its own [copy of the MIT License](skills/saiga-development/LICENSE).
+Keep it when copying or redistributing the skill independently of this repository.
+
