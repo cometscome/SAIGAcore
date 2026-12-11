@@ -9,6 +9,7 @@ conformance/cases/adapter-independence/runtests.jl
 conformance/cases/cartesian-profile/runtests.jl
 conformance/cases/halo-stencil/runtests.jl
 conformance/cases/region-program/runtests.jl
+docs/assets/saiga_logo.png
 docs/capabilities.md
 docs/first-milestone.md
 docs/implementation-architecture.md

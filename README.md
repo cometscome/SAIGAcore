@@ -1,5 +1,7 @@
 # SAIGAcore
 
+<p align="center"><img src="docs/assets/saiga_logo.png" alt="SAIGA logo" width="240"></p>
+
 SAIGA (Scalable Automatic In-place Gradient Architecture) provides contracts,
 reference implementations, conformance tests, and a development skill for
 in-place distributed automatic differentiation.
@@ -58,6 +60,39 @@ The skill is maintained in English and instructs the assistant to answer in
 the user's language. It does not grant permission to publish, communicate, or
 modify unrelated resources. It distinguishes new backend rules from existing
 application derivative implementations and requires independent validation.
+
+### Example: run Bridge++ HMC with an automatically differentiated force
+
+After installing the skill, open a coding-agent session in a workspace with
+the SAIGAcore checkout. In our Bridge++ 2.1.3 run, we asked the agent to
+choose a change to the fermion action itself. This gave us a way to tell
+whether the force in hybrid Monte Carlo (HMC) included the new term.
+Here are the four requests in order, translated from Japanese:
+
+1. I would like to try integrating SAIGA into Bridge++ to enable automatic differentiation, so first I would like to download Bridge++ and check whether it can be compiled.
+2. Next, I would like to be able to run HMC with forces computed using automatic differentiation, so let us consider which HMC setup would be suitable. It would be better to include fermions.
+3. Also, to check that it really is using automatic differentiation, it seems useful to implement automatic differentiation for a feature that is not already included, or for an action with a small modification. Find a setup that would be suitable for that purpose.
+4. OK. Then use the SAIGA skills to implement automatic differentiation in Bridge++, and carry the work through until HMC runs with forces computed using automatic differentiation.
+
+<details>
+<summary>Original Japanese prompts</summary>
+
+1. Bridge++にSAIGAを入れて自動微分化をやってみたいので、まず、Bridge++をダウンロードしてきてコンパイルできるか確かめたいです。
+2. 次に、HMCを自動微分による力で計算できるようにしたいので、どのHMCが良いか考えます。フェルミオンはあったほうがいいですね。
+3. あと、本当に自動微分で実行しているか確認する、みたいな意図だと、入っていない機能とか些細な変更をした作用に対して自動微分を組むと良さそうですが、そのような意図で良さそうなセットアップを探して。
+4. OK。では、SAIGAのスキルを使って、Bridge++に自動微分を実装し、HMCが自動微分による力で動くまでやってください
+
+</details>
+
+The agent added a plaquette-dependent term to the Wilson fermion operator
+and ran MPI-parallel HMC using the resulting force. To check the new force,
+we held the pseudofermion field fixed, perturbed the gauge links, and solved
+again at each displacement. The force agreed with the finite difference of
+the modified action. On the same configuration, the original Wilson force
+with the same solved vector missed the contribution from the added term.
+
+[Bridge++ source releases](https://bridge.kek.jp/Lattice-code/source.html) ·
+[SAIGA solver and force checks](spec/profiles/inverse-quadratic-action-v0.md)
 
 ## Run the generic validation
 
