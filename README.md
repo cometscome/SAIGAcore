@@ -12,6 +12,23 @@ mutation semantics, output seeds, and resource lifetimes. This repository
 contains reusable infrastructure and synthetic examples. Application-specific
 adapters and external application source are not required.
 
+## Tested applications
+
+We used the SAIGA development skill with OpenAI’s **ChatGPT 6 Astra high**
+to integrate automatic differentiation into three existing simulation codes.
+
+| Application | Execution | What we checked |
+|---|---|---|
+| TeNeS | C++, MPI | We differentiated the energy with respect to the complex site tensors, including the response of the surrounding tensor network. The gradient agreed with directional finite differences when we reconverged the environment at each perturbation. |
+| Bridge++ | C++, MPI | We ran hybrid Monte Carlo (HMC) with the force for a modified fermion action. The force agreed with finite differences of that action and was consistent across MPI decompositions on one, two, and four ranks. |
+| Lattice Tool Kit (LTK) | Fortran, serial | We differentiated the pseudofermion action with respect to the clover coefficient at fixed gauge and pseudofermion fields. At zero coefficient, the slope was nonzero and agreed with a central difference. |
+
+In a separate serial LTK run, we used the same skill with Anthropic’s
+**Claude Opus 5.5**. Here we held the clover coefficient fixed at 1.5612
+and varied the gauge links. We checked both the gauge and fermion forces
+used in HMC against finite differences, repeating the fermion solve at
+each perturbed gauge field.
+
 ## Start here
 
 - [Capability and validation map](docs/capabilities.md): implemented components,
